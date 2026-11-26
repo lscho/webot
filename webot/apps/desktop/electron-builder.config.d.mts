@@ -14,7 +14,19 @@ export interface DesktopElectronBuilderConfig {
     { readonly from: string, readonly to: 'webot', readonly filter: readonly ['**/*'] },
     { readonly from: string, readonly to: 'webot/node_modules', readonly filter: readonly ['**/*'] },
   ]
-  readonly extraMetadata: { readonly webotDesktopAppId: string }
+  readonly extraMetadata: {
+    readonly webotDesktopAppId: string
+    readonly webotDesktopUpdateChannel: string
+    readonly webotMandatoryUpdatePolicy?: {
+      readonly origin: string
+      readonly allowedPageOrigins: readonly string[]
+      readonly authentication: 'anonymous' | 'feishu-test'
+      readonly [key: string]: unknown
+    }
+    readonly version?: string
+    readonly webotBuildCommit?: string
+    readonly webotBuildDirty?: boolean
+  }
   readonly asarUnpack: readonly string[]
   readonly extraResources: readonly [
     { readonly from: string, readonly to: 'runtime' },

@@ -58,6 +58,11 @@ baseline is ever re-vendored.
 - `run.sh` sets `WEBOT_HOME=$HOME/.webot` and `WEBOT_AGENTS_HOME=$HOME/.webot/agents` (plus
   `WEBOT_TASKS=$HOME/.webot/tasks.json`), so Webot's configuration never mixes with `~/.dsh` or
   `~/.agents`.
+- The rebrand keeps upstream `dsh-` spelling in identifiers that committed Session generations or finalized
+  persistence records fingerprint: the `dsh-persistence-schema-vN` and
+  `dsh-persistence-finalization-record-v1` hash domains, and the durable event/plugin kind
+  `dsh-session-title-llm`. Renaming any of them invalidates released schemas or existing Session logs; a
+  future Session-format version may migrate the kind.
 - `webot/scratch-webot/cordis.patch.yml` disables the upstream personalized-recommendation entries
   (`action-cards`, `creation-recommendations`, `plugin-recommendations`, and their client halves) and the
   official-model session-log upload entries (`session-log-deepseek`, `ui-settings-session-log`). No upstream

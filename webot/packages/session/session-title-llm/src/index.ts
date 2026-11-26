@@ -18,7 +18,7 @@ import { createUserMessage, BlockAssembler } from '@webot/llm'
 import type { ContextFormed } from '@webot/llm'
 declare module '@webot/llm' {
   interface MessageSourceMap {
-    'webot-session-title-llm': { kind: 'webot-session-title-llm' } & ContextFormed
+    'dsh-session-title-llm': { kind: 'dsh-session-title-llm' } & ContextFormed
   }
 }
 
@@ -251,7 +251,7 @@ export async function executeSessionTitleLlm(
   const route = resolveRoute(config, request)
   const messages: Message[] = [createUserMessage({
     content: [{ type: 'text', text: prepared.input }],
-    source: { kind: 'webot-session-title-llm' },
+    source: { kind: 'dsh-session-title-llm' },
   })]
   using callDeadline = deadline(request.signal, config.timeoutMs, SESSION_TITLE_TIMEOUT_CODE)
   const maxTokens = config.maxOutputTokens
