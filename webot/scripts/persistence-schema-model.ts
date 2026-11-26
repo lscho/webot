@@ -333,12 +333,14 @@ function normalizeUnions(input: readonly SchemaNode[]): SchemaNode[] {
 
 /**
  * Compute the versioned SHA-256 fingerprint of a canonical graph.
+ * The `dsh-` prefix is a frozen digest domain, not a product name: rewritten
+ * fingerprints would stop matching every archived schema snapshot.
  * @param schema - canonical resolved persisted type.
  * @returns lowercase hexadecimal digest.
  */
 export function schemaDigest(schema: CanonicalSchema): string {
   const version = schemaHasCompatibility(schema) ? 2 : 1
-  return createHash('sha256').update(`webot-persistence-schema-v${String(version)}\n`).update(JSON.stringify(schema)).digest('hex')
+  return createHash('sha256').update(`dsh-persistence-schema-v${String(version)}\n`).update(JSON.stringify(schema)).digest('hex')
 }
 
 /**

@@ -253,11 +253,11 @@ describe('WorkspacePicker', () => {
     ])
     const search = screen.getByRole('searchbox', { name: '搜索工作区' })
     expect(screen.queryByRole('button', { name: '清除搜索' })).toBeNull()
-    fireEvent.change(search, { target: { value: 'ＤＳＨ' } })
+    fireEvent.change(search, { target: { value: 'ＷＥＢＯＴ' } })
     expect(screen.getAllByRole('menuitem').map(entry => entry.textContent))
-      .toEqual(['Webot release', 'Team Webot', 'webot', 'Archive', '添加工作区…'])
+      .toEqual(['webot', 'Webot release', 'Team Webot', 'Archive', '添加工作区…'])
     fireEvent.keyDown(search, { key: 'Enter' })
-    expect(b.onPick).toHaveBeenCalledWith(wid('prefix'))
+    expect(b.onPick).toHaveBeenCalledWith(wid('fuzzy'))
   })
 
   it('matches every query term across names and paths while ignoring accents', () => {

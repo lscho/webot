@@ -69,8 +69,31 @@ export interface WebotInstallLayoutSummary {
   readonly checkedWebotEdges: number
 }
 
+/**
+ * Workspace packages with their own release sequence. Rescoping put the vendored framework and the
+ * Landlock family in the same `@webot` scope, so only family members take part in the synthetic
+ * dual-release install.
+ */
+const SHARED_WORKSPACE_PACKAGES = new Set([
+  CORDIS_PACKAGE,
+  '@webot/cosmokit',
+  '@webot/schemastery',
+  '@webot/cordis-plugin-include',
+  '@webot/cordis-plugin-group',
+  '@webot/cordis-plugin-hmr',
+  '@webot/cordis-plugin-loader',
+  '@webot/cordis-plugin-logger-console',
+  '@webot/cordis-plugin-timer',
+])
+/**
+ * Decide whether one installed name belongs to the webot release family.
+ * @param name - npm package name.
+ * @returns whether both synthetic releases must contain it.
+ */
 function isWebotPackage(name: string): boolean {
-  return name === WEBOT_PACKAGE || name.startsWith(`${WEBOT_PACKAGE}-`)
+  return name.startsWith('@webot/')
+    && !SHARED_WORKSPACE_PACKAGES.has(name)
+    && !name.startsWith('@webot/node-addon-system')
 }
 
 function cloneForVersion(manifest: object, version: string): MutableRegistryManifest {

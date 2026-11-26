@@ -137,7 +137,7 @@ export function testProfileResolution(mode: ExampleMode): void {
         })
       }
       const staleTools = join(root, 'stale-tools')
-      const staleToolsLink = join(sharedModules, '@webot', 'webot-tools')
+      const staleToolsLink = join(sharedModules, '@webot', 'tools')
       await writePackage(staleTools, { name: '@webot/tools', version: '0.0.0', exports }, {
         'index.mjs': "export default class Tools {}\nthrow new Error('STALE_WEBOT_TOOLS')",
         'index.cjs': "throw new Error('STALE_WEBOT_TOOLS')",
@@ -162,11 +162,11 @@ export function testProfileResolution(mode: ExampleMode): void {
       for (const [target, link] of [
         [staleTools, staleToolsLink],
         [sourceDir, join(profileDir, 'node_modules', sourceProbeName)],
-        [staleTools, join(sourcePackageDir, 'node_modules', '@webot', 'webot-tools')],
+        [staleTools, join(sourcePackageDir, 'node_modules', '@webot', 'tools')],
         ...layout === 'npm-link' ? [
           [externalDir, sharedExternal],
           [pluginDir, installedPlugin],
-          [staleTools, join(pluginDir, 'node_modules', '@webot', 'webot-tools')],
+          [staleTools, join(pluginDir, 'node_modules', '@webot', 'tools')],
           [externalDir, join(pluginDir, 'node_modules', externalName)],
         ] as const : [],
       ] as const) {

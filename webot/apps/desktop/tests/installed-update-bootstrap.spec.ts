@@ -50,7 +50,7 @@ console.log(JSON.stringify({ paths: app.paths, home: process.env.WEBOT_HOME, jou
       const root = join(directory, 'application-data/webot-update-qualification', run.id)
       expect(results).toEqual([0, 1].map(() => ({ paths: { userData: join(root, 'user-data'), sessionData: join(root, 'user-data') },
         home: join(root, 'webot-home'), journals: join(root, 'journals') })))
-      expect((await readdir(root)).sort()).toEqual(['webot-home', 'journals', 'user-data'])
+      expect((await readdir(root)).sort()).toEqual(['journals', 'user-data', 'webot-home'])
       await expect(prepareInstalledUpdateBootstrap(join(run.root, 'run.json'))).rejects.toMatchObject({ code: 'EEXIST' })
     })
   })

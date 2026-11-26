@@ -125,10 +125,10 @@ describe.each(modes)('Node program process in $executionMode with scoped REPL $r
   it('executes TypeScript binding names and own error members without cross-language exclusions', async () => {
     const { run } = await setup()
     const result = await run({
-      program: `const value = await $tools.echo({}); let caught; try { await __dsh_main__.fail({}) } catch (error) { caught = [value, error instanceof lambda, error.name, error.__proto__, error.message]; } ${completion('caught')}`,
+      program: `const value = await $tools.echo({}); let caught; try { await __webot_main__.fail({}) } catch (error) { caught = [value, error instanceof lambda, error.name, error.__proto__, error.message]; } ${completion('caught')}`,
       bindings: [
         { global: '$tools', functions: { echo: async () => 'ok' } },
-        { global: '__dsh_main__', functions: { fail: async () => { throw new Error('denied') } }, errorClass: { name: 'lambda', memberNameProperty: '__proto__' } },
+        { global: '__webot_main__', functions: { fail: async () => { throw new Error('denied') } }, errorClass: { name: 'lambda', memberNameProperty: '__proto__' } },
       ],
     })
     expect(result.error).toBeUndefined()

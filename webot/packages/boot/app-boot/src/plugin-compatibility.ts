@@ -52,6 +52,9 @@ function satisfies(runtimeVersion: string, range: string): boolean {
   return range.trim() !== '' && semver.satisfies(runtimeVersion, range, { includePrerelease: true })
 }
 
+/** Workspace companions that version independently of the webot runtime. */
+const INDEPENDENT_PACKAGES = /^@webot\/(?:cordis(?:-plugin-[a-z-]+)?|cosmokit|schemastery|node-addon-system(?:-.+)?)$/u
+
 function unmetRequirements(fields: Record<string, unknown>, runtimeVersion: string): Record<string, string> {
   const engines = Object.hasOwn(fields, 'engines') ? objectOf(fields.engines, 'Plugin manifest engines') : {}
   if (Object.hasOwn(engines, 'webot')) {
@@ -66,7 +69,7 @@ function unmetRequirements(fields: Record<string, unknown>, runtimeVersion: stri
     if (typeof range !== 'string') {
       throw new Error(`Plugin manifest peerDependencies[${JSON.stringify(name)}] must be a string`)
     }
-    if (name !== '@webot/cli' && !name.startsWith('@webot/')) continue
+    if (name !== '@webot/cli' && (!name.startsWith('@webot/') || INDEPENDENT_PACKAGES.test(name))) continue
     const requirement = ['workspace:^', 'workspace:~', 'workspace:*'].includes(range) ? runtimeVersion : range
     if (!satisfies(runtimeVersion, requirement)) unmet[name] = range
   }

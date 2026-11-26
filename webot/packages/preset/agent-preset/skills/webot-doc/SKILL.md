@@ -1,6 +1,6 @@
 ---
 name: webot-doc
-description: Use when a task needs facts about Webot (Webot) itself, such as how a feature, setting, plugin, agent preset, tool, or Cordis API of the running installation works; when the user asks to design, review, build, install, enable, or debug a Webot plugin, bundle, MCP connection, agent preset, plugin icon or detail page, or a Webot tool definition or skill; and when upgrading a plugin or profile to a newer Webot release. Loading it grants no permission to change files or the profile.
+description: Use when a task needs facts about Webot itself, such as how a feature, setting, plugin, agent preset, tool, or Cordis API of the running installation works; when the user asks to design, review, build, install, enable, or debug a Webot plugin, bundle, MCP connection, agent preset, plugin icon or detail page, or a Webot tool definition or skill; and when upgrading a plugin or profile to a newer Webot release. Loading it grants no permission to change files or the profile.
 ---
 
 # Webot documentation

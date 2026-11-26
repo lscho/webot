@@ -3,11 +3,11 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/persistence-changes/releases/webot-v0.0.1-rc.4.md
 /:
-  en: fd1d8d3c57f17598
-  zh: cf5f7bee63eaed68
+  en: 951abff71ebaabcc
+  zh: ce9695186e76155a
 /persistence-release-webot-v0-0-1-rc-4:
-  en: d5960e1b58b98591
-  zh: 0f80a312f2040f90
+  en: 84da53dd4558ac74
+  zh: 9c7e9df5c1eee95e
 /persistence-release-webot-v0-0-1-rc-4/summary:
   en: cfb66ba6a266e7ac
   zh: a5c09e0acbb876e9
@@ -15,8 +15,8 @@
   en: 0ff4a6f3c6af323f
   zh: f5c7bd70cc1585c7
 /persistence-release-webot-v0-0-1-rc-4/release-evidence:
-  en: 7a823003e7fba64d
-  zh: c8288deaca741f5b
+  en: a468dc0ffa36f4aa
+  zh: 7e50a6db7097a924
 /persistence-release-webot-v0-0-1-rc-4/declaration:
   en: af9cea43334ee692
   zh: c6c8bd0d6a17718a

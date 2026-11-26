@@ -57,6 +57,10 @@ const publicNativePackages = new Set([
   '@webot/node-addon-system-linux-arm64',
   '@webot/node-addon-system-linux-x64',
 ])
+/** The Landlock family, including its private workspace manifest. */
+function isNativePackageName(name: string): boolean {
+  return name === '@webot/node-addon-system' || name.startsWith('@webot/node-addon-system-')
+}
 /** Public source home recorded in maintained package manifests. */
 const publishedRepositoryUrl = 'git+https://github.com/webot/webot.git'
 /** Packages that participate in the experimental policy. */
@@ -505,6 +509,9 @@ function isReleaseMemberDirectory(dir: string): boolean {
 export function checkWebotFamilyVersion(manifest: PackageManifest, expected: string | undefined): string | undefined {
   const name = manifest.name
   if (name !== '@webot/cli' && name?.startsWith('@webot/') !== true) return undefined
+  // Rescoping put the vendored framework and public Landlock packages in the same
+  // scope as the release family; both keep their own release sequences.
+  if (vendoredPackages.has(name) || isNativePackageName(name)) return undefined
   if (manifest.version !== expected) {
     return `${name}: package.json version must match root version ${expected ?? '(missing)'}`
   }
@@ -719,8 +726,8 @@ export function checkWorkspaceProtocol(manifests: readonly WorkspaceManifest[]):
       for (const [name, range] of Object.entries(manifest[section] ?? {})) {
         if (!members.has(name)) continue
         const expected = name === '@webot/cli' || name.startsWith('@webot/')
-          ? 'workspace:*'
-          : vendors.has(name) ? 'workspace:~' : undefined
+          ? vendors.has(name) ? 'workspace:~' : 'workspace:*'
+          : undefined
         if (expected !== undefined ? range === expected : range.startsWith('workspace:')) continue
         errors.push(`${manifest.name ?? dir}: ${section}.${name} must use ${expected ?? 'the workspace: protocol'}, got ${range}`)
       }

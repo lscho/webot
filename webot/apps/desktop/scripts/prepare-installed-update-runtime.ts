@@ -14,6 +14,9 @@ interface PackageMetadata {
   optionalDependencies?: Record<string, string>
 }
 
+/** Workspace companions that version independently of the webot release. */
+const INDEPENDENT_PACKAGES = /^@webot\/(?:cordis(?:-plugin-[a-z-]+)?|cosmokit|schemastery|node-addon-system(?:-.+)?)$/u
+
 /**
  * Clone one verified source tree into two synthetic release versions, retaining source bytes unchanged.
  * @param manifest The existing test run manifest; both version directories must be absent.
@@ -33,7 +36,8 @@ export async function prepareInstalledUpdateRuntime(manifest: string, sourceRoot
     await writeFile(join(receipt, 'source.json'), `${JSON.stringify({ sourceHash, version: run.source.version })}\n`,
       { flag: 'wx', mode: 0o600, flush: true })
     const releaseNames = new Set(source.sharedPackages.filter(entry => entry.version === run.source.version
-      && (entry.name === '@webot/cli' || entry.name.startsWith('@webot/'))).map(entry => entry.name))
+      && (entry.name === '@webot/cli'
+        || (entry.name.startsWith('@webot/') && !INDEPENDENT_PACKAGES.test(entry.name)))).map(entry => entry.name))
     for (const version of run.versions) {
       const directory = join(run.root, version)
       await mkdir(directory)

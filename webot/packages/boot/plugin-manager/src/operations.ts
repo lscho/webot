@@ -351,7 +351,7 @@ export async function runProfilePnpm(
     warnings.push(warning)
   }
   const rejected = async (warnings: readonly string[], restoration: string): Promise<PackageResult> => {
-    const diagnostic = `\ndsh: installation rejected: ${warnings.join('\n')}\ndsh: ${restoration}.\n`
+    const diagnostic = `\nwebot: installation rejected: ${warnings.join('\n')}\nwebot: ${restoration}.\n`
     await log.write(diagnostic)
     options.onOutput?.(diagnostic, 'stderr')
     append(Buffer.from(diagnostic))
@@ -535,7 +535,7 @@ export async function runProfilePnpm(
           incompatible.push(...issues)
         }
         else {
-          const notice = `\ndsh: warning: ${found.join('\n')}\ndsh: it stays installed but profile startup denies it until you grant an exemption for those exact versions.\n`
+          const notice = `\nwebot: warning: ${found.join('\n')}\nwebot: it stays installed but profile startup denies it until you grant an exemption for those exact versions.\n`
           await log.write(notice)
           options.onOutput?.(notice, 'stderr')
         }
@@ -559,7 +559,7 @@ export async function runProfilePnpm(
         const restoration = repaired.exitCode === 0
           ? 'restored package.json, pnpm-lock.yaml, and node_modules'
           : "restored package.json and pnpm-lock.yaml, but node_modules could not be reinstalled; run 'webot plugin install'"
-        const diagnostic = `\ndsh: installation rejected: ${warnings.join('\n')}\ndsh: ${restoration}.\n`
+        const diagnostic = `\nwebot: installation rejected: ${warnings.join('\n')}\nwebot: ${restoration}.\n`
         await log.write(diagnostic)
         options.onOutput?.(diagnostic, 'stderr')
         append(Buffer.from(diagnostic))
@@ -567,7 +567,7 @@ export async function runProfilePnpm(
         const unsupported = await reconcile(before, dir, context.installAnchor, options)
         if (unsupported.length > 0) {
           exitCode = 1
-          const diagnostic = `\ndsh: bundle activation rejected: ${unsupported.join('\n')}\ndsh: installed dependencies remain; bundle selection is unchanged. Use a supported Host or remove the unwanted dependencies with 'webot plugin remove <package>'.\n`
+          const diagnostic = `\nwebot: bundle activation rejected: ${unsupported.join('\n')}\nwebot: installed dependencies remain; bundle selection is unchanged. Use a supported Host or remove the unwanted dependencies with 'webot plugin remove <package>'.\n`
           await log.write(diagnostic)
           options.onOutput?.(diagnostic, 'stderr')
           append(Buffer.from(diagnostic))

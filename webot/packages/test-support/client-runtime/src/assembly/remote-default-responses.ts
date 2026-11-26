@@ -33,6 +33,9 @@ export const remoteDefaultResponses: RemoteTable = {
     'dynamicCordisRunner/syncInspectManifest': ok(null),
     // ui-cordis inventory at apply and on `connection/reset`.
     'dynamicCordisRunner/inventory': ok([]),
+    // ui-settings-models `ModelSettingsStore.load()` at settings registration.
+    'llm/listProviders': ok([]),
+    'llm/listConfigurableProviders': ok([]),
     // ui-settings-web-search page `readCredential()` when the settings mirror first publishes.
     'credentials/describe': ok({}),
     // ui-settings-web-search page provider options at apply and on `connection/reset`.

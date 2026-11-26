@@ -61,11 +61,11 @@ describe('desktop development project', () => {
     mkdirSync(join(cli, 'lib'), { recursive: true })
     mkdirSync(join(host, 'lib'), { recursive: true })
     mkdirSync(join(dependencies, '@scope'), { recursive: true })
-    mkdirSync(join(dependencies, '@webot', 'webot'), { recursive: true })
+    mkdirSync(join(dependencies, '@webot', 'cli'), { recursive: true })
     writeFileSync(join(cli, 'package.json'), '{"name":"@webot/cli","version":"1.2.3"}\n')
     writeFileSync(join(host, 'package.json'), '{"name":"@webot/desktop-host","version":"1.2.3"}\n')
     writeFileSync(join(host, 'lib', 'index.js'), '')
-    writeFileSync(join(dependencies, '@webot', 'webot', 'package.json'), '{}\n')
+    writeFileSync(join(dependencies, '@webot', 'cli', 'package.json'), '{}\n')
     mkdirSync(join(dependencies, 'plain-dependency'))
     writeFileSync(join(dependencies, 'plain-dependency', 'package.json'), '{}\n')
     mkdirSync(join(dependencies, '@scope', 'dependency'))
@@ -79,8 +79,8 @@ describe('desktop development project', () => {
       release: release(),
       target: 'win-x64',
     })
-    expect(realpathSync(join(project, 'node_modules', '@webot', 'webot'))).toBe(realpathSync(cli))
-    expect(realpathSync(join(project, 'node_modules', '@webot', 'webot-desktop-host'))).toBe(realpathSync(host))
+    expect(realpathSync(join(project, 'node_modules', '@webot', 'cli'))).toBe(realpathSync(cli))
+    expect(realpathSync(join(project, 'node_modules', '@webot', 'desktop-host'))).toBe(realpathSync(host))
     expect(realpathSync(join(project, 'node_modules', 'plain-dependency')))
       .toBe(realpathSync(join(dependencies, 'plain-dependency')))
     expect(realpathSync(join(project, 'node_modules', '@scope', 'dependency')))
@@ -120,6 +120,6 @@ describe('desktop development project', () => {
       dependencyDir: dependencies,
       release: release(),
       target: 'mac-x64',
-    })).toThrow(/must be @webot\/webot@1\.2\.3/u)
+    })).toThrow(/must be @webot\/cli@1\.2\.3/u)
   })
 })

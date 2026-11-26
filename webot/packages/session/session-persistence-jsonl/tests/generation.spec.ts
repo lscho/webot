@@ -18,6 +18,7 @@ import {
 import { tmpdir } from 'node:os'
 import { basename, join } from 'node:path'
 import { performance } from 'node:perf_hooks'
+import { constants, createZstdCompress } from 'node:zlib'
 import {
   JsonlGenerationSourceChangedError,
   JsonlGenerationTargetConflictError,
@@ -285,12 +286,19 @@ function ensureJsonlGenerationCurrent(request: TestMigrationOptions) {
 }
 
 async function encodeZstd(version: number, rows: readonly unknown[]): Promise<Buffer> {
-  return Buffer.concat([
-    await compressZstdFrame(line(header(version))),
-    ...rows.length === 0
-      ? []
-      : [await compressZstdFrame(rows.map(row => line(row)).join(''))],
-  ])
+  const headerFrame = await compressZstdFrame(line(header(version)))
+  if (rows.length === 0) return headerFrame
+  // Match the migration writer: the header is one one-shot frame, and every
+  // event batch is one streaming frame whose header omits the content size.
+  const eventFrame = await new Promise<Buffer>((resolve, reject) => {
+    const chunks: Buffer[] = []
+    const encoder = createZstdCompress({ params: { [constants.ZSTD_c_checksumFlag]: 1 } })
+    encoder.on('data', (chunk: Buffer) => chunks.push(chunk))
+    encoder.on('error', reject)
+    encoder.on('end', () => resolve(Buffer.concat(chunks)))
+    encoder.end(rows.map(row => line(row)).join(''))
+  })
+  return Buffer.concat([headerFrame, eventFrame])
 }
 
 async function decodeZstdJsonl(path: string): Promise<string> {

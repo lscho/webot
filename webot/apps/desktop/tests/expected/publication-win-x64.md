@@ -40,7 +40,7 @@ release ID 取自原打包产物清单。打包时优先使用表单 `test_relea
 | --- | --- | --- |
 | <a href="https&#58;//example.com/webot-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bin/win-x64/webot-1.0.0-win-x64.exe">webot-1.0.0-win-x64.exe</a> | 23 字节 | <code>7039e7b3e00d39fbfb2948ba31b6216ac9ffff01b4117a1cec08025255d9ad10</code> |
 | <a href="https&#58;//example.com/webot-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bin/win-x64/webot-1.0.0-win-x64.exe.blockmap">webot-1.0.0-win-x64.exe.blockmap</a> | 16 字节 | <code>4fd6c7d73e713d7f54f173dfc845d046d267f9e62c80a92670b0696131bfb74a</code> |
-| <a href="https&#58;//example.com/webot-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/feeds/win-x64/nightly.yml">nightly.yml</a> | 272 字节 | <code>faccf50f8398d6781568114dda9a678751e4c01044dd9424d00237c69e58cb59</code> |
+| <a href="https&#58;//example.com/webot-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/feeds/win-x64/nightly.yml">nightly.yml</a> | 263 字节 | <code>8049c8cc96ad05590ac3dcdf6efb379136a72edeba4c1d13cfea187697a9c67a</code> |
 
 </details>
 

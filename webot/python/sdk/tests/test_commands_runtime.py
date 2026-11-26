@@ -227,7 +227,7 @@ def test_model_server_accepts_cancelled_file_upload(monkeypatch: pytest.MonkeyPa
     assert model.captured() == []
 
 
-def _dsh_bin() -> str | None:
+def _webot_bin() -> str | None:
     mode = os.environ.get("WEBOT_COMMANDS_TEST_RUNTIME", "built")
     if mode == "installed":
         return None
@@ -284,7 +284,7 @@ def _runtime(
         with patch.open("a", encoding="utf-8") as extra:
             extra.write(f"- id: goal\n  config:\n    defaultMaxGoalRounds: {max_goal_rounds}\n")
     patches = (patch,) if capture_patch is None else (patch, capture_patch.resolve())
-    webot_bin = _dsh_bin()
+    webot_bin = _webot_bin()
     with _ModelServer(completions) as model_server, ThreadPoolExecutor(max_workers=2) as workers:
         harness = Webot(
             cwd=str(workspace), runtime_cwd=str(workspace), webot_home=str(home),

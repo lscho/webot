@@ -3,29 +3,29 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/persistence-changes/releases/README.md
 /:
-  en: 813000c665a9a00b
-  zh: 7585184354024644
-/persistence-changes-across-dsh-prereleases:
-  en: 1307d8b17c46cc6b
-  zh: 6f2e9f2dc615a534
-/persistence-changes-across-dsh-prereleases/summary:
-  en: bc9741d097288c75
-  zh: e9cd9be68121be89
-/persistence-changes-across-dsh-prereleases/table-of-contents:
+  en: 29757711c4539235
+  zh: 0de607680f5a70e9
+/persistence-changes-across-webot-prereleases:
+  en: cf9f561752bd7834
+  zh: 6e01798ef93689a4
+/persistence-changes-across-webot-prereleases/summary:
+  en: a3bede2fe066aa15
+  zh: bffc6d624b987498
+/persistence-changes-across-webot-prereleases/table-of-contents:
   en: 66af6c63111e0d4f
   zh: d2cda8c92eda8473
-/persistence-changes-across-dsh-prereleases/archived-releases:
-  en: 37141fd0cd0bf702
-  zh: e2c461559b270181
-/persistence-changes-across-dsh-prereleases/files-and-scope:
+/persistence-changes-across-webot-prereleases/archived-releases:
+  en: fd607ddb024db81a
+  zh: 01f4d02d0fff6442
+/persistence-changes-across-webot-prereleases/files-and-scope:
   en: c7b3012355eec9c6
   zh: c31da79dc5cf326c
-/persistence-changes-across-dsh-prereleases/extraction-and-limitations:
+/persistence-changes-across-webot-prereleases/extraction-and-limitations:
   en: 2212c587e280c935
   zh: e1e12ec7d87f9bd2
-/persistence-changes-across-dsh-prereleases/verification:
-  en: 67fc6c81917f57d0
-  zh: 60ee3b746a6115dc
-/persistence-changes-across-dsh-prereleases/dev-note:
+/persistence-changes-across-webot-prereleases/verification:
+  en: 18ef177d57a37da8
+  zh: 161aca43fda15ecc
+/persistence-changes-across-webot-prereleases/dev-note:
   en: 5de1d6304e00c58f
   zh: e58fc8dda0bea8d5

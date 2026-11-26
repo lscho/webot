@@ -40,7 +40,7 @@
       name: '@webot/tool-subagent'
       config:
         provider: webot-sdk-diagnostic
-        toolName: subagent_dsh_sdk
+        toolName: subagent_webot_sdk
         maxDepth: provider-managed
     - id: subagent-webot-sdk-diagnostic-second
       name: '@webot/subagent-webot-sdk'
@@ -59,7 +59,7 @@
       name: '@webot/tool-subagent'
       config:
         provider: webot-sdk-diagnostic-second
-        toolName: subagent_dsh_sdk_second
+        toolName: subagent_webot_sdk_second
         maxDepth: provider-managed
     - id: await-external-subagents
       name: '../../../packages/test-support/session-snapshot/tests/fixtures/subagent-settlement-barrier.ts'

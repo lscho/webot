@@ -7,7 +7,8 @@ import { globSync, readFileSync } from 'node:fs'
 import { resolve, sep } from 'node:path'
 
 const ROOT = resolve(import.meta.dirname, '..')
-const WEBOT_PACKAGE_NAME = /^@webot\/webot(?:-|$)/
+/** Release-family trees; vendored and native packages carry their own licenses and sequences. */
+const RELEASE_TREE = /^(?:packages|apps)\//
 
 /** Result of checking every Webot package reachable through the root workspace list. */
 export interface WebotPackageLicenseReport {
@@ -61,7 +62,8 @@ export function inspectWebotPackageLicenses(root: string): WebotPackageLicenseRe
   for (const file of workspaceManifestPaths(root)) {
     const manifest = readManifest(root, file)
     const name = manifest.name
-    if (typeof name !== 'string' || !WEBOT_PACKAGE_NAME.test(name)) continue
+    if (typeof name !== 'string' || !name.startsWith('@webot/')) continue
+    if (file !== 'package.json' && !RELEASE_TREE.test(file.split(sep).join('/'))) continue
 
     packageCount++
     if (manifest.license !== 'MIT') {

@@ -85,7 +85,7 @@ describe('plugin compatibility', () => {
   it('ignores unrelated names and dependency fields', () => {
     expect(check({
       '@webot/cordis': 'broken', '@webot/cordis-plugin-loader': '^99',
-      '@other/webot': '^99', '@webot/dshx': '^99', webot: '^99',
+      '@other/webot': '^99', '@dshx/tool': '^99', webot: '^99',
       constructor: '^99', hasOwnProperty: '^99', ['__proto__']: '^99',
     })).toBeUndefined()
     expect(evaluatePluginCompatibility({ dependencies: { '@webot/cli': '^99' } }, {}, runtime)).toBeUndefined()

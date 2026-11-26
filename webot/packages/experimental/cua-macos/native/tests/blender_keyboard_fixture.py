@@ -66,7 +66,7 @@ def selection_state(text):
             "selected": text.as_string()[offsets[0]:offsets[1]], "collapsed": start == end}
 
 
-class WM_OT_dsh_cua_observe(bpy.types.Operator):
+class WM_OT_webot_cua_observe(bpy.types.Operator):
     bl_idname = "wm.webot_cua_observe"
     bl_label = "Observe owned CUA keyboard fixture"
 
@@ -136,7 +136,7 @@ def initialize():
     TARGET_AREA.spaces.active.show_line_numbers = False
     TARGET_AREA.spaces.active.show_word_wrap = False
     bpy.context.preferences.view.show_splash = False
-    bpy.utils.register_class(WM_OT_dsh_cua_observe)
+    bpy.utils.register_class(WM_OT_webot_cua_observe)
     region = next(region for region in TARGET_AREA.regions if region.type == "WINDOW")
     with bpy.context.temp_override(window=TARGET_WINDOW, area=TARGET_AREA, region=region):
         result = bpy.ops.wm.webot_cua_observe("INVOKE_DEFAULT")

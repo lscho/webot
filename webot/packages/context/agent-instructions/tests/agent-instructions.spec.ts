@@ -1335,20 +1335,20 @@ describe('workspace context rendering', () => {
       { absolutePath: '/repo/AGENTS.md', displayPath: 'AGENTS.md', content: 'root rule' },
       { absolutePath: '/repo/pkg/AGENTS.md', displayPath: 'pkg/AGENTS.md', content: 'package rule' },
     ]
-    const truncated = [{ displayPath: '~/.webot/AGENTS.md', originalBytes: 71680, includedBytes: 65129 }]
+    const truncated = [{ displayPath: '~/.webot/AGENTS.md', originalBytes: 71680, includedBytes: 65125 }]
 
     const { rendered, included } = renderAgentInstructionSet(files, { maxBytes: 65536 })
 
     expect(rendered).toEqual({
       text: [
         '<system-reminder>',
-        'Workspace instruction budget 65536 bytes: truncated ~/.webot/AGENTS.md from 71680 to 65129 bytes',
+        'Workspace instruction budget 65536 bytes: truncated ~/.webot/AGENTS.md from 71680 to 65125 bytes',
         '',
         baselineIntro,
         '',
         'Instructions from: ~/.webot/AGENTS.md',
         '',
-        userGlobal.content.slice(0, 65129),
+        userGlobal.content.slice(0, 65125),
         '',
         'Instructions from: AGENTS.md',
         '',
@@ -1411,14 +1411,14 @@ describe('workspace context rendering', () => {
         content: 'f'.repeat(1000),
       },
     ]
-    expect(Buffer.byteLength(renderAgentInstructions([userGlobal], { maxBytes: 320 }).text, 'utf8')).toBe(320)
-    expect(renderAgentInstructions(project, { maxBytes: 320 }).text).toMatch(/^Workspace instruction budget 320 bytes: /)
+    expect(Buffer.byteLength(renderAgentInstructions([userGlobal], { maxBytes: 322 }).text, 'utf8')).toBe(322)
+    expect(renderAgentInstructions(project, { maxBytes: 322 }).text).toMatch(/^Workspace instruction budget 322 bytes: /)
 
-    const { rendered, included } = renderAgentInstructionSet([userGlobal, ...project], { maxBytes: 320 })
+    const { rendered, included } = renderAgentInstructionSet([userGlobal, ...project], { maxBytes: 322 })
 
     expect(rendered.text).toBe([
       '<system-reminder>',
-      'Workspace instruction budget 320 bytes: omitted AGENTS.md, packages/app/AGENTS.md; '
+      'Workspace instruction budget 322 bytes: omitted AGENTS.md, packages/app/AGENTS.md; '
       + 'truncated packages/app/src/feature/AGENTS.md from 1000 to 0 bytes',
       '',
       baselineIntro,
@@ -1434,29 +1434,29 @@ describe('workspace context rendering', () => {
     ].join('\n'))
     expect(rendered.text.split(baselineIntro)).toHaveLength(2)
     expect(included).toEqual([userGlobal])
-    expect(Buffer.byteLength(rendered.text, 'utf8')).toBeLessThanOrEqual(2 * 320)
+    expect(Buffer.byteLength(rendered.text, 'utf8')).toBeLessThanOrEqual(2 * 322)
   })
 
   it('keeps a user-global file that fills its budget exactly while the project chain fits only its bare notice', () => {
-    const userGlobal = { absolutePath: '/home/user/.webot/AGENTS.md', displayPath: '~/.webot/AGENTS.md', content: 'g'.repeat(5) }
-    expect(Buffer.byteLength(renderAgentInstructions([userGlobal], { maxBytes: 316 }).text, 'utf8')).toBe(316)
-    expect(renderAgentInstructions(deepProjectFiles, { maxBytes: 316 }).text).toBe(deepProjectMarker(316))
+    const userGlobal = { absolutePath: '/home/user/.webot/AGENTS.md', displayPath: '~/.webot/AGENTS.md', content: 'g'.repeat(4) }
+    expect(Buffer.byteLength(renderAgentInstructions([userGlobal], { maxBytes: 317 }).text, 'utf8')).toBe(317)
+    expect(renderAgentInstructions(deepProjectFiles, { maxBytes: 317 }).text).toBe(deepProjectMarker(317))
 
-    const { rendered, included } = renderAgentInstructionSet([userGlobal, ...deepProjectFiles], { maxBytes: 316 })
+    const { rendered, included } = renderAgentInstructionSet([userGlobal, ...deepProjectFiles], { maxBytes: 317 })
 
     expect(rendered.text).toBe([
       '<system-reminder>',
-      deepProjectMarker(316),
+      deepProjectMarker(317),
       '',
       baselineIntro,
       '',
       'Instructions from: ~/.webot/AGENTS.md',
       '',
-      'g'.repeat(5),
+      'g'.repeat(4),
       '</system-reminder>',
     ].join('\n'))
     expect(included).toEqual([userGlobal])
-    expect(Buffer.byteLength(rendered.text, 'utf8')).toBeLessThanOrEqual(2 * 316)
+    expect(Buffer.byteLength(rendered.text, 'utf8')).toBeLessThanOrEqual(2 * 317)
   })
 
   it('merges a frameless project chain at exactly twice the budget and falls back to one budget one byte above', () => {
@@ -1464,15 +1464,15 @@ describe('workspace context rendering', () => {
       { absolutePath: '/home/user/.webot/AGENTS.md', displayPath: '~/.webot/AGENTS.md', content: 'g'.repeat(bytes) }
     )
     const deepestHeading = 'Instructions from: aaaaaaaaaa/bbbbbbbbbb/cccccccccc/dddddddddd/AGENTS.md'
-    expect(renderAgentInstructions(deepProjectFiles, { maxBytes: 318 }).text).toBe(`${deepProjectMarker(318)}\n\n${deepestHeading}\n\n`)
-    expect(renderAgentInstructions([userGlobal(6)], { maxBytes: 318 })).toMatchObject({ omitted: [], truncated: [] })
+    expect(renderAgentInstructions(deepProjectFiles, { maxBytes: 319 }).text).toBe(`${deepProjectMarker(319)}\n\n${deepestHeading}\n\n`)
+    expect(renderAgentInstructions([userGlobal(6)], { maxBytes: 319 })).toMatchObject({ omitted: [], truncated: [] })
 
-    const atBound = renderAgentInstructionSet([userGlobal(5), ...deepProjectFiles], { maxBytes: 318 })
-    const overBound = renderAgentInstructionSet([userGlobal(6), ...deepProjectFiles], { maxBytes: 318 })
+    const atBound = renderAgentInstructionSet([userGlobal(5), ...deepProjectFiles], { maxBytes: 319 })
+    const overBound = renderAgentInstructionSet([userGlobal(6), ...deepProjectFiles], { maxBytes: 319 })
 
     expect(atBound.rendered.text).toBe([
       '<system-reminder>',
-      deepProjectMarker(318),
+      deepProjectMarker(319),
       '',
       baselineIntro,
       '',
@@ -1485,9 +1485,9 @@ describe('workspace context rendering', () => {
       '',
       '</system-reminder>',
     ].join('\n'))
-    expect(Buffer.byteLength(atBound.rendered.text, 'utf8')).toBe(2 * 318)
+    expect(Buffer.byteLength(atBound.rendered.text, 'utf8')).toBe(2 * 319)
     expect(atBound.included).toEqual([userGlobal(5)])
-    expect(overBound.rendered.text).toBe('Workspace instruction budget 318 bytes: omitted ~/.webot/AGENTS.md, AGENTS.md, aaaaaaaaaa/AGENTS.md, '
+    expect(overBound.rendered.text).toBe('Workspace instruction budget 319 bytes: omitted ~/.webot/AGENTS.md, AGENTS.md, aaaaaaaaaa/AGENTS.md, '
       + 'aaaaaaaaaa/bbbbbbbbbb/AGENTS.md, aaaaaaaaaa/bbbbbbbbbb/cccccccccc/AGENTS.md; '
       + 'truncated aaaaaaaaaa/bbbbbbbbbb/cccccccccc/dddddddddd/AGENTS.md from 5000 to 0 bytes')
     expect(overBound.rendered.omitted[0]).toEqual({ absolutePath: '/home/user/.webot/AGENTS.md', displayPath: '~/.webot/AGENTS.md' })
@@ -1496,7 +1496,7 @@ describe('workspace context rendering', () => {
 
   it('keeps both chains whole when each fills its budget exactly and truncates both one byte lower', () => {
     const files = [
-      { absolutePath: '/home/user/.webot/AGENTS.md', displayPath: '~/.webot/AGENTS.md', content: 'g'.repeat(289) },
+      { absolutePath: '/home/user/.webot/AGENTS.md', displayPath: '~/.webot/AGENTS.md', content: 'g'.repeat(287) },
       { absolutePath: '/repo/AGENTS.md', displayPath: 'AGENTS.md', content: 'p'.repeat(296) },
     ]
     for (const file of files) {
@@ -1510,7 +1510,7 @@ describe('workspace context rendering', () => {
     expect(Buffer.byteLength(exact.rendered.text, 'utf8')).toBe(928)
     expect(exact.included).toEqual(files)
     expect(below.rendered.text.split('\n')[1]).toBe(
-      'Workspace instruction budget 599 bytes: truncated ~/.webot/AGENTS.md from 289 to 198 bytes, AGENTS.md from 296 to 212 bytes',
+      'Workspace instruction budget 599 bytes: truncated ~/.webot/AGENTS.md from 287 to 194 bytes, AGENTS.md from 296 to 212 bytes',
     )
     expect(below.rendered.omitted).toEqual([])
     expect(below.included).toEqual(files)
@@ -1525,13 +1525,13 @@ describe('workspace context rendering', () => {
 
     expect(rendered.text).toBe([
       '<system-reminder>',
-      'Workspace instruction budget 300 bytes: truncated ~/.webot/AGENTS.md from 1000 to 51 bytes, pkg/AGENTS.md from 1000 to 57 bytes',
+      'Workspace instruction budget 300 bytes: truncated ~/.webot/AGENTS.md from 1000 to 47 bytes, pkg/AGENTS.md from 1000 to 57 bytes',
       '',
       'Workspace instructions were omitted or truncated to fit the configured byte budget.',
       '',
       'Instructions from: ~/.webot/AGENTS.md',
       '',
-      'g'.repeat(51),
+      'g'.repeat(47),
       '',
       'Instructions from: pkg/AGENTS.md',
       '',
@@ -1605,13 +1605,13 @@ describe('workspace context rendering', () => {
     const rendered = renderAgentInstructions(files, { maxBytes: 700 })
 
     expect(rendered.truncated).toEqual([
-      { displayPath: '~/.webot/AGENTS.md', originalBytes: 1200, includedBytes: 297 },
+      { displayPath: '~/.webot/AGENTS.md', originalBytes: 1200, includedBytes: 294 },
       { displayPath: 'AGENTS.md', originalBytes: 1200, includedBytes: 312 },
     ])
     expect(rendered.text).toContain([
       'Instructions from: ~/.webot/AGENTS.md',
       '',
-      '规'.repeat(99),
+      '规'.repeat(98),
       '',
       'Instructions from: AGENTS.md',
       '',
@@ -1757,7 +1757,7 @@ describe('workspace context rendering', () => {
     expect(split).toEqual(fits)
     expect(Buffer.byteLength(split.text, 'utf8')).toBeGreaterThan(400)
     expect(truncated).toEqual({
-      text: batchText(['Workspace instruction budget 400 bytes: truncated a/AGENTS.md from 1000 to 41 bytes, ~/.webot/AGENTS.md from 1000 to 25 bytes', ''], 41, 25),
+      text: batchText(['Workspace instruction budget 400 bytes: truncated a/AGENTS.md from 1000 to 41 bytes, ~/.webot/AGENTS.md from 1000 to 21 bytes', ''], 41, 21),
       changes: large.map(item => item.change),
     })
   })
@@ -1773,11 +1773,11 @@ describe('workspace context rendering', () => {
         file: { absolutePath: '/repo/a/AGENTS.md', displayPath: 'a/AGENTS.md', content: 'p'.repeat(5000) },
       },
     ]
-    const atBoundItems = items(34)
-    expect(renderInstructionChanges(items(35).slice(0, 1), 321).changes).toHaveLength(1)
+    const atBoundItems = items(32)
+    expect(renderInstructionChanges(items(33).slice(0, 1), 321).changes).toHaveLength(1)
 
     const atBound = renderInstructionChanges(atBoundItems, 321)
-    const overBound = renderInstructionChanges(items(35), 321)
+    const overBound = renderInstructionChanges(items(33), 321)
 
     expect(atBound.changes).toEqual([atBoundItems[0]!.change])
     expect(atBound.text).toBe([
@@ -1788,7 +1788,7 @@ describe('workspace context rendering', () => {
       '',
       `These user-global instructions apply to all work. ${additionalGuidance}`,
       '',
-      'g'.repeat(34),
+      'g'.repeat(32),
       '',
       'Additional instructions from: a/AGENTS.md',
       '',

@@ -22,7 +22,8 @@ import {
 
 import { isExperimentalPackageName } from './experimental-package-policy.ts'
 // The independently published entry package owns platform-engine dependencies.
-const EXTERNAL_KIT_PACKAGES = new Set(['@deepseek-ai/libreoffice-kit'])
+const EXTERNAL_KIT_PACKAGE = '@deepseek-ai/libreoffice-kit'
+const EXTERNAL_KIT_PACKAGES = new Set([EXTERNAL_KIT_PACKAGE])
 const PROFILE_SOURCE = 'packages/util/official-bundles/src/bundles.ts'
 const PRESET_PATTERN = 'packages/bundle/web-app/presets/*.patch.yml'
 const RUNTIME_SECTIONS = ['dependencies', 'optionalDependencies', 'peerDependencies'] as const
@@ -143,7 +144,10 @@ export function verifyDefaultProductIsolation(root: string): ProductIsolationRes
     const pkg = packages.get(packageName)
     if (pkg !== undefined) add(pkg, origin)
     else if (EXTERNAL_KIT_PACKAGES.has(packageName)) return
-    else if (packageName.startsWith('@webot/')) failures.push(`${origin}: unknown workspace package ${name}`)
+    // Engine packages belong in the entry package's optionalDependencies, never in a product package's runtime.
+    else if (packageName.startsWith(`${EXTERNAL_KIT_PACKAGE}-`) || packageName.startsWith('@webot/')) {
+      failures.push(`${origin}: unknown workspace package ${name}`)
+    }
   }
   const dependency = (name: string, range: string, owner: Package, origin: string): void => {
     reference(name, origin, owner)

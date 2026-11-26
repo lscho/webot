@@ -1119,7 +1119,7 @@ with open(os.environ["SEEN"], "w") as seen:
         json.loads(line)
 
 
-def _install_fake_bundled_dsh(
+def _install_fake_bundled_webot(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Install a fake runtime package that records webot argv and serves lifecycle calls."""
@@ -1159,14 +1159,14 @@ def resolve_bundled_launch_args(mode=None):
     monkeypatch.delitem(sys.modules, "webot_runtime", raising=False)
 
 
-def test_client_default_launch_uses_bundled_dsh_sdk_profile_and_explicit_home(
+def test_client_default_launch_uses_bundled_webot_sdk_profile_and_explicit_home(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     env_dump = tmp_path / "env.json"
     home = tmp_path / "home"
     patch = tmp_path / "sdk.patch.yml"
     patch.write_text("[]\n")
-    _install_fake_bundled_dsh(tmp_path, monkeypatch)
+    _install_fake_bundled_webot(tmp_path, monkeypatch)
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("WEBOT_HOME", str(tmp_path / "ambient-home"))
     monkeypatch.delenv("WEBOT_CORDIS_CONFIG", raising=False)
@@ -1187,12 +1187,12 @@ def test_client_default_launch_uses_bundled_dsh_sdk_profile_and_explicit_home(
     }
 
 
-def test_client_accepts_explicit_environment_dsh_home(
+def test_client_accepts_explicit_environment_webot_home(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     env_dump = tmp_path / "env.json"
     home = tmp_path / "environment-home"
-    _install_fake_bundled_dsh(tmp_path, monkeypatch)
+    _install_fake_bundled_webot(tmp_path, monkeypatch)
 
     with HarnessClient(
         HarnessConfig(profile="custom", env={"ENV_DUMP": str(env_dump), "WEBOT_HOME": str(home)})
@@ -1206,10 +1206,10 @@ def test_client_accepts_explicit_environment_dsh_home(
     }
 
 
-def test_client_rejects_an_implicit_default_dsh_home(
+def test_client_rejects_an_implicit_default_webot_home(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    _install_fake_bundled_dsh(tmp_path, monkeypatch)
+    _install_fake_bundled_webot(tmp_path, monkeypatch)
     monkeypatch.delenv("WEBOT_HOME", raising=False)
 
     with pytest.raises(ValueError, match="explicit webot_home or non-empty WEBOT_HOME"):

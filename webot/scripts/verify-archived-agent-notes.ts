@@ -23,7 +23,7 @@ if (args.length > 0 && !writeMode) {
 const archiveRoot = resolve(agentNoteRoot, 'archived')
 const manifestPath = resolve(archiveRoot, 'manifest.json')
 const repoRoot = resolve(agentNoteRoot, '../..')
-const manifestRepoPath = '.agents/notes/archived/manifest.json'
+const manifestRepoRelativePath = '.agents/notes/archived/manifest.json'
 const errors: string[] = []
 const allowedRootFiles = new Set(['AGENTS.md', 'manifest.json'])
 const kinds = new Set<string>()
@@ -67,6 +67,9 @@ function runGit(args: string[]): string {
 
 function readBaselineManifest(ref: string): ArchiveManifest {
   runGit(['cat-file', '-e', `${ref}^{commit}`])
+  // Git pathspecs resolve from the repository root even when the gate runs from
+  // a nested checkout, so keep the project prefix from the current worktree.
+  const manifestRepoPath = `${runGit(['rev-parse', '--show-prefix']).trim()}${manifestRepoRelativePath}`
   const manifestEntry = runGit(['ls-tree', '--name-only', ref, '--', manifestRepoPath]).trim()
   if (manifestEntry === '') return { version: 1, files: {} }
   return parseArchiveManifest(runGit(['show', `${ref}:${manifestRepoPath}`]))

@@ -44,7 +44,7 @@ rm -rf -- \
 $ErrorActionPreference = 'Stop'
 @(
     (Join-Path $env:USERPROFILE '.webot'),
-    (Join-Path $env:APPDATA '@webot\webot-desktop'),
+    (Join-Path $env:APPDATA '@webot\desktop'),
     (Join-Path $env:LOCALAPPDATA '@webotdesktop-updater')
 ) | ForEach-Object {
     if (Test-Path -LiteralPath $_) {

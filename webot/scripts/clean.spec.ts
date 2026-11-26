@@ -102,7 +102,7 @@ describe('RepositoryCleaner', () => {
 
     await new RepositoryCleaner(root).clean()
 
-    expect(readdirSync(join(hoisted, '@webot'))).toEqual(['webot-live'])
+    expect(readdirSync(join(hoisted, '@webot'))).toEqual(['live'])
     expect(readdirSync(hoisted)).toEqual(['@webot'])
     expect(readdirSync(join(root, 'node_modules/@webot'))).toEqual([])
     expect(existsSync(join(hoisted, '@webot/live/package.json'))).toBe(true)

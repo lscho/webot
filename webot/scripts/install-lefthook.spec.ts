@@ -521,7 +521,7 @@ syncBuiltinESMExports()
     const result = await runInstaller(fixture, fixture.main)
 
     expect(result.status).toBe(1)
-    expect(result.stderr).toContain('dormant repository extension extensions.dshunknown')
+    expect(result.stderr).toContain('dormant repository extension extensions.webotunknown')
     expect(git(fixture, fixture.main, [
       'config', '--file', commonConfig, '--get', 'core.repositoryFormatVersion',
     ])).toBe('0')

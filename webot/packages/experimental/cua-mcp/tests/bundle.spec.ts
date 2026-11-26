@@ -47,7 +47,8 @@ describe('cua-mcp bundle', () => {
       'cua-mcp-presets', 'cua-mcp-preset', 'cua-mcp-computer-use', 'cua-mcp-provider', 'cua-mcp-provider-windows', 'cua-mcp',
     ])
     // The llm hub carries no adapter row, so no model request can leave this profile.
-    expect(inserted.map(entry => entry.name).filter(name => /llm|telemetry|otel|web|subagent|compaction|skill|plugin-manager/.test(name)))
+    expect(inserted.map(entry => entry.name)
+      .filter(name => /llm|telemetry|otel|web|subagent|compaction|skill|plugin-manager/.test(name.replace(/^@webot\//u, ''))))
       .toEqual(['@webot/llm'])
     expect(row('agent-loop')?.config).toEqual({ agents: [] })
     expect(row('cua-mcp-presets')?.config).toEqual({ default: 'cua-mcp' })

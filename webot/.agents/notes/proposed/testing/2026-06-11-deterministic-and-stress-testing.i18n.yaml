@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/proposed/testing/2026-06-11-deterministic-and-stress-testing.md
 /agent-note-deterministic-tests-the-replay-invariant-fixture-and-race-stress:
-  en: be428905817ec865
-  zh: 17628ecc63766939
+  en: 3545e6d5c16c195b
+  zh: efd3ec526756da1d
 /agent-note-deterministic-tests-the-replay-invariant-fixture-and-race-stress/problem:
   en: f53f96fa64894350
   zh: cb24d89ce7ed6d23

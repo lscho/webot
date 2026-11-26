@@ -152,10 +152,10 @@ export function prepareDevelopmentProject(options: DevelopmentProjectOptions): s
     ...mirrorDependencyLinks(options.dependencyDir, destinationModules),
     ...mirrorWorkspaceDependencies([options.cliDir, options.hostDir], destinationModules),
   ]
-  const webotLink = join(destinationModules, '@webot', 'webot')
+  const webotLink = join(destinationModules, '@webot', 'cli')
   removeOwnedPath(webotLink)
   linkDirectory(options.cliDir, webotLink)
-  const hostLink = join(destinationModules, '@webot', 'webot-desktop-host')
+  const hostLink = join(destinationModules, '@webot', 'desktop-host')
   removeOwnedPath(hostLink)
   linkDirectory(options.hostDir, hostLink)
   const sharedPackages = [...new Set([...names, '@webot/cli', '@webot/desktop-host'])].flatMap((name) => {

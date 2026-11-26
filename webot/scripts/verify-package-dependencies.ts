@@ -38,11 +38,31 @@ import {
 const GATE = 'verify-package-dependencies'
 const CORDIS = '@webot/cordis'
 /**
+ * Workspace members that keep their own release sequence. Rescoping put the vendored framework in the
+ * same `@webot` scope as the release family, so membership decides the tilde range.
+ */
+const VENDORED_WORKSPACE_PACKAGES = new Set([
+  CORDIS,
+  '@webot/cosmokit',
+  '@webot/schemastery',
+  '@webot/cordis-plugin-include',
+  '@webot/cordis-plugin-group',
+  '@webot/cordis-plugin-hmr',
+  '@webot/cordis-plugin-loader',
+  '@webot/cordis-plugin-logger-console',
+  '@webot/cordis-plugin-timer',
+])
+/**
  * Type packages declared only in the root devDependencies. Each package-local pnpm link is one more
  * location that TypeScript scans when it computes module specifiers for every JSX file.
+ * @param name - workspace package name.
+ * @returns the range the workspace protocol must use.
  */
 function workspaceRange(name: string): 'workspace:*' | 'workspace:~' {
-  return name === '@webot/cli' || name.startsWith('@webot/') ? 'workspace:*' : 'workspace:~'
+  const family = name.startsWith('@webot/')
+    && !VENDORED_WORKSPACE_PACKAGES.has(name)
+    && !name.startsWith('@webot/node-addon-system')
+  return family ? 'workspace:*' : 'workspace:~'
 }
 const RELEASE_MANIFEST_GLOB = 'packages/!(experimental)/*/package.json'
 /** Every package group, experimental included, follows the same published dependency policy. */

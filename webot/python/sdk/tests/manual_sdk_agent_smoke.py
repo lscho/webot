@@ -107,7 +107,7 @@ def run_smoke(repo_root: Path, keep_sessions: bool) -> None:
         server.server_close()
 
     if keep_sessions:
-        print(f"kept_dsh_home={webot_home}")
+        print(f"kept_webot_home={webot_home}")
     else:
         shutil.rmtree(webot_home)
         print("removed temporary webot home")

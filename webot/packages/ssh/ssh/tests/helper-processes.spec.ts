@@ -200,7 +200,7 @@ describe.skipIf(process.platform === 'win32')('SSH helper process settlement', (
 
   it('rolls back a listener path that exceeds the operating system socket limit', async () => {
     const root = await mkdtemp('/tmp/webot-ssh-long-')
-    const longRoot = `${root}/${'x'.repeat(140)}`
+    const longRoot = `${root}/${'x'.repeat(220)}`
     await mkdir(longRoot)
     const owner = new RemoteProcesses(new Context(), longRoot, 1, 5000)
     try {

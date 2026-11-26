@@ -412,12 +412,12 @@ describe('release families', () => {
     const installed = member('apps/cli', '@webot/cli')
 
     expect(() => { webot.validatePayload(installed, ['package/lib/index.js', 'package/src/bin.ts']) })
-      .toThrow(/@webot\/webot packed no documentation/)
+      .toThrow(/@webot\/cli packed no documentation/)
     expect(() => { webot.validatePayload(installed, ['package/lib/index.js', 'package/docs/guide.md', 'package/src/bin.ts']) })
-      .toThrow(/@webot\/webot packed no upgrade guide index/)
+      .toThrow(/@webot\/cli packed no upgrade guide index/)
     const docs = ['package/docs/guide.md', 'package/docs/upgrade-guide/README.md']
     expect(() => { webot.validatePayload(installed, ['package/lib/index.js', ...docs]) })
-      .toThrow(/@webot\/webot packed no source/)
+      .toThrow(/@webot\/cli packed no source/)
     expect(() => { webot.validatePayload(installed, ['package/lib/index.js', ...docs, 'package/src/bin.ts']) })
       .not.toThrow()
   })

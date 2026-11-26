@@ -116,8 +116,8 @@ final class CapabilitiesFixture: NSObject, NSApplicationDelegate, NSWindowDelega
             self.persist()
         }
         window.contentView!.addSubview(pad)
-        if Bundle.main.object(forInfoDictionaryKey: "DSHFixtureBackground") as? Bool == true || CommandLine.arguments.contains("--background") {
-            if Bundle.main.object(forInfoDictionaryKey: "DSHFixtureKeyboard") as? Bool == true {
+        if Bundle.main.object(forInfoDictionaryKey: "WebotFixtureBackground") as? Bool == true || CommandLine.arguments.contains("--background") {
+            if Bundle.main.object(forInfoDictionaryKey: "WebotFixtureKeyboard") as? Bool == true {
                 window.makeFirstResponder(pad)
                 window.orderBack(nil)
             } else { window.orderFront(nil) }
@@ -177,7 +177,7 @@ if CommandLine.arguments.dropFirst().first == "--buttons" {
     print(String(data: try! JSONSerialization.data(withJSONObject: values), encoding: .utf8)!)
     exit(0)
 }
-let statePath = CommandLine.arguments.dropFirst().first ?? Bundle.main.object(forInfoDictionaryKey: "DSHFixtureStatePath") as? String
+let statePath = CommandLine.arguments.dropFirst().first ?? Bundle.main.object(forInfoDictionaryKey: "WebotFixtureStatePath") as? String
 if let statePath {
     let application = NSApplication.shared
     application.setActivationPolicy(.regular)

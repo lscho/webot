@@ -22,7 +22,7 @@ async function readDisplay(files: PackageFiles, manifest: Manifest, inlineBytes 
 
 describe('parseSources', () => {
   it('reads package names and repository URLs, ignoring comments, blanks, and repeats', () => {
-    expect(parseSources('# market\n\n@scope/webot-a\ndsh-b\nhttps://github.com/o/r.git\nhttps://github.com/o/r/\ndsh-b\nhttps://gitlab.example.com/g/sub/r\n')).toEqual([
+    expect(parseSources('# market\n\n@scope/webot-a\nwebot-b\nhttps://github.com/o/r.git\nhttps://github.com/o/r/\nwebot-b\nhttps://gitlab.example.com/g/sub/r\n')).toEqual([
       { kind: 'npm', line: '@scope/webot-a', name: '@scope/webot-a' },
       { kind: 'npm', line: 'webot-b', name: 'webot-b' },
       { kind: 'git', line: 'https://github.com/o/r.git', url: 'https://github.com/o/r' },
@@ -109,7 +109,7 @@ describe('findBundlePackages', () => {
       'other/package.json': bundle('other'),
     })
     const warnings: string[] = []
-    expect(await findBundlePackages(files, (message) => { warnings.push(message) })).toEqual(['webot-x', 'packages/core/c', 'plugins/a', 'single', 'tools/group/b'])
+    expect(await findBundlePackages(files, (message) => { warnings.push(message) })).toEqual(['packages/core/c', 'plugins/a', 'single', 'tools/group/b', 'webot-x'])
     expect(warnings).toEqual(['workspace glob "missing" matches no directory'])
   })
 
@@ -127,7 +127,7 @@ describe('findBundlePackages', () => {
       'broken/package.json': '{',
       'array/package.json': '[]',
     })
-    expect(await findBundlePackages(files)).toEqual(['a/b/c', 'webot-pet', 'plugins/webot'])
+    expect(await findBundlePackages(files)).toEqual(['a/b/c', 'plugins/webot', 'webot-pet'])
     expect(await readManifest(files, 'broken')).toBeUndefined()
     expect(await readManifest(files, 'array')).toBeUndefined()
   })

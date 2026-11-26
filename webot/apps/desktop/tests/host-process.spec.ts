@@ -91,7 +91,7 @@ process.send({ type: 'starting', runId: 'c254ab28-97c9-4382-95e6-2db9c66f98c8' }
 function projectWithHost(source = HTTP_HOST): string {
   const project = mkdtempSync(join(tmpdir(), 'webot-desktop-host-test-'))
   roots.push(project)
-  const packageRoot = join(project, 'node_modules', '@webot', 'webot-desktop-host')
+  const packageRoot = join(project, 'node_modules', '@webot', 'desktop-host')
   mkdirSync(join(packageRoot, 'lib'), { recursive: true })
   writeFileSync(join(packageRoot, 'package.json'), '{"name":"@webot/desktop-host","type":"module"}\n')
   writeFileSync(join(packageRoot, 'lib', 'index.js'), source)

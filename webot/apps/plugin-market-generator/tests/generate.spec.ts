@@ -294,7 +294,7 @@ it('refreshes optional metrics outside source caches and keeps plugins on metric
   expect(first.failures).toEqual([])
   expect(first.index.metadata?.sortKeys).toEqual(actual.METRIC_DECLARATIONS)
   expect(first.index.plugins[0]?.metadata).toEqual({ keywords: ['tools'], sortKeys: { github_stars: 0, npm_weekly_downloads: 42 } })
-  expect(metricUrls).toContain('https://api.npmjs.org/downloads/point/last-week/%40scope%2Fdsh-a')
+  expect(metricUrls).toContain('https://api.npmjs.org/downloads/point/last-week/%40scope%2Fwebot-a')
   vi.mocked(metricReader).mockImplementationOnce(actual.metricReader)
   const { githubToken: _token, ...withoutToken } = opts
   const disabled = await generate(withoutToken)

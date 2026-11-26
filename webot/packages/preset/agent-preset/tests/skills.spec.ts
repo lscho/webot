@@ -212,13 +212,13 @@ describe('the shipped webot-doc skill', () => {
   it.skipIf(process.platform === 'win32')('documents shell commands that locate a package and list upgrade index sections', (test) => {
     const install = realpathSync(mkdtempSync(join(tmpdir(), 'webot-doc-commands-')))
     test.onTestFinished(() => { rmSync(install, { recursive: true, force: true }) })
-    const pkg = join(install, 'node_modules', '@webot', 'webot-tool-bash')
+    const pkg = join(install, 'node_modules', '@webot', 'tool-bash')
     mkdirSync(pkg, { recursive: true })
     writeFileSync(join(pkg, 'package.json'), '{"name":"@webot/tool-bash"}\n')
     mkdirSync(join(install, 'docs', 'upgrade-guide'), { recursive: true })
     writeFileSync(join(install, 'docs', 'upgrade-guide', 'README.md'), '# Upgrade guides\r\n\r\n## v2.0.0\r\n\r\n| row |\n## v1.0.0\n')
     const cwd = join(install, 'unrelated-workspace')
-    const decoy = join(cwd, 'node_modules', '@webot', 'webot-tool-bash')
+    const decoy = join(cwd, 'node_modules', '@webot', 'tool-bash')
     mkdirSync(decoy, { recursive: true })
     writeFileSync(join(decoy, 'package.json'), '{"name":"@webot/tool-bash"}\n')
     mkdirSync(join(pkg, 'src'))
@@ -242,7 +242,7 @@ describe('the shipped webot-doc skill', () => {
   it.skipIf(spawnSync('pwsh', ['-NoProfile', '-Command', 'exit 0']).status !== 0)('documents a PowerShell process form that waits for the runtime', (test) => {
     const install = realpathSync(mkdtempSync(join(tmpdir(), 'webot-doc-pwsh-')))
     test.onTestFinished(() => { rmSync(install, { recursive: true, force: true }) })
-    const pkg = join(install, 'node_modules', '@webot', 'webot-tool-bash')
+    const pkg = join(install, 'node_modules', '@webot', 'tool-bash')
     mkdirSync(pkg, { recursive: true })
     writeFileSync(join(pkg, 'package.json'), '{"name":"@webot/tool-bash"}\n')
     const command = /```powershell\n([\s\S]+?)\n```/u.exec(readFileSync(join(skill, 'references', 'locate-docs.md'), 'utf8'))?.[1]

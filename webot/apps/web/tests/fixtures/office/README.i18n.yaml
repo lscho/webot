@@ -3,5 +3,5 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write apps/web/tests/fixtures/office/README.md
 /binary-office-fixtures:
-  en: 46d02235defcc967
-  zh: 3319932b12f968cd
+  en: 1c8fca66493d2d3d
+  zh: 5ba5eaf19078aa78

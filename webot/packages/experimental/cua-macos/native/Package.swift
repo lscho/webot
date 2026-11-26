@@ -2,7 +2,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "DSHCUANative",
+    name: "WebotCUANative",
     platforms: [.macOS(.v14)],
     products: [.executable(name: "webot-cua-native", targets: ["CuaNative"])],
     targets: [
