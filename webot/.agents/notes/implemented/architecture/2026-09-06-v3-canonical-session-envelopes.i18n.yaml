@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for 2026-09-06-v3-canonical-session-envelopes.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-06-v3-canonical-session-envelopes.md
+/agent-note-canonical-v3-session-event-envelopes:
+  en: 55c83e3f6418ff10
+  zh: 66293429b32dbb82
+/agent-note-canonical-v3-session-event-envelopes/problem:
+  en: 60cc4d9e1122118f
+  zh: c1e8d767dc1999e8
+/agent-note-canonical-v3-session-event-envelopes/decision:
+  en: f75747b415bfd13b
+  zh: 18e5e35853e4b506
+/agent-note-canonical-v3-session-event-envelopes/decision/validation-ownership:
+  en: 6fb18468df0b93e1
+  zh: 8dd4dd58a883884f
+/agent-note-canonical-v3-session-event-envelopes/decision/released-v2-to-v3-conversion:
+  en: 249e7afa0130d1a5
+  zh: b8db5c7c8d1df22e
+/agent-note-canonical-v3-session-event-envelopes/alternatives-considered:
+  en: 08c196bc596a0b2a
+  zh: 55bbbec345e9a078
+/agent-note-canonical-v3-session-event-envelopes/consequences:
+  en: aa21acf877bceb30
+  zh: d5e8dabbe0fd52bf
+/agent-note-canonical-v3-session-event-envelopes/verification:
+  en: 31ec0b1095035042
+  zh: 05d9f08138da1136

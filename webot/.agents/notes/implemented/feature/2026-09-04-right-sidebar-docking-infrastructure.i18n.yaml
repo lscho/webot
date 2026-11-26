@@ -1,0 +1,43 @@
+# Bilingual-pair consistency record for 2026-09-04-right-sidebar-docking-infrastructure.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-09-04-right-sidebar-docking-infrastructure.md
+/agent-note-right-sidebar-docking-infrastructure:
+  en: 79b15650722025e5
+  zh: 86087c40461ead75
+/agent-note-right-sidebar-docking-infrastructure/problem:
+  en: dae256ae605900f2
+  zh: 11e9c51126ad836c
+/agent-note-right-sidebar-docking-infrastructure/decision:
+  en: ebcab4a4e4c0f287
+  zh: 40845ab3b2b50d6f
+/agent-note-right-sidebar-docking-infrastructure/decision/package-topology:
+  en: 537557c37e00fca2
+  zh: 69e85b71253d9653
+/agent-note-right-sidebar-docking-infrastructure/decision/layout-engine:
+  en: af79bc03cd8e8f72
+  zh: 88145221570301bf
+/agent-note-right-sidebar-docking-infrastructure/decision/the-frame-s-right-column:
+  en: af7c98bbcebccc6b
+  zh: 8c0b8a898fc335b4
+/agent-note-right-sidebar-docking-infrastructure/decision/state:
+  en: 6a2c75ec7b485fec
+  zh: 895bfd3977b4f7b8
+/agent-note-right-sidebar-docking-infrastructure/decision/beyond-the-surface:
+  en: 46a680a486cffb89
+  zh: 823da9735907b823
+/agent-note-right-sidebar-docking-infrastructure/decision/entry-points-and-removals:
+  en: 04ff0a001f313660
+  zh: 9da91fb72fbbd766
+/agent-note-right-sidebar-docking-infrastructure/alternatives-considered:
+  en: 6569babd25fc0599
+  zh: f9d93c937b2cad60
+/agent-note-right-sidebar-docking-infrastructure/consequences:
+  en: deb3f1a934c49958
+  zh: 040de05a3c602858
+/agent-note-right-sidebar-docking-infrastructure/testing:
+  en: c7ca930dede9f819
+  zh: 44c76a4faefe7268
+/agent-note-right-sidebar-docking-infrastructure/deferred:
+  en: 6c2cd149c6ecf2b0
+  zh: b2673dee64de6bd6

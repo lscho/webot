@@ -1,0 +1,76 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/web/web/README.md
+/:
+  en: 31868a4f15364a93
+  zh: 86824e1a18e237a7
+/webot-web:
+  en: 6e4e44aa575c269c
+  zh: 0e4938dc7bd3e21d
+/webot-web/summary:
+  en: 210ca3b37020cad4
+  zh: 0ed28db8bc870856
+/webot-web/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-web/use-this-package:
+  en: 1b949518b28cd3b7
+  zh: f02654cca201f401
+/webot-web/use-this-package/when-to-choose-it:
+  en: d6df617d7304148b
+  zh: 4500b65fcdbe6474
+/webot-web/use-this-package/minimal-configuration:
+  en: f458ab387d934a9b
+  zh: b14ff771d53b899b
+/webot-web/use-this-package/searching-and-fetching:
+  en: df5536840d40e2c0
+  zh: 748191322f634dc4
+/webot-web/use-this-package/provider-selection:
+  en: 159f48f1ee8f3ed7
+  zh: 49e1715d394f4eac
+/webot-web/use-this-package/listing-providers:
+  en: 3d40a4c74e3eb65b
+  zh: 2a52a5cd93b6d501
+/webot-web/use-this-package/listing-providers/add-another-provider:
+  en: 9b221b6f9ee7ba92
+  zh: 64b9fe351fe6cfb5
+/webot-web/use-this-package/search-and-fetch-readiness:
+  en: 83aa41732434e602
+  zh: 1add96fe1c5d47b3
+/webot-web/use-this-package/failures-and-recovery:
+  en: d8d09ed3839f6474
+  zh: 7164d902f333592a
+/webot-web/understand-the-implementation:
+  en: a3364d8193deb7f0
+  zh: d1c4afbf25a7ae4d
+/webot-web/understand-the-implementation/design-philosophy:
+  en: 37cecf7386caa27c
+  zh: 11eb1701574cfa95
+/webot-web/understand-the-implementation/source-map:
+  en: 2d8d315dba3b5f1e
+  zh: dca7443453d96ba7
+/webot-web/understand-the-implementation/data-model:
+  en: c881cc5be1365b84
+  zh: 6f54ffd87e798199
+/webot-web/understand-the-implementation/selection-flow:
+  en: 0472b53e93e9c7dc
+  zh: 63bd2d31724681e1
+/webot-web/further-exploration:
+  en: 592660d95c871c84
+  zh: b2271ceb5f04bca5
+/webot-web/model-experience:
+  en: d7b23919088c2dd4
+  zh: 6e1b95d8cf5ff353
+/webot-web/model-experience/kv-cache-effect:
+  en: 40294c1c31b74824
+  zh: d75d48f485447a74
+/webot-web/known-limitations-and-deferred-work:
+  en: 3ace15b1443967f2
+  zh: 40a2cbe71c004f4f
+/webot-web/known-limitations-and-deferred-work/dev-note:
+  en: 7f775cc79dbce94b
+  zh: 12b8f68f9e7c48ca
+/webot-web/known-limitations-and-deferred-work/dev-note/future-observing-provider-state:
+  en: a4ece830bb4d86ba
+  zh: 6e6fa8b9b407f142

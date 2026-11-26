@@ -1,0 +1,26 @@
+- name: '@webot/llm'
+- name: '@webot/session'
+- name: '@webot/session-projection'
+- name: '@webot/system-prompt'
+- name: '@webot/tools'
+- name: '@webot/tool-executor-native'
+- name: '@webot/agent'
+- name: '@webot/agent-loop'
+  config:
+    agents: []
+- name: '@webot/credentials-local'
+  config:
+    path: {{credentials}}
+    watch: false
+- name: '@webot/deepseek-auth'
+- name: '@webot/llm-deepseek-api-key'
+  config:
+    apiKeyEnv: DEEPSEEK_API_KEY
+    baseURL: {{endpoint}}
+    thinking: enabled
+    reasoningEffort: high
+    maxTokens: 256000
+    streamIdleTimeoutMs: 300000
+- name: '@webot/llm-deepseek-account'
+  config:
+    baseURL: {{endpoint}}

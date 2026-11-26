@@ -1,0 +1,87 @@
+{
+  "name": "@webot/experimental-inspector",
+  "description": "Experimental cross-realm CDP hub for Host debugging and Client Runtime inspection",
+  "version": "0.2.3-alpha.2",
+  "icon": "./icon.svg",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/experimental/inspector"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./locale/*.json": "./locale/*.json",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "webot": {
+    "client": {
+      "inject": [],
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "files": [
+    "icon.svg",
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/client.*.js",
+    "lib/worker.js",
+    "lib/devtools/**",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@webot/app-boot": "workspace:*",
+    "@webot/util-crypto": "workspace:*",
+    "@webot/schemastery": "workspace:~",
+    "open": "^11.0.2",
+    "serve-static": "^2.2.1",
+    "ws": "^8.21.3"
+  },
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "chrome-devtools-frontend": "1.0.1638082",
+    "@types/serve-static": "^2.2.0",
+    "@webot/client-test-runtime": "workspace:*",
+    "@testing-library/react": "^16.3.3",
+    "@webot/client-ui-renderer": "workspace:*",
+    "@webot/client-ui-layout": "workspace:*",
+    "@webot/client-shortcuts": "workspace:*",
+    "@webot/client-store": "workspace:*",
+    "@webot/client-ui-slots": "workspace:*",
+    "@webot/client-ui-primitives": "workspace:*",
+    "@webot/client-locale": "workspace:*",
+    "react": "^18.2.0",
+    "@webot/cordis": "workspace:~",
+    "@webot/cordis-plugin-include": "workspace:~",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/host-webserver": "workspace:*",
+    "@webot/cmdline": "workspace:*",
+    "@webot/client-connection": "workspace:*",
+    "@types/ws": "^8.18.1",
+    "playwright": "^1.49.0",
+    "tsx": "^4.23.13",
+    "@webot/brand": "workspace:*",
+    "@webot/client-modules": "workspace:*"
+  }
+}

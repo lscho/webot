@@ -1,0 +1,58 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/lsp/lsp/README.md
+/:
+  en: 1a8099ab9b557ff7
+  zh: 7054b2eab0e1fda8
+/webot-lsp:
+  en: 354fb797a646a48e
+  zh: 0c6ab5391ad76b98
+/webot-lsp/summary:
+  en: 556d8acd3196b698
+  zh: c48a2852c0c0d20e
+/webot-lsp/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-lsp/use-this-package:
+  en: 39ddcc57203b5a43
+  zh: ee46b6bb58434337
+/webot-lsp/use-this-package/when-to-choose-it:
+  en: 104953d3732e7d81
+  zh: 54acd5d4742bd728
+/webot-lsp/use-this-package/composing-a-navigation-stack:
+  en: a359f2aef9b8b9a5
+  zh: 02f0bd75c95623f4
+/webot-lsp/use-this-package/the-four-operations:
+  en: 201a9b2f8dfb13eb
+  zh: c9041adde15602c1
+/webot-lsp/use-this-package/failures-and-recovery:
+  en: eeeff6f68bba6807
+  zh: a83372441c505bb6
+/webot-lsp/understand-the-implementation:
+  en: 1e0acac55fc6c314
+  zh: fe4ebe8a86dc480f
+/webot-lsp/understand-the-implementation/design-philosophy:
+  en: e62693b8631df1f1
+  zh: 0a2844ff76a83a6b
+/webot-lsp/understand-the-implementation/source-map:
+  en: e55348a20404ecc4
+  zh: 4087895411a4b68c
+/webot-lsp/understand-the-implementation/registration-and-selection-lifecycle:
+  en: 549e97f436b1570c
+  zh: df0436c58dd31175
+/webot-lsp/further-exploration:
+  en: 5f97eee9dd15155b
+  zh: d58e29cc653885da
+/webot-lsp/model-experience:
+  en: b4ba85871585ca7b
+  zh: a0f87ba0dcc686fa
+/webot-lsp/model-experience/kv-cache-effect:
+  en: 96a3a9b667fcbae5
+  zh: c6c1d4d3c0eeb848
+/webot-lsp/known-limitations-and-deferred-work:
+  en: e7ba99257e4da9e6
+  zh: e384e82d4c707af1
+/webot-lsp/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

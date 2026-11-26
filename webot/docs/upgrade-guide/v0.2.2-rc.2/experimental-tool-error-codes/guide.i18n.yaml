@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.2-rc.2/experimental-tool-error-codes/guide.md
+/:
+  en: 4d6f7a78d1415f20
+  zh: a5a906f4f1266243
+/experimental-plugin-failures-carry-error-codes:
+  en: d4623106204e8f01
+  zh: 60322ee6abb2d969
+/experimental-plugin-failures-carry-error-codes/change:
+  en: dfd1da72eb9dd192
+  zh: 3e78ac9e5257c5ca
+/experimental-plugin-failures-carry-error-codes/migration:
+  en: 6365d4f60118cf64
+  zh: c2f1378dee8ea4b4

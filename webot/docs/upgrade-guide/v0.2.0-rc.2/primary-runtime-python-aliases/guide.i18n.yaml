@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.0-rc.2/primary-runtime-python-aliases/guide.md
+/:
+  en: a4f973e3aed3cbb1
+  zh: e33e5eb33838f82e
+/custom-python-runtime-aliases-must-target-a-sibling-interpreter:
+  en: b4d8282362fb0f10
+  zh: 8f9411e656fbab79
+/custom-python-runtime-aliases-must-target-a-sibling-interpreter/change:
+  en: a45c04d5fa9df7d4
+  zh: 9f5448831f40a5ff
+/custom-python-runtime-aliases-must-target-a-sibling-interpreter/migration:
+  en: 20c753c57c5ea8a9
+  zh: b4cbe502c2e277bc

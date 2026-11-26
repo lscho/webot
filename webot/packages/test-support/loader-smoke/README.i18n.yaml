@@ -1,0 +1,58 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/test-support/loader-smoke/README.md
+/:
+  en: 00a7ac59f751e4d0
+  zh: 35334966b956621d
+/webot-loader-smoke:
+  en: da9269d6d477c7db
+  zh: 74e9edcf0a530d6c
+/webot-loader-smoke/summary:
+  en: 2162948065bf1c19
+  zh: 0da46763bb87ad7e
+/webot-loader-smoke/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-loader-smoke/use-this-package:
+  en: 682780f6cbeb85cb
+  zh: 07a2458db985471a
+/webot-loader-smoke/use-this-package/booting-an-application-fixture:
+  en: c4ec684123e85efd
+  zh: fd1c20bd7e2a91ef
+/webot-loader-smoke/use-this-package/testing-a-shipped-profile:
+  en: 5bc7496013ba4e2b
+  zh: f736e3292006ab00
+/webot-loader-smoke/use-this-package/driving-a-fixture-turn:
+  en: c99402b3d2219738
+  zh: cbff00f4bfb7d625
+/webot-loader-smoke/use-this-package/source-or-built-mode:
+  en: ab50f7775e694a0a
+  zh: 4ea6025ee40586ca
+/webot-loader-smoke/use-this-package/what-can-go-wrong:
+  en: 1c17fe49b318416f
+  zh: 0515ef08fc920172
+/webot-loader-smoke/understand-the-implementation:
+  en: 3ffb8df759bf5071
+  zh: a93d3dd6472d9782
+/webot-loader-smoke/understand-the-implementation/design:
+  en: 7e8d3659c2eee25f
+  zh: 1bf5e92668947f1c
+/webot-loader-smoke/understand-the-implementation/source-map:
+  en: 1dd2e4e1cd1fad2d
+  zh: 4783ddacfbcf2cd5
+/webot-loader-smoke/further-exploration:
+  en: bf6042c62dad874c
+  zh: a756ba917b04ef8a
+/webot-loader-smoke/model-experience:
+  en: 27696a3c4d31d171
+  zh: 48b6df074e0b0911
+/webot-loader-smoke/model-experience/kv-cache-effect:
+  en: c204a02c386ca3a0
+  zh: ce9b24304f9644aa
+/webot-loader-smoke/known-limitations-and-deferred-work:
+  en: a3e0e21178bb00cc
+  zh: f3dc6139370330f6
+/webot-loader-smoke/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

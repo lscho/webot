@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-09-24-auto-review-user-approval-fallback.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-09-24-auto-review-user-approval-fallback.md
+/agent-note-auto-review-asks-the-user-after-a-denial:
+  en: c2f12735b6c43900
+  zh: 07cd959e283b2272
+/agent-note-auto-review-asks-the-user-after-a-denial/problem:
+  en: 63805c0dcac8eaf3
+  zh: 4a4371203aedd473
+/agent-note-auto-review-asks-the-user-after-a-denial/decision:
+  en: 375b350e4efa437c
+  zh: 439d8241d862b511
+/agent-note-auto-review-asks-the-user-after-a-denial/alternatives-considered:
+  en: 01f71dd10849f925
+  zh: 8b79a7e149a9a60c
+/agent-note-auto-review-asks-the-user-after-a-denial/consequences:
+  en: 822a4241ddf39448
+  zh: dd05997932eed142

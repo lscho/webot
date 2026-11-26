@@ -1,0 +1,61 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/jobs/jobs/README.md
+/:
+  en: 4055a3bc920e4ac2
+  zh: 3bc99f3b5bc2fd71
+/webot-jobs:
+  en: bb8d3fa3eeac3961
+  zh: b20afabad151711b
+/webot-jobs/summary:
+  en: 548878c97d1049cf
+  zh: 1e20fcb6facd6cf2
+/webot-jobs/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-jobs/use-this-package:
+  en: 7415b6039cfcda81
+  zh: 7948afcaa8775f0e
+/webot-jobs/use-this-package/what-a-background-job-gives-you:
+  en: a0f17c6ab9cba5f1
+  zh: 6d07f9ba5ac4c5af
+/webot-jobs/use-this-package/the-ownership-boundary:
+  en: 167ab1eab8fad704
+  zh: 7da554826fb483c1
+/webot-jobs/use-this-package/starting-background-work-needs-a-controller:
+  en: ff1c28c15974a82c
+  zh: a0de2ae2556d0cd5
+/webot-jobs/use-this-package/smallest-working-composition:
+  en: f551486cdbb14a26
+  zh: f7427d28d9325edb
+/webot-jobs/use-this-package/what-can-go-wrong:
+  en: 11a642faa1856789
+  zh: ffdc16cd7214cff7
+/webot-jobs/understand-the-implementation:
+  en: 7e13d669ecc96d59
+  zh: b5fe7ae65812d926
+/webot-jobs/understand-the-implementation/design-philosophy:
+  en: a2917256bf88332a
+  zh: c84bc5b7d0bbfa95
+/webot-jobs/understand-the-implementation/source-map:
+  en: c2a2db63daf67fd3
+  zh: d86092f2641a641b
+/webot-jobs/understand-the-implementation/service-operations:
+  en: 54aaa0535423ef03
+  zh: 32222c18b553fc01
+/webot-jobs/further-exploration:
+  en: d454d54f5eb0bcaa
+  zh: 30ecf8aac89b6db5
+/webot-jobs/model-experience:
+  en: efb58cac0fc08163
+  zh: 838791f77fd79917
+/webot-jobs/model-experience/kv-cache-effect:
+  en: e290ccc9b3c92c08
+  zh: d75d48f485447a74
+/webot-jobs/known-limitations-and-deferred-work:
+  en: bf4e5e0bd25d579e
+  zh: ed995c02012f0c72
+/webot-jobs/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

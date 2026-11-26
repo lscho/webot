@@ -1,0 +1,106 @@
+# The SDK application over webot-base. Stdout belongs exclusively to JSON-RPC.
+
+- id: system-prompt
+  config:
+    personaPrefix: >-
+      You are a coding agent powered by the {{model}} model.
+
+- id: session-title-llm
+  disabled: true
+
+- insert:
+    - id: sdk-app-startup
+      name: '@webot/sdk-app'
+      config:
+        profile: sdk
+
+    - id: sdk-jsonrpc-server
+      name: '@webot/sdk-jsonrpc-server'
+      inject: [sdkAppStartup, loader]
+      config:
+        maxTokensAsSuccess: !!js "process.env.WEBOT_MAX_TOKENS_AS_SUCCESS === undefined ? true : JSON.parse(process.env.WEBOT_MAX_TOKENS_AS_SUCCESS)"
+
+- id: hmr
+  disabled: true
+
+- id: tool-plugin-manager
+  disabled: false
+
+# SDK clients receive recommendation blocks in the final response. Training profiles can
+# omit both skills with an action-cards patch setting config.enabled to false.
+- insert:
+    - id: action-cards
+      name: '@webot/action-cards'
+    - id: creation-recommendations
+      name: '@webot/creation-recommendations'
+    - id: plugin-recommendations
+      name: '@webot/plugin-recommendations'
+
+# WEBOT_PRIMARY_RUNTIME names the primary runtime; the packaged launcher fills it
+# from its download cache when unset, and an empty value opts out. Each row can
+# be patched independently. Office skills and the Office tools always load, and
+# the skills use their packaged assets. With a primary runtime the skills select
+# `workspace-dependencies` and use its Python environment; without one they
+# select `user` and direct the model to the user's Python.
+- insert:
+    - id: office-kit
+      name: '@webot/office-kit'
+      config:
+        outputDirectory: !!js webotHomePath('office-kit', 'outputs')
+
+    # The Office tools stay registered without Kit; calls report the service's unavailable error.
+    - id: tool-office
+      name: '@webot/tool-office'
+
+    - id: workspace-dependencies
+      name: '@webot/tool-workspace-dependencies'
+      disabled: !!js "!process.env.WEBOT_PRIMARY_RUNTIME"
+      config:
+        source: !!js "process.getBuiltinModule('node:path').resolve(process.env.WEBOT_PRIMARY_RUNTIME ?? '')"
+
+    - id: skill-office
+      name: '@webot/skill-office'
+      config:
+        pythonEnvironment: !!js "process.env.WEBOT_PRIMARY_RUNTIME ? 'workspace-dependencies' : 'user'"
+
+# The skill catalog lists webot-doc, as the Desktop standard, PTC, and Creator
+# presets do; its instructions load only when the model calls `skill`. The
+# path resolves through this package's `@webot/agent-preset`
+# dependency, which no plugin row names.
+- id: skill-filesystem
+  config:
+    customSkillDirs:
+      - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@webot/agent-preset/package.json')), 'skills')
+
+# Share native desktop tools and model context without starting a Web server.
+- insert:
+    - id: connection
+      name: '@webot/client-connection'
+
+    - id: file-upload
+      name: '@webot/client-file-upload'
+
+    - id: workspace
+      name: '@webot/workspace'
+
+    - id: schedule
+      name: '@webot/schedule'
+      inject: [sdkSessionActivation]
+
+    - id: time-context
+      name: '@webot/time-context'
+
+    - id: tool-schedule
+      name: '@webot/tool-schedule'
+
+    - id: tool-ask-user
+      name: '@webot/tool-ask-user'
+
+    - id: present
+      name: '@webot/tool-present'
+
+    - id: file-reference-local
+      name: '@webot/file-reference-local'
+
+    - id: deliverable-file-references
+      name: '@webot/deliverable-file-references'

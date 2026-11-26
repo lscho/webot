@@ -1,0 +1,91 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/llm/llm-deepseek/README.md
+/:
+  en: c6924d7c0d7c82ff
+  zh: 95fbf06db428f532
+/webot-llm-deepseek:
+  en: 4c9aee86a4dcc0f4
+  zh: 332775c00e3a1adf
+/webot-llm-deepseek/summary:
+  en: 0b8d8b7cdba8b041
+  zh: bcf088d8b8033fd5
+/webot-llm-deepseek/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-llm-deepseek/use-this-package:
+  en: c7087b1f3cfd1d18
+  zh: 2b0c1a6c3198232d
+/webot-llm-deepseek/use-this-package/when-to-choose-it:
+  en: 3fda213996cce725
+  zh: 5a59f157d87c0953
+/webot-llm-deepseek/use-this-package/minimal-configuration:
+  en: d3370181c183b885
+  zh: 80b682e4ed60c1ba
+/webot-llm-deepseek/use-this-package/endpoint-and-wire-format:
+  en: 8bfbcddcd42ec179
+  zh: 09f5d41bdfb4d13f
+/webot-llm-deepseek/use-this-package/account-credentials:
+  en: bad44dbfbae50072
+  zh: bd1d5458a0329825
+/webot-llm-deepseek/use-this-package/streaming-with-thinking-and-images:
+  en: baab62ea4b39b382
+  zh: d00aca9dde9383bb
+/webot-llm-deepseek/use-this-package/dynamic-configuration:
+  en: 49290fc5647136b4
+  zh: 96fa9ce0f9e83c13
+/webot-llm-deepseek/use-this-package/provider-specific-request-fields:
+  en: 09e7090d3dee6d77
+  zh: 7760274376c5fb48
+/webot-llm-deepseek/use-this-package/failures-and-recovery:
+  en: 7974bc7aaa918b89
+  zh: 6cdfce4f61c9fbab
+/webot-llm-deepseek/understand-the-implementation:
+  en: 1598ac8a8bb9b6bf
+  zh: fdd089c5ae7722cd
+/webot-llm-deepseek/understand-the-implementation/design-philosophy:
+  en: 829203c4c282dc46
+  zh: e05dada4a1420a95
+/webot-llm-deepseek/understand-the-implementation/source-map:
+  en: 584698e2c7686997
+  zh: 2aed9608d5317d7b
+/webot-llm-deepseek/understand-the-implementation/wire-flow:
+  en: 9477d8af3d762450
+  zh: 52a2967518509f94
+/webot-llm-deepseek/further-exploration:
+  en: 34d35edd5a6e7299
+  zh: 3ee67d9405a0ab2d
+/webot-llm-deepseek/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-llm-deepseek/model-experience/deepseek-request:
+  en: 1dc50052999253c6
+  zh: 7abf968fc18bffcd
+/webot-llm-deepseek/model-experience/deepseek-request/what-the-model-sees:
+  en: 6b0776d51554e63e
+  zh: 01fe296d42480a6c
+/webot-llm-deepseek/model-experience/deepseek-request/token-effect:
+  en: 77c21547de43f712
+  zh: 35e0c42873391288
+/webot-llm-deepseek/model-experience/deepseek-request/kv-cache-effect:
+  en: d5829c148a2a7f36
+  zh: faaa3db1411f3c7c
+/webot-llm-deepseek/model-experience/deepseek-response:
+  en: 957d6665495e5ca5
+  zh: 0aa72b2c2dc07167
+/webot-llm-deepseek/model-experience/deepseek-response/what-the-model-sees:
+  en: 36a3d0297d6ca209
+  zh: bfc68b8300f61593
+/webot-llm-deepseek/model-experience/deepseek-response/token-effect:
+  en: 533309d1f93b89de
+  zh: 4cc0b86f05c9be53
+/webot-llm-deepseek/model-experience/deepseek-response/kv-cache-effect:
+  en: ddfbea043596878d
+  zh: 4fbf5864a684c053
+/webot-llm-deepseek/known-limitations-and-deferred-work:
+  en: a8e062ffea05af54
+  zh: f8261ef3e20c78ad
+/webot-llm-deepseek/known-limitations-and-deferred-work/dev-note:
+  en: 51fd62837639d2bf
+  zh: 4ca5829659239212

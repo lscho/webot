@@ -1,0 +1,90 @@
+{
+  "name": "@webot/session-log-export",
+  "description": "Web Session-log ZIP export and Session Markdown copy",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/session-query/session-log-export"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@webot/session-format": "workspace:*",
+    "@webot/schemastery": "workspace:~",
+    "fflate": "^0.8.2",
+    "@webot/brand": "workspace:*"
+  },
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/session": "workspace:*",
+    "@webot/session-persistence": "workspace:*"
+  },
+  "devDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/attachment": "workspace:*",
+    "@webot/client-connection": "workspace:*",
+    "@webot/client-locale": "workspace:*",
+    "@webot/client-store": "workspace:*",
+    "@webot/client-ui-commands": "workspace:*",
+    "@webot/client-ui-context-menu": "workspace:*",
+    "@webot/client-ui-conversation": "workspace:*",
+    "@webot/client-ui-layout": "workspace:*",
+    "@webot/client-ui-message-feedback": "workspace:*",
+    "@webot/client-ui-primitives": "workspace:*",
+    "@webot/client-ui-renderer": "workspace:*",
+    "@webot/client-ui-slots": "workspace:*",
+    "@webot/commands": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-persistence": "workspace:*",
+    "@webot/session-query": "workspace:*",
+    "@webot/session-title": "workspace:*",
+    "react": "^18.2.0"
+  },
+  "webot": {
+    "client": {
+      "inject": [
+        "@webot/client-locale",
+        "@webot/client-ui-commands",
+        "@webot/client-ui-context-menu",
+        "@webot/client-ui-conversation",
+        "@webot/client-ui-layout",
+        "@webot/client-ui-renderer"
+      ],
+      "platform": "web"
+    }
+  }
+}

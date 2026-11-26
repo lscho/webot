@@ -1,0 +1,179 @@
+{
+  "name": "@webot/experimental-liveshare",
+  "description": "Opt-in LiveShare host bundle: share a Session through a separate Relay at the view or bounded-write tier, with forking and attachment uploads as independent switches",
+  "version": "0.2.3-alpha.2",
+  "icon": "./icon.svg",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/experimental/liveshare"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./typert": {
+      "types": "./lib/typert.host.d.ts",
+      "default": "./lib/typert.host.js"
+    },
+    "./remote": {
+      "types": "./lib/typert.remote-client.d.ts",
+      "default": "./lib/typert.remote-client.js"
+    },
+    "./types": {
+      "types": "./lib/types/share-api-types.d.ts"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "icon.svg",
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "lib/owner-gateway/cli.js",
+    "lib/retry-backoff-*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
+  ],
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@webot/atomic-write": "workspace:*",
+    "@webot/brand": "workspace:*",
+    "@webot/experimental-liveshare-protocol": "workspace:*",
+    "@webot/http-proxy": "workspace:*",
+    "@webot/official-bundles": "workspace:*",
+    "@webot/typert-protocol": "workspace:*",
+    "@webot/util-values": "workspace:*",
+    "undici": "8.12.4",
+    "ws": "^8.18.3",
+    "zod": "4.6.6"
+  },
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/scope": "workspace:*",
+    "@webot/fs": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/error": "workspace:*"
+  },
+  "devDependencies": {
+    "@webot/session": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/agent-loop-testkit": "workspace:*",
+    "@webot/api-gateway": "workspace:*",
+    "@webot/api-remote-access": "workspace:*",
+    "@webot/api-remotes": "workspace:*",
+    "@webot/api-session-controller": "workspace:*",
+    "@webot/api-settings-controller": "workspace:*",
+    "@webot/api-workspace-controller": "workspace:*",
+    "@webot/api-workspace-files": "workspace:*",
+    "@webot/client-connection": "workspace:*",
+    "@webot/client-file-upload": "workspace:*",
+    "@webot/client-hmr": "workspace:*",
+    "@webot/client-locale": "workspace:*",
+    "@webot/client-modules": "workspace:*",
+    "@webot/client-resources": "workspace:*",
+    "@webot/client-shortcuts": "workspace:*",
+    "@webot/client-store": "workspace:*",
+    "@webot/client-test-runtime": "workspace:*",
+    "@webot/client-ui-agent-preset": "workspace:*",
+    "@webot/client-ui-approval": "workspace:*",
+    "@webot/client-ui-attachment": "workspace:*",
+    "@webot/client-ui-brand-official": "workspace:*",
+    "@webot/client-ui-chat": "workspace:*",
+    "@webot/client-ui-commands": "workspace:*",
+    "@webot/client-ui-context-menu": "workspace:*",
+    "@webot/client-ui-conversation": "workspace:*",
+    "@webot/client-ui-deliverables": "workspace:*",
+    "@webot/client-ui-input-trigger": "workspace:*",
+    "@webot/client-ui-jobs": "workspace:*",
+    "@webot/client-ui-layout": "workspace:*",
+    "@webot/client-ui-plan": "workspace:*",
+    "@webot/client-ui-primitives": "workspace:*",
+    "@webot/client-ui-reference": "workspace:*",
+    "@webot/client-ui-renderer": "workspace:*",
+    "@webot/client-ui-session": "workspace:*",
+    "@webot/client-ui-session-status": "workspace:*",
+    "@webot/client-ui-settings": "workspace:*",
+    "@webot/client-ui-sidebar": "workspace:*",
+    "@webot/client-ui-sidebar-right": "workspace:*",
+    "@webot/client-ui-slots": "workspace:*",
+    "@webot/client-ui-subagent": "workspace:*",
+    "@webot/client-ui-theme": "workspace:*",
+    "@webot/client-ui-tool": "workspace:*",
+    "@webot/client-ui-trajectory": "workspace:*",
+    "@webot/client-ui-user-questions": "workspace:*",
+    "@webot/client-ui-workflow-run": "workspace:*",
+    "@webot/client-ui-workspace": "workspace:*",
+    "@webot/client-web": "workspace:*",
+    "@webot/cua": "workspace:*",
+    "@webot/experimental-api-speech-to-text": "workspace:*",
+    "@webot/experimental-claude-code-mods": "workspace:*",
+    "@webot/experimental-client-ui-cot-translation": "workspace:*",
+    "@webot/fs": "workspace:*",
+    "@webot/fs-local": "workspace:*",
+    "@webot/fs-observation-policy": "workspace:*",
+    "@webot/fs-sandbox": "workspace:*",
+    "@webot/host-webserver": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/sandbox": "workspace:*",
+    "@webot/sandbox-policy": "workspace:*",
+    "@webot/scope": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/settings": "workspace:*",
+    "@webot/tool-executor-native": "workspace:*",
+    "@webot/tool-fs": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/typert-registry": "workspace:*",
+    "@webot/workspace": "workspace:*",
+    "@types/ws": "^8.18.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "@webot/error": "workspace:*"
+  },
+  "webot": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "listedByDefault": false
+    },
+    "client": {
+      "inject": [
+        "@webot/api-remote-access",
+        "@webot/api-remotes",
+        "@webot/client-locale",
+        "@webot/client-ui-conversation",
+        "@webot/client-ui-primitives",
+        "@webot/client-ui-renderer",
+        "@webot/client-ui-session"
+      ],
+      "platform": "web"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.2-rc.2/session-status-package/guide.md
+/:
+  en: 4c5201eaef7711be
+  zh: 49745b57faa58433
+/session-status-moves-to-webot-client-ui-session-status-and-completion-reminders-follow-host-reading-records:
+  en: f8baba1796658103
+  zh: 78666b82bbbcc985
+/session-status-moves-to-webot-client-ui-session-status-and-completion-reminders-follow-host-reading-records/change:
+  en: 5912aceed5df04b2
+  zh: 29e2208937b889ca
+/session-status-moves-to-webot-client-ui-session-status-and-completion-reminders-follow-host-reading-records/migration:
+  en: b5a4b0796e881f72
+  zh: 52ca1ec01823e9a6

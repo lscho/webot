@@ -1,0 +1,79 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/session/session-persistence/README.md
+/:
+  en: 99acbd5c1e2a16ce
+  zh: 31342508a4e1bf09
+/webot-session-persistence:
+  en: 1bc6942227ea7c1d
+  zh: b359dcb3f3d68792
+/webot-session-persistence/summary:
+  en: 989f8e3316a609cb
+  zh: e92e8b5a1bdb0e3d
+/webot-session-persistence/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-session-persistence/use-this-package:
+  en: bd48e96d14122170
+  zh: f8a06e7246b55a6f
+/webot-session-persistence/use-this-package/choosing-a-backend:
+  en: f97e4f6c9fc889dd
+  zh: d113a8f6f8dd7db5
+/webot-session-persistence/use-this-package/what-the-service-provides:
+  en: f34181d57ac1ea42
+  zh: 26c243f80ff99b12
+/webot-session-persistence/use-this-package/ownership-and-visibility:
+  en: 16d4abbb05a67360
+  zh: fc91863169570795
+/webot-session-persistence/use-this-package/the-live-write-path-and-shutdown-drain:
+  en: 282c5bc8a391159f
+  zh: 96682e345ef301f6
+/webot-session-persistence/use-this-package/resuming-and-crash-recovery:
+  en: 08b09dce0bcf47c8
+  zh: b6c5926d6e440a7b
+/webot-session-persistence/use-this-package/failures-and-recovery:
+  en: 3b536d66137e8f2a
+  zh: e1f0fbbad61f515e
+/webot-session-persistence/understand-the-implementation:
+  en: 51a2ba258c60bde3
+  zh: 2f3ef88cc32b83e1
+/webot-session-persistence/understand-the-implementation/design-concept:
+  en: 3d21cded1f7e74ff
+  zh: 5f624aefebb1f63d
+/webot-session-persistence/understand-the-implementation/the-invariants-every-backend-honors:
+  en: a3b5e0e6747f5ab4
+  zh: fcbcc16c04e15edb
+/webot-session-persistence/understand-the-implementation/source-map:
+  en: 206eaa18456c97ff
+  zh: 40afc55b378ec11b
+/webot-session-persistence/understand-the-implementation/the-write-path-at-a-glance:
+  en: c920cf9262f4a563
+  zh: 0f8e3ff17e39c861
+/webot-session-persistence/understand-the-implementation/stored-record-validation:
+  en: 4d3dbf5d37ea4e0e
+  zh: 75fd6e300f321280
+/webot-session-persistence/further-exploration:
+  en: 778e38447515387d
+  zh: c23d80f5d693b4ad
+/webot-session-persistence/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-session-persistence/model-experience/resumed-conversation-history:
+  en: 062875aab7f3f138
+  zh: c7285918227e6f5c
+/webot-session-persistence/model-experience/resumed-conversation-history/what-the-model-sees:
+  en: f697ddcf1a13c439
+  zh: a3b5050484be4b9b
+/webot-session-persistence/model-experience/resumed-conversation-history/token-effect:
+  en: 375253768652244e
+  zh: c5bf6c3dcf707ab2
+/webot-session-persistence/model-experience/resumed-conversation-history/kv-cache-effect:
+  en: 70a8139de5fd1cec
+  zh: 66dfba4b93e63c55
+/webot-session-persistence/known-limitations-and-deferred-work:
+  en: 97296c31399996e4
+  zh: 86a5c1e771415e99
+/webot-session-persistence/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

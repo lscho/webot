@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-07-27-compiler-independent-typert-model.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-07-27-compiler-independent-typert-model.md
+/agent-note-compiler-independent-typert-type-model:
+  en: bcf20a3fd84b8aa6
+  zh: d5c301fd4e9cae5b
+/agent-note-compiler-independent-typert-type-model/problem:
+  en: 77713a6c0d15207e
+  zh: 2dc30d4c0182d8ba
+/agent-note-compiler-independent-typert-type-model/decision:
+  en: 3e099ef6b5c940ab
+  zh: 9520fbd3443b641d
+/agent-note-compiler-independent-typert-type-model/verification-contract:
+  en: c02d3f09e54f9a32
+  zh: c14c15ffb7316b07
+/agent-note-compiler-independent-typert-type-model/alternatives-considered:
+  en: fa503dcfaa6f438f
+  zh: 26052212a124e133
+/agent-note-compiler-independent-typert-type-model/consequences:
+  en: bc58069972ec3257
+  zh: e75db21ebcd2f8a4

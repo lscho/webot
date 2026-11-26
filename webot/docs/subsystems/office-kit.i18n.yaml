@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for office-kit.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/subsystems/office-kit.md
+/office-kit:
+  en: 48c1201edf239e95
+  zh: 75a2fba15e392046
+/office-kit/ownership:
+  en: 3ee52134cc905e0a
+  zh: df5e153eb96d753a
+/office-kit/requests-and-results:
+  en: c1b2f24ab0a0ba7a
+  zh: ad9bc9d26136fb18
+/office-kit/preview-reads:
+  en: 88fc54e6e5d42ecd
+  zh: 3f9fdfaf5b44b102
+/office-kit/engine-selection-and-limits:
+  en: 26787f08f46d2aae
+  zh: a6dc40c87d79c12a

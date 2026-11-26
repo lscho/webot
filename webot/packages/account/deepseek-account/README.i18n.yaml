@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/account/deepseek-account/README.md
+/:
+  en: 9dbb9bc3960a11fe
+  zh: ed58987926489d3e
+/webot-deepseek-account:
+  en: 993059a90ae530ac
+  zh: 52be4ed751e64735
+/webot-deepseek-account/summary:
+  en: 28bcca957bf6abf4
+  zh: 4a3fc8a59f2925bc
+/webot-deepseek-account/table-of-contents:
+  en: af856ba79fe31b8e
+  zh: 15b7d1a5d1856de2
+/webot-deepseek-account/use-this-package:
+  en: 056e8b2f094129e1
+  zh: c55d4bb9a883ac9d
+/webot-deepseek-account/understand-the-implementation:
+  en: 76d2da2dab100ac3
+  zh: 2c9404f27915daab
+/webot-deepseek-account/further-exploration:
+  en: 2c0fd74dc8683bba
+  zh: d531858b6437adfc
+/webot-deepseek-account/model-experience:
+  en: ee1df7ca3467ee3f
+  zh: 84904a5148da3862
+/webot-deepseek-account/model-experience/kv-cache-effect:
+  en: ca3015e252db0114
+  zh: ebca9253cf15e8e9
+/webot-deepseek-account/known-limitations-and-deferred-work:
+  en: 136860240ba037a1
+  zh: b266912ab52dfce4
+/webot-deepseek-account/known-limitations-and-deferred-work/dev-note:
+  en: 11b5884d5c8bf89e
+  zh: 3180232b00e19cf4

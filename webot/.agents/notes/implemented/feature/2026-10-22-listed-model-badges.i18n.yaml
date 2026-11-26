@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-10-22-listed-model-badges.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-10-22-listed-model-badges.md
+/agent-note-model-selector-badges-come-from-the-model-listing:
+  en: 9b0bfabce7be812c
+  zh: 8b2056d42190cd35
+/agent-note-model-selector-badges-come-from-the-model-listing/problem:
+  en: ed011e743511ef25
+  zh: 2389e339f1a6dcbf
+/agent-note-model-selector-badges-come-from-the-model-listing/decision:
+  en: 818e249e8acb2461
+  zh: dbb6c4d7a4f8f307
+/agent-note-model-selector-badges-come-from-the-model-listing/alternatives-considered:
+  en: c6be28fda4239561
+  zh: 5a817875e6dd0962
+/agent-note-model-selector-badges-come-from-the-model-listing/consequences:
+  en: 917d75baa09f4c87
+  zh: 2bef33b57abffe2b

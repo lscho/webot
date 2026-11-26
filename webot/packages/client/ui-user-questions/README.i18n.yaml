@@ -1,0 +1,58 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-user-questions/README.md
+/:
+  en: c330325d2583d13a
+  zh: 4db02ca5f95a4a41
+/webot-client-ui-user-questions:
+  en: d7e708e205f92d73
+  zh: 529a2b1f5ce56ece
+/webot-client-ui-user-questions/summary:
+  en: 1aa6291852d48a08
+  zh: 414eed268fb2cf1f
+/webot-client-ui-user-questions/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-client-ui-user-questions/use-this-package:
+  en: f63c46f9fc2edb1f
+  zh: 82ad1b2e56a61a52
+/webot-client-ui-user-questions/use-this-package/answering:
+  en: 8900fbf9cbd72083
+  zh: 67a951d58a029a58
+/webot-client-ui-user-questions/use-this-package/reading-a-settled-question-back:
+  en: d51f61aec8981c28
+  zh: 9973db6ce3fe6b72
+/webot-client-ui-user-questions/use-this-package/the-plan-review-card:
+  en: b7feaba02f532f0a
+  zh: 55ba705feb19b0ab
+/webot-client-ui-user-questions/use-this-package/failure-and-recovery:
+  en: b0183dae5eb982a9
+  zh: 28696354340c56a8
+/webot-client-ui-user-questions/understand-the-implementation:
+  en: 77e1b2585acdf67b
+  zh: d433ec185c6b8f57
+/webot-client-ui-user-questions/understand-the-implementation/reopening-a-panel:
+  en: abe6dfa6ec35a625
+  zh: 6ef285d320e53ce6
+/webot-client-ui-user-questions/understand-the-implementation/intent-surface-election:
+  en: 126a889edbc42edd
+  zh: 7e08968cd61d42a2
+/webot-client-ui-user-questions/understand-the-implementation/copy-and-locale:
+  en: f1ae005fb19da6b4
+  zh: faccfda949cc8a58
+/webot-client-ui-user-questions/further-exploration:
+  en: f6ef474514dae15b
+  zh: 01ef82733b30bc5a
+/webot-client-ui-user-questions/model-experience:
+  en: e04bb351bff50d93
+  zh: e491f4b45a0f2762
+/webot-client-ui-user-questions/model-experience/kv-cache-effect:
+  en: c12e647315260707
+  zh: 1f89e14cf242a66e
+/webot-client-ui-user-questions/known-limitations-and-deferred-work:
+  en: d61767a407077aaf
+  zh: 891e7bffa61f3017
+/webot-client-ui-user-questions/known-limitations-and-deferred-work/dev-note:
+  en: 4ff0c667c1b130df
+  zh: 3f42eaff797dc46d

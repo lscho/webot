@@ -1,0 +1,99 @@
+{
+  "name": "@webot/schedule",
+  "description": "Host-wide durable reminders with shared management and delivery to existing or new Sessions",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/schedule/schedule"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client.d.ts",
+      "default": "./lib/types/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./typert": {
+      "types": "./lib/typert.host.d.ts",
+      "default": "./lib/typert.host.js"
+    },
+    "./remote": {
+      "types": "./lib/typert.remote-client.d.ts",
+      "default": "./lib/typert.remote-client.js"
+    }
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@webot/agent": "workspace:*",
+    "@webot/api-session-controller": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-persistence": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/storage-domain": "workspace:*",
+    "@webot/subagent": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/typert-protocol": "workspace:*",
+    "@webot/util-time": "workspace:*",
+    "@webot/workspace": "workspace:*",
+    "@webot/cordis": "workspace:~"
+  },
+  "dependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/schemastery": "workspace:~",
+    "@js-temporal/polyfill": "0.5.1",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/agent-loop": "workspace:*",
+    "@webot/agent-loop-testkit": "workspace:*",
+    "@webot/api-session-controller": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-persistence": "workspace:*",
+    "@webot/session-persistence-jsonl": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/session-title": "workspace:*",
+    "@webot/storage": "workspace:*",
+    "@webot/storage-domain": "workspace:*",
+    "@webot/storage-json": "workspace:*",
+    "@webot/subagent": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/tool-executor-native": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/typert-protocol": "workspace:*",
+    "@webot/util-time": "workspace:*",
+    "@webot/workspace": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/goal": "workspace:*",
+    "@webot/goal-round-driver": "workspace:*"
+  }
+}

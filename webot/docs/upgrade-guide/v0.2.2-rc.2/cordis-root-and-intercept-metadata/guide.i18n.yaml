@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.2-rc.2/cordis-root-and-intercept-metadata/guide.md
+/:
+  en: 4de1e21e06e1c67a
+  zh: f3195026d93e8127
+/ctx-context-root-replaces-ctx-root-and-service-intercept-metadata-is-renamed:
+  en: 5f26eb4577ea87d9
+  zh: 7b415c294c27cc63
+/ctx-context-root-replaces-ctx-root-and-service-intercept-metadata-is-renamed/change:
+  en: d6f67246e1c74480
+  zh: b4551b80f64ba6f3
+/ctx-context-root-replaces-ctx-root-and-service-intercept-metadata-is-renamed/migration:
+  en: ddf2c9117a1efb65
+  zh: 5770ec84199728b6

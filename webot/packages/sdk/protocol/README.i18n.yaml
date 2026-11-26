@@ -1,0 +1,58 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/sdk/protocol/README.md
+/:
+  en: f7e65364dfe462b8
+  zh: 20d2b8f84f10f681
+/webot-sdk-protocol:
+  en: bfd425ee11bb8a4a
+  zh: 3bc2f2773f9361ec
+/webot-sdk-protocol/summary:
+  en: 6d22525b494da3c1
+  zh: 851921927272712b
+/webot-sdk-protocol/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-sdk-protocol/use-this-package:
+  en: 4e8a8a89c1e2c0c3
+  zh: 68b555e03ed73374
+/webot-sdk-protocol/use-this-package/framing-and-transport:
+  en: be53c71505c0d1b4
+  zh: 6210dee577715539
+/webot-sdk-protocol/use-this-package/the-sdk-methods:
+  en: d56c60b4b6732127
+  zh: 759edc00bc869c23
+/webot-sdk-protocol/use-this-package/native-user-questions:
+  en: 65ea66231b17b6cf
+  zh: 8e1c57d0c27f842f
+/webot-sdk-protocol/use-this-package/payload-semantics:
+  en: a13dd2e874cc618f
+  zh: 28cf591474a8498a
+/webot-sdk-protocol/understand-the-implementation:
+  en: a11b136d8296deda
+  zh: 85081da5be53c9e1
+/webot-sdk-protocol/understand-the-implementation/design-concept:
+  en: bc4b8dfc36ed4565
+  zh: 6a707eff1a4bbf2f
+/webot-sdk-protocol/understand-the-implementation/source-map:
+  en: b62c1e92501ebc93
+  zh: d1ac1a11653e97ed
+/webot-sdk-protocol/understand-the-implementation/frame-dispatch:
+  en: eaf7d095810481c8
+  zh: 92767f908500be5e
+/webot-sdk-protocol/further-exploration:
+  en: 3255e0b7cae667b6
+  zh: 3fdce0280a7be1ae
+/webot-sdk-protocol/model-experience:
+  en: 1c3205c59385b059
+  zh: 9198a341567beca0
+/webot-sdk-protocol/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: 696d26adaf4eda6d
+/webot-sdk-protocol/known-limitations-and-deferred-work:
+  en: 99459fa2ead52fff
+  zh: c0492b1a1572c230
+/webot-sdk-protocol/known-limitations-and-deferred-work/dev-note:
+  en: 951fa06249790ac1
+  zh: da66e7f53df3ab00

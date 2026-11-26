@@ -1,0 +1,64 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/llm/token-meter/README.md
+/:
+  en: 6eda56ef696001df
+  zh: 13f961071e8609a7
+/webot-token-meter:
+  en: 855d26eb0578fd70
+  zh: 9f136f3609d808ae
+/webot-token-meter/summary:
+  en: 7f5142b836b0338a
+  zh: 2735005241e2aae2
+/webot-token-meter/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-token-meter/use-this-package:
+  en: 5907ef1472773a47
+  zh: 06f1e988290a32c6
+/webot-token-meter/use-this-package/when-to-choose-it:
+  en: e8c4cd1e945f86ba
+  zh: 133c1f1a85179d30
+/webot-token-meter/use-this-package/measuring-pressure:
+  en: 58de3b364ab5af6b
+  zh: c5440af43d321e56
+/webot-token-meter/use-this-package/session-projections:
+  en: 00104e9572634840
+  zh: 635c96b280a59a9e
+/webot-token-meter/use-this-package/composition:
+  en: 87bb1867b12c6f40
+  zh: 3fb6004bc9d31969
+/webot-token-meter/use-this-package/reading-the-numbers:
+  en: 7950203e0c146123
+  zh: 4fe421b2268f12a9
+/webot-token-meter/understand-the-implementation:
+  en: 9630d7e26193a512
+  zh: 94222c2a487c4b8c
+/webot-token-meter/understand-the-implementation/design-philosophy:
+  en: 6b046d9d3bce7483
+  zh: 5d3a62f785757842
+/webot-token-meter/understand-the-implementation/source-map:
+  en: aac2e9f658341c2f
+  zh: 98c5da95d1b55115
+/webot-token-meter/understand-the-implementation/fold-flow:
+  en: c97959d84cf8a1a4
+  zh: f17570caa42a1a8e
+/webot-token-meter/understand-the-implementation/projection-semantics:
+  en: 14a50b6e800496d7
+  zh: 74138e64da4419fd
+/webot-token-meter/further-exploration:
+  en: 1ee344c4023caf5b
+  zh: 915c84eea9859487
+/webot-token-meter/model-experience:
+  en: e174d3caeb8be716
+  zh: c7e0851d08c59e9f
+/webot-token-meter/model-experience/kv-cache-effect:
+  en: 40294c1c31b74824
+  zh: c2284876b56d2dbc
+/webot-token-meter/known-limitations-and-deferred-work:
+  en: 4866aeeed470fc89
+  zh: cbbd4b641a979d4d
+/webot-token-meter/known-limitations-and-deferred-work/dev-note:
+  en: 50b57427bfda172e
+  zh: 48d666dcc8c7290f

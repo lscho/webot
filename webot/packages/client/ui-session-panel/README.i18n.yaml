@@ -1,0 +1,46 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-session-panel/README.md
+/:
+  en: 9cfd79fbc4ba3dcb
+  zh: e5e498e99e2bebd2
+/webot-client-ui-session-panel:
+  en: 5f430a7676f2135d
+  zh: ee2484b7c170c342
+/webot-client-ui-session-panel/summary:
+  en: 6274b4a627ef4cae
+  zh: 7f6f807f2a1a745a
+/webot-client-ui-session-panel/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-client-ui-session-panel/use-this-package:
+  en: 22b8e7240e545365
+  zh: 9f30ee4c45b0829d
+/webot-client-ui-session-panel/use-this-package/docking-and-the-overlay:
+  en: 85bca104b6e28d0b
+  zh: 25e43335a21034af
+/webot-client-ui-session-panel/use-this-package/section-order:
+  en: 06c3c11d0941ea5e
+  zh: 9cb9742aee98eb65
+/webot-client-ui-session-panel/use-this-package/contribute-a-section:
+  en: 226e9e46110c2afa
+  zh: f10c788a44cd1e16
+/webot-client-ui-session-panel/understand-the-implementation:
+  en: 26f30702ce145e9c
+  zh: 1a955c2f9d0e5cbd
+/webot-client-ui-session-panel/further-exploration:
+  en: 49aee55938d4546f
+  zh: 81352a76c0f9096e
+/webot-client-ui-session-panel/model-experience:
+  en: 7e8bbe318a76fd54
+  zh: c60e87da2a37642a
+/webot-client-ui-session-panel/model-experience/kv-cache-effect:
+  en: 47f982e326fe77fd
+  zh: 275b2ef7eec3ab19
+/webot-client-ui-session-panel/known-limitations-and-deferred-work:
+  en: 06e0613a1930a84e
+  zh: 7d3f97fff05bb7ba
+/webot-client-ui-session-panel/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: b532016223ceceef

@@ -1,0 +1,72 @@
+{
+  "name": "@webot/llm-retry",
+  "description": "Provider-routed LLM request retry policy for the Webot",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/llm/llm-retry"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@webot/agent": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/timeout": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/session-projection": "workspace:*"
+  },
+  "dependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/schemastery": "workspace:~",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "@webot/cordis-plugin-include": "workspace:~",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/agent-loop": "workspace:*",
+    "@webot/agent-loop-testkit": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/llm-deepseek": "workspace:*",
+    "@webot/llm-deepseek-api-key": "workspace:*",
+    "@webot/llm-mock-server": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/session-persistence-jsonl": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/timeout": "workspace:*",
+    "@webot/tool-executor-native": "workspace:*",
+    "@webot/tool-testkit": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/deepseek-auth": "workspace:*"
+  }
+}

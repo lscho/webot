@@ -1,0 +1,61 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/sdk/client/README.md
+/:
+  en: 86f410629fedc48e
+  zh: b728a846a1d07bf2
+/webot-sdk-client:
+  en: 5d5a53fac36e2ea7
+  zh: 5d3eee99d981f07f
+/webot-sdk-client/summary:
+  en: 6095ab54740f695e
+  zh: aff3fa15e57367fc
+/webot-sdk-client/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-sdk-client/use-this-package:
+  en: 026d1eb4910c0ead
+  zh: f81cba9acb358453
+/webot-sdk-client/use-this-package/running-agent-turns-with-webot:
+  en: b21f1c6a4d59596b
+  zh: 7f5da682a0b9bd0d
+/webot-sdk-client/use-this-package/run-text-and-native-commands:
+  en: 284aeac057d508f0
+  zh: 8e7918dc22a07f55
+/webot-sdk-client/use-this-package/lower-level-control-with-harnessclient:
+  en: 73aca7386f80905e
+  zh: ac26ce574fe15b0b
+/webot-sdk-client/use-this-package/native-user-questions:
+  en: e6a1c2cca97f9a39
+  zh: 2eaaa50f7a8b233f
+/webot-sdk-client/understand-the-implementation:
+  en: 8773f50c51da85f0
+  zh: 4649ebc69357deb0
+/webot-sdk-client/understand-the-implementation/design-concept:
+  en: 053f5c103830a0f0
+  zh: b18c3367bbc4efdf
+/webot-sdk-client/understand-the-implementation/source-map:
+  en: 653074443af54acd
+  zh: 33974cdf403ebe5f
+/webot-sdk-client/understand-the-implementation/owned-activity-flow:
+  en: 94a42babac5f1c7d
+  zh: df9e42ed02f7d002
+/webot-sdk-client/understand-the-implementation/errors-and-teardown:
+  en: 165364de2cee0a9f
+  zh: c4dc37b44e1e621e
+/webot-sdk-client/further-exploration:
+  en: 2aa17a0f09e8c579
+  zh: 63f71abca0a87036
+/webot-sdk-client/model-experience:
+  en: e82a55513d3cd30e
+  zh: ecd8c0875ff2fb87
+/webot-sdk-client/model-experience/kv-cache-effect:
+  en: 7abe0be104a791e7
+  zh: 445311f78b1069ca
+/webot-sdk-client/known-limitations-and-deferred-work:
+  en: 3d87117060286f76
+  zh: 0666ed82baa1246b
+/webot-sdk-client/known-limitations-and-deferred-work/dev-note:
+  en: 6177a56f053936a4
+  zh: 0f4b20228c2d15da

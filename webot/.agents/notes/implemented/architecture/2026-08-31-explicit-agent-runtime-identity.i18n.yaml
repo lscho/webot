@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-08-31-explicit-agent-runtime-identity.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-08-31-explicit-agent-runtime-identity.md
+/agent-note-explicit-agent-identity-at-runtime-boundaries:
+  en: 4d5b2681a11bc951
+  zh: 3171dcdb5a3eed6a
+/agent-note-explicit-agent-identity-at-runtime-boundaries/problem:
+  en: 98b49b900b8d2f84
+  zh: 557faac2976592be
+/agent-note-explicit-agent-identity-at-runtime-boundaries/decision:
+  en: f8fa19945ff53524
+  zh: 6114ef5fed5df274
+/agent-note-explicit-agent-identity-at-runtime-boundaries/verification:
+  en: ce1733edf03f0387
+  zh: 8e1ca2b69e81968e
+/agent-note-explicit-agent-identity-at-runtime-boundaries/alternatives-considered:
+  en: 34f5f8571b21897c
+  zh: cf16094bc0027ca1
+/agent-note-explicit-agent-identity-at-runtime-boundaries/consequences:
+  en: 0b5914067f14282e
+  zh: c41d21aeb28e357f

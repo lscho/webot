@@ -1,0 +1,67 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/core/tool-executor-ptc/README.md
+/:
+  en: 93b346254eff025a
+  zh: 69aa6364ca2ffa7d
+/webot-tool-executor-ptc:
+  en: b8b0f6b44174fd55
+  zh: 8e0953472cd12b83
+/webot-tool-executor-ptc/summary:
+  en: 351b679ea266c40e
+  zh: 72337ba82be757df
+/webot-tool-executor-ptc/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-tool-executor-ptc/use-this-package:
+  en: 1992ef18b4d3ada7
+  zh: 0a786f8a2f74e8ed
+/webot-tool-executor-ptc/understand-the-implementation:
+  en: 78708b3779d999a9
+  zh: ad6173f9f01630de
+/webot-tool-executor-ptc/understand-the-implementation/ptc-mode:
+  en: 854fabba188c9852
+  zh: c28e61d7de389363
+/webot-tool-executor-ptc/further-exploration:
+  en: 554ed78d4624cf1b
+  zh: f0edf8bdc5189d61
+/webot-tool-executor-ptc/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-tool-executor-ptc/model-experience/ptc-mode-schema-and-system-prompt:
+  en: eaefd7303f22977d
+  zh: 9c425f9501128224
+/webot-tool-executor-ptc/model-experience/ptc-mode-schema-and-system-prompt/what-the-model-sees:
+  en: d16ea56539334916
+  zh: bc674f176800b122
+/webot-tool-executor-ptc/model-experience/ptc-mode-schema-and-system-prompt/what-the-model-sees/typescript-ptc-mode-sdk-instructions-with-bash:
+  en: 3a8df15e4ae32f9e
+  zh: fc4a800ba363e835
+/webot-tool-executor-ptc/model-experience/ptc-mode-schema-and-system-prompt/what-the-model-sees/tool-call-allowance-exhausted:
+  en: 079e063e47dff7ed
+  zh: 271ee8bb3441eb2e
+/webot-tool-executor-ptc/model-experience/ptc-mode-schema-and-system-prompt/token-effect:
+  en: 0ae2c687fcf8f300
+  zh: 8a1c5a88a1ca9bbe
+/webot-tool-executor-ptc/model-experience/ptc-mode-schema-and-system-prompt/kv-cache-effect:
+  en: 4bf1cd2890cfe6c4
+  zh: 5b230b0adc09ddfb
+/webot-tool-executor-ptc/model-experience/registered-program-tools:
+  en: 9253b0d52c38cad9
+  zh: e2d41d32791c46b1
+/webot-tool-executor-ptc/model-experience/registered-program-tools/what-the-model-sees:
+  en: 71ee0ac3a10cd438
+  zh: cc8a730e4589510a
+/webot-tool-executor-ptc/model-experience/registered-program-tools/token-effect:
+  en: b9f8f6c9ee03641c
+  zh: 64e2a8d7f6f58021
+/webot-tool-executor-ptc/model-experience/registered-program-tools/kv-cache-effect:
+  en: f4703836365dc3d4
+  zh: a09ff48a6550fd69
+/webot-tool-executor-ptc/known-limitations-and-deferred-work:
+  en: 872e593c876f4057
+  zh: a197742ee74eefa6
+/webot-tool-executor-ptc/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

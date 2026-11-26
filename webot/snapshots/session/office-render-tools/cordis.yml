@@ -1,0 +1,20 @@
+- insert:
+    - id: office-kit
+      name: '@webot/office-kit'
+      config:
+        outputDirectory: !!js webotHomePath('office-kit', 'outputs')
+
+    - id: tool-office
+      name: '@webot/tool-office'
+
+    - id: skill-office
+      name: '@webot/skill-office'
+      config:
+        assetRoot: !!js process.cwd() + '/office-skills'
+        pythonEnvironment: user
+
+- id: tool-bash
+  disabled: true
+
+- id: tool-pwsh
+  disabled: true

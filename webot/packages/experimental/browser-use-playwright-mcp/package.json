@@ -1,0 +1,60 @@
+{
+  "name": "@webot/experimental-browser-use-playwright-mcp",
+  "description": "Experimental per-Session Chromium browser tools through @playwright/mcp",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/experimental/browser-use-playwright-mcp"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@webot/experimental-browser-use-runtime": "workspace:*",
+    "@playwright/mcp": "0.0.80"
+  },
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/browser-use": "workspace:*",
+    "@webot/agent": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/working-directory": "workspace:*"
+  },
+  "devDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/cordis-plugin-include": "workspace:~",
+    "@webot/browser-use": "workspace:*",
+    "@webot/agent": "workspace:*",
+    "@webot/agent-loop": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/working-directory": "workspace:*"
+  }
+}

@@ -1,0 +1,73 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/connector/tencent-docs/README.md
+/:
+  en: f2aa025c1a83f5d1
+  zh: cd338274e8c0369d
+/webot-tencent-docs:
+  en: 2ca7120d82ee6698
+  zh: 069db00b3ea319af
+/webot-tencent-docs/summary:
+  en: e8cc68258ad8cdad
+  zh: d13a598301ce5de1
+/webot-tencent-docs/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-tencent-docs/use-this-package:
+  en: bbff250eba0f1b89
+  zh: 0a618f05cc88ee2b
+/webot-tencent-docs/use-this-package/install-into-a-profile:
+  en: 02871f935d200d38
+  zh: 5560d02c903bb00c
+/webot-tencent-docs/use-this-package/authorize-and-sign-out:
+  en: ad40a625d4c9d24d
+  zh: 1117fc375aa61bba
+/webot-tencent-docs/use-this-package/turn-off-and-uninstall:
+  en: e7682a7c99569036
+  zh: 332daa94e91f5725
+/webot-tencent-docs/use-this-package/configure:
+  en: a54295db994b5f0f
+  zh: c0b73e8d48288f1c
+/webot-tencent-docs/understand-the-implementation:
+  en: 96e0f4757873a5bb
+  zh: 37f0ad73f31ab30e
+/webot-tencent-docs/further-exploration:
+  en: 4f2f7813789ed595
+  zh: 9cfad0b0c8d3de93
+/webot-tencent-docs/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-tencent-docs/model-experience/naming-and-connection-guidance:
+  en: 01b6ec6d681e457b
+  zh: 7fe0d1c9d1037bd4
+/webot-tencent-docs/model-experience/naming-and-connection-guidance/what-the-model-sees:
+  en: 88651686be8bfac8
+  zh: 565d22517eb75caa
+/webot-tencent-docs/model-experience/naming-and-connection-guidance/what-the-model-sees/guidance-text:
+  en: 8f57292f6821da96
+  zh: b2d3bc7e5c9cbc05
+/webot-tencent-docs/model-experience/naming-and-connection-guidance/token-effect:
+  en: 84d7d1b6d163d9c7
+  zh: 67702d3c0af1e71b
+/webot-tencent-docs/model-experience/naming-and-connection-guidance/kv-cache-effect:
+  en: 9c7a599f4647412c
+  zh: 673c0dff65e62cd8
+/webot-tencent-docs/model-experience/tencent-docs-server-tools-and-instructions:
+  en: 9b36d4220cb15c69
+  zh: c4a42cf41e188a96
+/webot-tencent-docs/model-experience/tencent-docs-server-tools-and-instructions/what-the-model-sees:
+  en: 9f9faa75ede24822
+  zh: a573c579a486e918
+/webot-tencent-docs/model-experience/tencent-docs-server-tools-and-instructions/token-effect:
+  en: 63fb439926f0176c
+  zh: 357b4a594deb0589
+/webot-tencent-docs/model-experience/tencent-docs-server-tools-and-instructions/kv-cache-effect:
+  en: 729723a3b459f856
+  zh: 6ea1bbaadd72f620
+/webot-tencent-docs/known-limitations-and-deferred-work:
+  en: 46141c75943e1448
+  zh: bdd6f1f0068e6b36
+/webot-tencent-docs/known-limitations-and-deferred-work/dev-note:
+  en: 4fa2f13da1b0f858
+  zh: c66d6c8e3bd8bc34

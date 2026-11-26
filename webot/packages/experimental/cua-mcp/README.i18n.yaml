@@ -1,0 +1,58 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/cua-mcp/README.md
+/:
+  en: 837f60ce18bd6470
+  zh: cb329560601b38a4
+/webot-cua-mcp:
+  en: 605f9c38bcd7556c
+  zh: 2a23316875f77e85
+/webot-cua-mcp/summary:
+  en: 9da1bb6104eb8350
+  zh: e3ee4d1c8b5a1031
+/webot-cua-mcp/table-of-contents:
+  en: dcb583a860af8206
+  zh: 0a0d02b6e7e4e0b6
+/webot-cua-mcp/use-this-package:
+  en: bbff250eba0f1b89
+  zh: 0a618f05cc88ee2b
+/webot-cua-mcp/use-this-package/start-the-server:
+  en: 701c12c749d02385
+  zh: bb29b0031689f26c
+/webot-cua-mcp/use-this-package/connect-a-client:
+  en: c19c16cebaab8bbb
+  zh: 449211614cf0eb2e
+/webot-cua-mcp/use-this-package/what-you-get:
+  en: 0d517d5d5da62669
+  zh: 524bd3ca5caea261
+/webot-cua-mcp/configuration:
+  en: b9350c13c64b0e51
+  zh: 47f553190ef1c2e9
+/webot-cua-mcp/understand-the-implementation:
+  en: 7e685c1041391819
+  zh: 5a80112fd5f3d82f
+/webot-cua-mcp/further-exploration:
+  en: 6184985f7686c54d
+  zh: f3afb2174d104e8b
+/webot-cua-mcp/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-cua-mcp/model-experience/external-harness-model:
+  en: 75ba5b40dac5fdbc
+  zh: 690d784248b15542
+/webot-cua-mcp/model-experience/external-harness-model/what-the-model-sees:
+  en: e5f8b47877443e35
+  zh: e1d377b9aed7d00a
+/webot-cua-mcp/model-experience/external-harness-model/token-effect:
+  en: c0be4f511db9c719
+  zh: 60e24df23df7a493
+/webot-cua-mcp/model-experience/external-harness-model/kv-cache-effect:
+  en: 0b0c63281111993b
+  zh: 45716a56b5a5ad12
+/webot-cua-mcp/known-limitations-and-deferred-work:
+  en: 858600e05815f563
+  zh: fa4ed986bb755487
+/webot-cua-mcp/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 8ec3e73528ddb1a6

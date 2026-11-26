@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-10-20-forge-session-list.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-10-20-forge-session-list.md
+/agent-note-forge-state-in-the-session-list:
+  en: f49221bf020a73ea
+  zh: ec8e4a4affcf4928
+/agent-note-forge-state-in-the-session-list/problem:
+  en: eb6194d0f4721551
+  zh: 2787fc255b86db5e
+/agent-note-forge-state-in-the-session-list/decision:
+  en: 534a928361ec4a55
+  zh: 5a6c34a3c7bc05e0
+/agent-note-forge-state-in-the-session-list/alternatives-considered:
+  en: 3b08440ee2bf7809
+  zh: a90e3fcb89cf3f74
+/agent-note-forge-state-in-the-session-list/consequences:
+  en: 25a17eac43beb705
+  zh: c138f693ff07c91d

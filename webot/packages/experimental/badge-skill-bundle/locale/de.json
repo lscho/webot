@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Webot-Abzeichen-Fertigkeit",
+    "description": "Lassen Sie Agenten Dokumente, Pull-Requests und andere Ausgaben mit einem „powered by webot“-Badge versehen.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for maintaining-webot-code-review.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/cookbook/maintaining-webot-code-review.md
+/maintaining-the-webot-code-review-skill:
+  en: 1fa4cb8fd73ff59b
+  zh: 5eab15e9a77062fa
+/maintaining-the-webot-code-review-skill/what-the-maintainer-receives:
+  en: 3f0b7ca4d213fbbc
+  zh: e6bbdd6574206925
+/maintaining-the-webot-code-review-skill/what-the-operator-does-with-a-candidate-diff:
+  en: 56d618fbfa668e5b
+  zh: 0018c60e9cebe2cc
+/maintaining-the-webot-code-review-skill/when-a-run-produces-no-candidate:
+  en: feb6d261939d6c19
+  zh: 044d8238cd6537d3
+/maintaining-the-webot-code-review-skill/interruptions-and-handoff:
+  en: e1292dc5e401e68a
+  zh: 8a64ce9a67f25fb8
+/maintaining-the-webot-code-review-skill/where-the-operator-s-private-setup-lives:
+  en: ae06145764738c16
+  zh: d527b944db8c52be

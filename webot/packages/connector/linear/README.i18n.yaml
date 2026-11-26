@@ -1,0 +1,73 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/connector/linear/README.md
+/:
+  en: 939da448d3c75854
+  zh: 18d990b86d0a14fe
+/webot-linear:
+  en: 97bb0a7de742de4a
+  zh: a25340fdc42ee4b9
+/webot-linear/summary:
+  en: a76640c0933f741b
+  zh: b8f91b800e5d7a92
+/webot-linear/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-linear/use-this-package:
+  en: bbff250eba0f1b89
+  zh: 0a618f05cc88ee2b
+/webot-linear/use-this-package/install-into-a-profile:
+  en: d512fe76cf22eb73
+  zh: 5175e80176fb3d19
+/webot-linear/use-this-package/authorize-and-sign-out:
+  en: ab99fd397f80c4bc
+  zh: bca2f47775da00db
+/webot-linear/use-this-package/turn-off-and-uninstall:
+  en: 067e461cec005594
+  zh: a45c734bd1590bec
+/webot-linear/use-this-package/configure:
+  en: 0c188e930c4a6b27
+  zh: 356a65875c0a28f9
+/webot-linear/understand-the-implementation:
+  en: 034555c9872184b4
+  zh: 40f0880a0281ca58
+/webot-linear/further-exploration:
+  en: 4f2f7813789ed595
+  zh: 9cfad0b0c8d3de93
+/webot-linear/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-linear/model-experience/naming-and-connection-guidance:
+  en: 01b6ec6d681e457b
+  zh: 7fe0d1c9d1037bd4
+/webot-linear/model-experience/naming-and-connection-guidance/what-the-model-sees:
+  en: 49e8c3a79ec569f7
+  zh: 9db165a86fa1ade2
+/webot-linear/model-experience/naming-and-connection-guidance/what-the-model-sees/guidance-text:
+  en: 8f57292f6821da96
+  zh: b2d3bc7e5c9cbc05
+/webot-linear/model-experience/naming-and-connection-guidance/token-effect:
+  en: 871fd5b39ce9299a
+  zh: f73294aa75132999
+/webot-linear/model-experience/naming-and-connection-guidance/kv-cache-effect:
+  en: 9c7a599f4647412c
+  zh: 673c0dff65e62cd8
+/webot-linear/model-experience/linear-server-tools-and-instructions:
+  en: b7d3a70c835efa15
+  zh: cfea216bf67f9d43
+/webot-linear/model-experience/linear-server-tools-and-instructions/what-the-model-sees:
+  en: 170a08adae74a8c9
+  zh: 047733a879f20bfb
+/webot-linear/model-experience/linear-server-tools-and-instructions/token-effect:
+  en: d5419d6935f9fc74
+  zh: 286cf40c582476f6
+/webot-linear/model-experience/linear-server-tools-and-instructions/kv-cache-effect:
+  en: a9075b6716deb9b2
+  zh: 918bb1b7150a2c67
+/webot-linear/known-limitations-and-deferred-work:
+  en: a743c3bd328a39cc
+  zh: d897eb426678f207
+/webot-linear/known-limitations-and-deferred-work/dev-note:
+  en: 34edaa192d4de759
+  zh: 276357d32049ebcf

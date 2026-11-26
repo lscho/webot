@@ -1,0 +1,49 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-connector-account/README.md
+/:
+  en: f09638e4097c52fb
+  zh: 2fb344b05a189ad0
+/webot-client-ui-connector-account:
+  en: dec18bcd2cf7af6d
+  zh: 2acfedf755f216d1
+/webot-client-ui-connector-account/summary:
+  en: 00c63ac9969323e0
+  zh: dfd4f7eac8e549bd
+/webot-client-ui-connector-account/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 5b6bd00fce5371c3
+/webot-client-ui-connector-account/use-this-package:
+  en: 9d8d49a0b1b3ce24
+  zh: 8eba3710036afa00
+/webot-client-ui-connector-account/use-this-package/register-an-account:
+  en: e618281ea7721daf
+  zh: a5d5f5e307ea3435
+/webot-client-ui-connector-account/use-this-package/present-the-section:
+  en: fcbc46fc932ed5c8
+  zh: 2f1cce21453bced6
+/webot-client-ui-connector-account/use-this-package/following-operations:
+  en: 0f6140d7ed6427b9
+  zh: feadef500ee4fd98
+/webot-client-ui-connector-account/use-this-package/shared-copy:
+  en: 353a48db7e7dd0f7
+  zh: 653f3d983d3fd572
+/webot-client-ui-connector-account/understand-the-implementation:
+  en: 8155ab017a272779
+  zh: 79411f5c8260d8c1
+/webot-client-ui-connector-account/further-exploration:
+  en: fa36555c9c13e8d1
+  zh: b5871b8f60a7eda6
+/webot-client-ui-connector-account/model-experience:
+  en: bdbc56a07884f8d6
+  zh: 22ca2ee613472c0b
+/webot-client-ui-connector-account/model-experience/kv-cache-effect:
+  en: 4cd0965a7997970e
+  zh: 690e5a9d945f7f6e
+/webot-client-ui-connector-account/known-limitations-and-deferred-work:
+  en: d2c5f54b80b86b15
+  zh: 8b637f97ac1d0223
+/webot-client-ui-connector-account/known-limitations-and-deferred-work/dev-note:
+  en: 2ab3c4acae06850c
+  zh: bd2093ba1fdd6860

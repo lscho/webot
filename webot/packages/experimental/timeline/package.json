@@ -1,0 +1,120 @@
+{
+  "name": "@webot/timeline",
+  "description": "Replace Todo in long-running sessions with task trees, a live progress bar, and timed reports",
+  "version": "0.2.3-alpha.2",
+  "icon": "./icon.svg",
+  "type": "module",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/experimental/timeline"
+  },
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "icon.svg",
+    "locale/*.json",
+    "docs",
+    "lib/index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "webot": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@webot/client-connection",
+        "@webot/client-locale",
+        "@webot/client-ui-conversation",
+        "@webot/client-ui-plugin-manager",
+        "@webot/client-ui-renderer",
+        "@webot/client-ui-session",
+        "@webot/client-ui-settings",
+        "@webot/client-ui-sidebar-right",
+        "@webot/client-ui-tool",
+        "@webot/api-session-controller"
+      ]
+    }
+  },
+  "dependencies": {
+    "@webot/llm": "workspace:*",
+    "@webot/util-crypto": "workspace:*",
+    "@webot/schemastery": "workspace:~",
+    "zod": "4.6.6"
+  },
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/error": "workspace:*",
+    "@webot/scope": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/tools": "workspace:*"
+  },
+  "devDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/cosmokit": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/agent-loop-testkit": "workspace:*",
+    "@webot/api-session-controller": "workspace:*",
+    "@webot/client-connection": "workspace:*",
+    "@webot/client-locale": "workspace:*",
+    "@webot/client-store": "workspace:*",
+    "@webot/client-ui-commands": "workspace:*",
+    "@webot/client-ui-conversation": "workspace:*",
+    "@webot/client-ui-plugin-manager": "workspace:*",
+    "@webot/client-ui-primitives": "workspace:*",
+    "@webot/client-ui-renderer": "workspace:*",
+    "@webot/client-ui-session": "workspace:*",
+    "@webot/client-ui-settings": "workspace:*",
+    "@webot/client-ui-sidebar-right": "workspace:*",
+    "@webot/client-ui-slots": "workspace:*",
+    "@webot/client-ui-tool": "workspace:*",
+    "@webot/commands": "workspace:*",
+    "@webot/error": "workspace:*",
+    "@webot/fs": "workspace:*",
+    "@webot/fs-local": "workspace:*",
+    "@webot/scope": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-persistence": "workspace:*",
+    "@webot/session-persistence-jsonl": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/session-title": "workspace:*",
+    "@webot/settings": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@testing-library/react": "^16.1.0",
+    "@types/d3-time": "^3.0.4",
+    "d3-time": "3.1.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  }
+}

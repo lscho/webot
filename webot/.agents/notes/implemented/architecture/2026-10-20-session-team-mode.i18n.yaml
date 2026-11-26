@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-10-20-session-team-mode.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-10-20-session-team-mode.md
+/agent-note-team-availability-is-selected-per-session:
+  en: b72cce0e7fd7b3e6
+  zh: ba8c3505290dff4b
+/agent-note-team-availability-is-selected-per-session/problem:
+  en: db7a81ab452fdd0f
+  zh: a14fdcdb8ff4cd47
+/agent-note-team-availability-is-selected-per-session/decision:
+  en: d1ee1c4648828af8
+  zh: 86c9232566eb4107
+/agent-note-team-availability-is-selected-per-session/alternatives-considered:
+  en: d50ed45e8f902281
+  zh: c01d9be4b6e5df06
+/agent-note-team-availability-is-selected-per-session/consequences:
+  en: d6bc599f3c59f67d
+  zh: 0b88e600c2a6dcab

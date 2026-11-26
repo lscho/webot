@@ -1,0 +1,64 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/llm/llm/README.md
+/:
+  en: 860509fb08c860f4
+  zh: b2c4448e8afc1f12
+/webot-llm:
+  en: e032c89a1db49928
+  zh: dfc8b34a129cd82b
+/webot-llm/summary:
+  en: 581e701053c5d7d0
+  zh: dda69c3a5373da31
+/webot-llm/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-llm/use-this-package:
+  en: 27155e2915da028f
+  zh: 3f0b10522b0b735d
+/webot-llm/use-this-package/when-to-choose-it:
+  en: e9ac7db99733d072
+  zh: d0dd4df4e3f552b5
+/webot-llm/use-this-package/minimal-composition:
+  en: cfcefe49280c471b
+  zh: a7e14cf6c982079e
+/webot-llm/use-this-package/what-you-can-do:
+  en: 46293022d34b3f3b
+  zh: 73b0bf265878c48f
+/webot-llm/use-this-package/failures-and-recovery:
+  en: ff909e52753d57b0
+  zh: e24e9f87b6e76c78
+/webot-llm/understand-the-implementation:
+  en: 9630d7e26193a512
+  zh: 94222c2a487c4b8c
+/webot-llm/understand-the-implementation/design-philosophy:
+  en: 12d0444c18a397c7
+  zh: 9d4a5468b4bb7fcd
+/webot-llm/understand-the-implementation/source-map:
+  en: 13f0803ad4a33ca0
+  zh: 3d82860133af4b08
+/webot-llm/understand-the-implementation/main-flow:
+  en: dcacc527260404bc
+  zh: 9ec3c9ce4097e83f
+/webot-llm/understand-the-implementation/invariants:
+  en: 0163a050239248e5
+  zh: 885c95bedcbe2ff4
+/webot-llm/further-exploration:
+  en: c2c06b1f452f1fb8
+  zh: 473f3020192d62d9
+/webot-llm/model-experience:
+  en: fa5677003ad6bc0a
+  zh: ba33cfc860d9c37c
+/webot-llm/model-experience/kv-cache-effect:
+  en: a81634136baef72f
+  zh: b92dda883986b0e1
+/webot-llm/known-limitations-and-deferred-work:
+  en: 5b0ccf0d2108df7c
+  zh: 77d39cb65e43aeef
+/webot-llm/known-limitations-and-deferred-work/dev-note:
+  en: ecbc333b88e14d88
+  zh: 77c725d92efd8646
+/webot-llm/known-limitations-and-deferred-work/dev-note/open-items:
+  en: 0b82a068ccd25878
+  zh: 5eed6b3bbbec8452

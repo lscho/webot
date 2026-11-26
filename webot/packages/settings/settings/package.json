@@ -1,0 +1,63 @@
+{
+  "name": "@webot/settings",
+  "description": "Abstract user-settings seam (ctx.settings) for the Webot",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/settings/settings"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/brand": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/schemastery": "workspace:~"
+  },
+  "devDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/brand": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/schemastery": "workspace:~",
+    "@webot/cordis-plugin-timer": "workspace:~",
+    "@webot/app-boot": "workspace:*",
+    "@webot/hmr": "workspace:*",
+    "@webot/agent-default-model": "workspace:*",
+    "yaml": "^2.8.1"
+  },
+  "dependencies": {
+    "@webot/util-values": "workspace:*",
+    "@webot/config-editor": "workspace:*",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/cosmokit": "workspace:~",
+    "yaml": "^2.8.1"
+  }
+}

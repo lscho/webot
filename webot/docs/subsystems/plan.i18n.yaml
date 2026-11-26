@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for plan.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/subsystems/plan.md
+/plan-mode:
+  en: 3dac895f8e9bb3c3
+  zh: fdbd99d0b80b72bc
+/plan-mode/logged-state-and-recovery:
+  en: 5295b38b2218d22a
+  zh: bacb799d6d65b207
+/plan-mode/pending-selections-and-the-pre-step-append:
+  en: 0001b3fabf531a64
+  zh: 2589ddceec5de414
+/plan-mode/configuration:
+  en: 76ae6d6e7fe85e80
+  zh: 23da3668ed7474fd
+/plan-mode/the-exit-tool-and-the-plan-command:
+  en: 6f900a885ea61e7b
+  zh: b5b9916d6164145e
+/plan-mode/the-service:
+  en: f3e6d5a7fe0b67f0
+  zh: 774cc97e493991fa

@@ -1,0 +1,103 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/compaction/compaction-basic/README.md
+/:
+  en: 4c3172f95eb524e1
+  zh: dd92ec1300ad9cbe
+/webot-compaction-basic:
+  en: cc326007150d98f5
+  zh: 85aeaf15ba7258d6
+/webot-compaction-basic/summary:
+  en: 31202d573182cc31
+  zh: e0a0c96f67a9c1ba
+/webot-compaction-basic/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: bda879a892f240f0
+/webot-compaction-basic/use-this-package:
+  en: a8030537b84cd615
+  zh: 516d28886e563a2e
+/webot-compaction-basic/use-this-package/what-you-get:
+  en: eb8e340061f72b98
+  zh: 327a51037b2d1adf
+/webot-compaction-basic/use-this-package/smallest-working-composition:
+  en: 24b0cc6db9c9f080
+  zh: 5adb5b585a45df95
+/webot-compaction-basic/use-this-package/tuning-when-condensation-starts:
+  en: cb122ecaf556a738
+  zh: e3b0126db5d05afa
+/webot-compaction-basic/use-this-package/what-happens-when-condensation-runs:
+  en: c872a8ef069596f0
+  zh: b3a48e309ae830d4
+/webot-compaction-basic/use-this-package/switching-models:
+  en: cabb429706853fae
+  zh: 05b97f6d7acbd276
+/webot-compaction-basic/use-this-package/on-demand-condensation-with-compact:
+  en: 4af14245cfc33328
+  zh: 6a8f7a4fbbe20013
+/webot-compaction-basic/use-this-package/trimming-oversized-tool-outputs:
+  en: b2959f7f207b99b9
+  zh: 9d40cf7c318e9060
+/webot-compaction-basic/understand-the-implementation:
+  en: deb655b3b1860576
+  zh: 79f56e41a9dfe01f
+/webot-compaction-basic/understand-the-implementation/design-philosophy:
+  en: ed2d43610d4eaa83
+  zh: b46a1eaad396cdd7
+/webot-compaction-basic/understand-the-implementation/automatic-triggers-and-overflow-recovery:
+  en: 2ce815066440f835
+  zh: 2b5f968c8aff67cb
+/webot-compaction-basic/understand-the-implementation/summarization-mechanics:
+  en: 27dc309a746796b9
+  zh: 296de2eec3e992e5
+/webot-compaction-basic/understand-the-implementation/the-region-transaction:
+  en: 0aeb9cbe38489275
+  zh: 4791892033607bff
+/webot-compaction-basic/understand-the-implementation/config-resolution:
+  en: 313e019b1a9f8aa8
+  zh: 3c75d11b02adb693
+/webot-compaction-basic/understand-the-implementation/source-map:
+  en: c145cba3de9be2a7
+  zh: e398ee91ada3f0ec
+/webot-compaction-basic/further-exploration:
+  en: 612b10563d98878f
+  zh: d33b905493421517
+/webot-compaction-basic/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-compaction-basic/model-experience/conversation-history:
+  en: 2e1148dd0f39a281
+  zh: cd68c9fff63534af
+/webot-compaction-basic/model-experience/conversation-history/what-the-model-sees:
+  en: d6b9cae50279a073
+  zh: 7ad313cc080c32fe
+/webot-compaction-basic/model-experience/conversation-history/what-the-model-sees/conversation-checkpoint-preamble:
+  en: 129d1eaba2519330
+  zh: 3ec517bdc6cb5ae3
+/webot-compaction-basic/model-experience/conversation-history/token-effect:
+  en: aa6987f4447e8499
+  zh: 7426d21e123bf74f
+/webot-compaction-basic/model-experience/conversation-history/kv-cache-effect:
+  en: deb2dbfea107d17e
+  zh: 018b694a1ae6f85e
+/webot-compaction-basic/model-experience/auxiliary-summarizer-request:
+  en: 7169bd02a7a6c396
+  zh: 7c62e3d4a97c73f7
+/webot-compaction-basic/model-experience/auxiliary-summarizer-request/what-the-model-sees:
+  en: 1f8ea990e7dff4b8
+  zh: 6d2a15f4e0ffb157
+/webot-compaction-basic/model-experience/auxiliary-summarizer-request/what-the-model-sees/compaction-instruction-final-user-message:
+  en: 39a362ee4890dbdb
+  zh: 3b98699120b1548e
+/webot-compaction-basic/model-experience/auxiliary-summarizer-request/token-effect:
+  en: 5e0679cb7cb4291a
+  zh: c9df8ebc526b05d9
+/webot-compaction-basic/model-experience/auxiliary-summarizer-request/kv-cache-effect:
+  en: d31d3e3d46542c91
+  zh: 5a42f873993e0c79
+/webot-compaction-basic/known-limitations-and-deferred-work:
+  en: b2d1bc66ca1056d3
+  zh: d9ef8014cd193a35
+/webot-compaction-basic/known-limitations-and-deferred-work/dev-note:
+  en: 1fec7b90c3b68c49
+  zh: ad9ae54a598846d0

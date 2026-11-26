@@ -1,0 +1,100 @@
+{
+  "name": "@webot/client-ui-tool",
+  "description": "Client Tool call-tree renderer and keyed per-tool presentation slot",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/client/ui-tool"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "webot": {
+    "client": {
+      "inject": [
+        "@webot/api-workspace-controller",
+        "@webot/client-connection",
+        "@webot/client-locale",
+        "@webot/client-ui-conversation",
+        "@webot/api-session-controller"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/spill-policy": "workspace:*",
+    "@webot/fs-patch": "workspace:*",
+    "@webot/agent": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/tool-testkit": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/tool-executor-native": "workspace:*",
+    "@webot/tool-executor-ptc": "workspace:*",
+    "@webot/tool-jobs": "workspace:*",
+    "@webot/tool-session-query": "workspace:*",
+    "@webot/tool-terminal": "workspace:*",
+    "@webot/spill": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/api-remotes": "workspace:*",
+    "@webot/client-connection": "workspace:*",
+    "@webot/client-locale": "workspace:*",
+    "@webot/client-test-runtime": "workspace:*",
+    "@webot/client-ui-conversation": "workspace:*",
+    "@webot/client-ui-primitives": "workspace:*",
+    "@webot/client-ui-slots": "workspace:*",
+    "@testing-library/react": "^16.3.3",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "@webot/api-workspace-controller": "workspace:*",
+    "@webot/client-ui-chat": "workspace:*",
+    "@webot/client-ui-renderer": "workspace:*",
+    "@webot/client-ui-session": "workspace:*",
+    "@webot/util-values": "workspace:*",
+    "@webot/util-workspace-path": "workspace:*",
+    "@webot/attachment": "workspace:*",
+    "clsx": "^2.0.0",
+    "@webot/ptc-runtime": "workspace:*",
+    "@webot/token-meter": "workspace:*",
+    "@webot/user-questions": "workspace:*",
+    "@webot/client-ui-context-menu": "workspace:*",
+    "@webot/api-session-controller": "workspace:*",
+    "@webot/session-projection": "workspace:*"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ]
+}

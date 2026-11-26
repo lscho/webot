@@ -1,0 +1,55 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/connector/upstream-skills/README.md
+/:
+  en: 56595c58a9f6459e
+  zh: 817983ace58c53a5
+/webot-upstream-skills:
+  en: 306703b3e490b5f4
+  zh: e960a1a050d6963f
+/webot-upstream-skills/summary:
+  en: 70e2e6f07732c955
+  zh: 78a46f81da9767fb
+/webot-upstream-skills/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 5b6bd00fce5371c3
+/webot-upstream-skills/use-this-package:
+  en: 4fb803d56a5f4160
+  zh: a0746a984d3cb313
+/webot-upstream-skills/use-this-package/when-to-choose-it:
+  en: 864a01de5a4ba7aa
+  zh: 06db4091df86a934
+/webot-upstream-skills/use-this-package/minimal-configuration:
+  en: 2e27bcf95382170b
+  zh: 37956be950f27b33
+/webot-upstream-skills/use-this-package/register-an-entry-skill:
+  en: 1fba609128e0b410
+  zh: a0cab3f0c54c93e4
+/webot-upstream-skills/use-this-package/kept-files-and-verification:
+  en: 0633b5470e6b4e6c
+  zh: 419916b5b305aa7d
+/webot-upstream-skills/use-this-package/replaced-pins:
+  en: f85aacc7f6b56fcd
+  zh: e8c51200e25dda00
+/webot-upstream-skills/use-this-package/pinning-a-commit:
+  en: ea5587081cc3b471
+  zh: e0993a154ae79dc1
+/webot-upstream-skills/understand-the-implementation:
+  en: 620b702a4b6c162c
+  zh: 209f776f7c49ddd0
+/webot-upstream-skills/further-exploration:
+  en: f34113d778c2044d
+  zh: 0647c6ca3249c824
+/webot-upstream-skills/model-experience:
+  en: aca744db8e26e7db
+  zh: d17621c7b7d42693
+/webot-upstream-skills/model-experience/kv-cache-effect:
+  en: cf0ceb8192cbf65f
+  zh: e5bd8f10a93341e8
+/webot-upstream-skills/known-limitations-and-deferred-work:
+  en: 87d1ba936a20017f
+  zh: 1d7fe1e158ad8e17
+/webot-upstream-skills/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: e88aeb617ffb74ea

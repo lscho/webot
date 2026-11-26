@@ -1,0 +1,88 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/connector/dingtalk/README.md
+/:
+  en: 01bcdf13f44a048e
+  zh: 3e03f91a092e6300
+/webot-dingtalk:
+  en: 8e838da4e43d0cef
+  zh: e2f79c393cdfc9d8
+/webot-dingtalk/summary:
+  en: ab84a5d1199d47b8
+  zh: 8a46fe4b77bc20c3
+/webot-dingtalk/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-dingtalk/use-this-package:
+  en: bbff250eba0f1b89
+  zh: 0a618f05cc88ee2b
+/webot-dingtalk/use-this-package/install-into-a-profile:
+  en: 6a07d725410c2245
+  zh: 278f0a157e2e645a
+/webot-dingtalk/use-this-package/what-you-get:
+  en: 6ae1c6cfc0b6cd5d
+  zh: 21ccf1e0f9312a4f
+/webot-dingtalk/use-this-package/account-operations:
+  en: 52a4d54276b066c4
+  zh: 415229994ac094ce
+/webot-dingtalk/use-this-package/configure:
+  en: a54c996919c34531
+  zh: 960c7fe6c33b0e1c
+/webot-dingtalk/understand-the-implementation:
+  en: 41a4ce3fbec8a4ee
+  zh: 64084daf6f4ec345
+/webot-dingtalk/further-exploration:
+  en: 1eaeca4fb3a998ca
+  zh: 1decdd4656bc2cc4
+/webot-dingtalk/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-dingtalk/model-experience/skill-catalog-entries:
+  en: 7265024b55daf9ef
+  zh: e99e8d5639c268d9
+/webot-dingtalk/model-experience/skill-catalog-entries/what-the-model-sees:
+  en: 54a4339eb76f9ed6
+  zh: 5abdee68c500f37b
+/webot-dingtalk/model-experience/skill-catalog-entries/token-effect:
+  en: 7448b8025cac4857
+  zh: dddee8822f9354fd
+/webot-dingtalk/model-experience/skill-catalog-entries/kv-cache-effect:
+  en: c755079b7e47e8a7
+  zh: d76f6f3e2679f9f3
+/webot-dingtalk/model-experience/loaded-skill-body:
+  en: 8955ac196848e69f
+  zh: 698bcd0773a8f094
+/webot-dingtalk/model-experience/loaded-skill-body/what-the-model-sees:
+  en: 2a4c306a8e16e7c7
+  zh: ce192f15f73a30ad
+/webot-dingtalk/model-experience/loaded-skill-body/token-effect:
+  en: 3c0c41cf49dd46a4
+  zh: ea0891d94a567606
+/webot-dingtalk/model-experience/loaded-skill-body/kv-cache-effect:
+  en: 1f6b842a95e14ce4
+  zh: d32b51405eabddc4
+/webot-dingtalk/model-experience/cli-path:
+  en: b5fed52af6c0d771
+  zh: 25b7aa5297583030
+/webot-dingtalk/model-experience/cli-path/what-the-model-sees:
+  en: 81475b89e8fee8d8
+  zh: 3754dcecafdea01f
+/webot-dingtalk/model-experience/cli-path/what-the-model-sees/runtime-context-entry:
+  en: c91314832f78f460
+  zh: aac156ea0b5b816a
+/webot-dingtalk/model-experience/cli-path/what-the-model-sees/runtime-context-entry-on-windows:
+  en: 54f899bbaf7ed198
+  zh: 31256473a192427b
+/webot-dingtalk/model-experience/cli-path/token-effect:
+  en: 9f6cf4e3a33996fe
+  zh: fb5f8830b63783d2
+/webot-dingtalk/model-experience/cli-path/kv-cache-effect:
+  en: 2cd0ec39868022b9
+  zh: 21eaed1a363a3416
+/webot-dingtalk/known-limitations-and-deferred-work:
+  en: 296e4c2cb1300b49
+  zh: 975ac6f7d1f51798
+/webot-dingtalk/known-limitations-and-deferred-work/dev-note:
+  en: 7267122aef746a1c
+  zh: a5f28e38bd85d44f

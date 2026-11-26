@@ -1,0 +1,52 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-reference/README.md
+/:
+  en: 891fa9f998222b74
+  zh: 5eed64a6df09c534
+/webot-client-ui-reference:
+  en: aaee1769288385fa
+  zh: a49c9df66da409b1
+/webot-client-ui-reference/summary:
+  en: d58f3c4271991f5c
+  zh: 3f2240fe4615ad86
+/webot-client-ui-reference/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-client-ui-reference/use-this-package:
+  en: 779a9a534eaad38b
+  zh: 3dd159a2c35702d6
+/webot-client-ui-reference/use-this-package/what-a-pick-inserts:
+  en: 020c209846da6d49
+  zh: ba9da363107a04d5
+/webot-client-ui-reference/use-this-package/sent-file-and-folder-mentions:
+  en: 87c27115eae5a660
+  zh: a9a20431928072ec
+/webot-client-ui-reference/use-this-package/failure-behavior:
+  en: 386bbd9dc0a2c322
+  zh: 3014a367157532b7
+/webot-client-ui-reference/understand-the-implementation:
+  en: dbfe93987c800112
+  zh: 200d477cc8cd8a1a
+/webot-client-ui-reference/understand-the-implementation/candidate-flow:
+  en: 6c77da1e946f72e1
+  zh: b7b8e1e1d4f5a102
+/webot-client-ui-reference/understand-the-implementation/serialization:
+  en: 77d0dcbd4608e3ab
+  zh: 4b74073911a6a232
+/webot-client-ui-reference/further-exploration:
+  en: ba27caa17451340f
+  zh: 6fdd097c820169e3
+/webot-client-ui-reference/model-experience:
+  en: f7fa58a80d82d63a
+  zh: 8235157cbbbd18cf
+/webot-client-ui-reference/model-experience/kv-cache-effect:
+  en: ff23f8026f7c6050
+  zh: 6b0841800076bcd2
+/webot-client-ui-reference/known-limitations-and-deferred-work:
+  en: 4ce27f85f834f919
+  zh: 7059da1ac86e2d33
+/webot-client-ui-reference/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

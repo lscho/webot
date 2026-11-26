@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.0-rc.2/remove-runtime-invariants/guide.md
+/:
+  en: 3cb412fe69354a6b
+  zh: fbd2dd7abcd08ed7
+/runtime-invariant-plugins-are-removed:
+  en: b3ffab8d5705b18c
+  zh: 9777310a232df0fe
+/runtime-invariant-plugins-are-removed/change:
+  en: 848a49544c659cd6
+  zh: 7ea7df4e373c82f4
+/runtime-invariant-plugins-are-removed/migration:
+  en: 9c2ecec06011e833
+  zh: bdce4d055788fc18

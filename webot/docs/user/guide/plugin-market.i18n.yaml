@@ -1,0 +1,34 @@
+# Bilingual-pair consistency record for plugin-market.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/user/guide/plugin-market.md
+/plugin-indexes:
+  en: fce521af2abf4378
+  zh: 82ca6d539b60155a
+/plugin-indexes/summary:
+  en: 87d5969b9ed76ea1
+  zh: 4a81ce18108f2df1
+/plugin-indexes/table-of-contents:
+  en: a8d1e6785c3c3c30
+  zh: 7ea1eaa8204a5a1e
+/plugin-indexes/turn-on-discover:
+  en: fe517af7237f379b
+  zh: 524d5f864c6c6ecd
+/plugin-indexes/browse-and-install:
+  en: 837a706d04d88cac
+  zh: 4b44fd3bd7c7e213
+/plugin-indexes/publish-an-index:
+  en: 14eb9411c6e8f06d
+  zh: d5c5bd6ceb03c4d6
+/plugin-indexes/generate-an-index-with-the-reference-generator:
+  en: dd7e190f141362f9
+  zh: 20ddd0056d79a9ef
+/plugin-indexes/index-format-reference:
+  en: bd4d60901922a908
+  zh: 44148207e774637b
+/plugin-indexes/further-exploration:
+  en: b98f748d455e4cab
+  zh: 1334c6c15b3c88c4
+/plugin-indexes/dev-note:
+  en: b75c8458928b72b9
+  zh: 003ba4e17b4b5269

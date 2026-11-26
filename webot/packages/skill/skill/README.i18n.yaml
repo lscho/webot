@@ -1,0 +1,64 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/skill/skill/README.md
+/:
+  en: ab82ac4bcc012854
+  zh: 3e2a2326e66f4bc3
+/webot-skill:
+  en: 41ec145569391a38
+  zh: bfce15129adcf8f9
+/webot-skill/summary:
+  en: 3888e99eb55600a7
+  zh: 17957869ebd7fa95
+/webot-skill/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-skill/use-this-package:
+  en: cb13ae81a3e0ae68
+  zh: e709d66f4b6b4dd5
+/webot-skill/use-this-package/when-to-choose-it:
+  en: 79904d4ca7481979
+  zh: 75051281954840c0
+/webot-skill/use-this-package/mount-and-configure:
+  en: 31c16cb2a8886e51
+  zh: 2bfafa130cec0f97
+/webot-skill/use-this-package/what-the-registry-gives-you:
+  en: 0cb7936c76a84e45
+  zh: a1fb8572481af54c
+/webot-skill/use-this-package/observable-success-and-failures:
+  en: 46f81f14f5ccfcc1
+  zh: a74a1f8511a8de1e
+/webot-skill/understand-the-implementation:
+  en: 89be1dad151abb04
+  zh: 9a1915c4d55bb9d2
+/webot-skill/understand-the-implementation/design-concept:
+  en: c0fb1850f00f24b1
+  zh: 226883ab5635435d
+/webot-skill/understand-the-implementation/source-map:
+  en: c7f6f2ecb227c68b
+  zh: b2e924975aec9692
+/webot-skill/understand-the-implementation/catalog-collection:
+  en: 58a9b57dc504b69f
+  zh: 8fe8011247bc3f2b
+/webot-skill/understand-the-implementation/loading-and-staleness:
+  en: e855d39692737103
+  zh: 396aa887a78989ec
+/webot-skill/understand-the-implementation/invalidation:
+  en: d73258316127f5b5
+  zh: ddc6690f88922782
+/webot-skill/further-exploration:
+  en: 1bc03d04b7c23e4d
+  zh: 1f938b4989112f58
+/webot-skill/model-experience:
+  en: 84662040c9d80d9a
+  zh: a6ec68bbb5a50472
+/webot-skill/model-experience/kv-cache-effect:
+  en: 628a45ff9f6b0e74
+  zh: fda70b0eed2df1d7
+/webot-skill/known-limitations-and-deferred-work:
+  en: c5456e001203fd7a
+  zh: 3cc6fa50700eec13
+/webot-skill/known-limitations-and-deferred-work/dev-note:
+  en: 259ce6914314397d
+  zh: d500b1f988a83999

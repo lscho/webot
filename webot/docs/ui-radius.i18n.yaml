@@ -1,0 +1,31 @@
+# Bilingual-pair consistency record for ui-radius.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/ui-radius.md
+/webot-unified-corner-radius-standard:
+  en: ec71f5abd4433de8
+  zh: 1ab9eef0a0ede2e6
+/webot-unified-corner-radius-standard/summary:
+  en: 4f5108291a7ffb61
+  zh: c4cb750f9f6030df
+/webot-unified-corner-radius-standard/table-of-contents:
+  en: aad65e4a8399adbb
+  zh: e76b80d421b17992
+/webot-unified-corner-radius-standard/scope-and-authority:
+  en: 032866731e631bbc
+  zh: 84e9e93c1907d837
+/webot-unified-corner-radius-standard/select-the-radius:
+  en: e736416ec85d6e16
+  zh: 0edf60fccc867295
+/webot-unified-corner-radius-standard/reuse-tokens-and-preserve-deliberate-shapes:
+  en: 9793b716540126bc
+  zh: a0f356c34cc9f3ae
+/webot-unified-corner-radius-standard/nested-geometry-and-hover:
+  en: 76037a56b0e1bf64
+  zh: 890f512cc1db5263
+/webot-unified-corner-radius-standard/settings-card-materials:
+  en: 6ee7b222bd584792
+  zh: 40c044171d3bcfef
+/webot-unified-corner-radius-standard/apply-and-verify:
+  en: 2f6f10e45b27c19b
+  zh: 9eb5fd964c643be6

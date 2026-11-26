@@ -1,0 +1,10 @@
+# Bilingual-pair consistency record for dynamic-cordis.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/user/develop/practice/dynamic-cordis.md
+/configure-persistent-plugins-from-a-prompt:
+  en: 92406846ad4693c5
+  zh: f3c5e7ccc2e054c0
+/configure-persistent-plugins-from-a-prompt/connect-an-mcp-server:
+  en: cd62de6ea9d8476b
+  zh: 9b542ef4acdd166e

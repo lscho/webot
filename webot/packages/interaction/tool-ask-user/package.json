@@ -1,0 +1,54 @@
+{
+  "name": "@webot/tool-ask-user",
+  "description": "Model-facing ask_user_question tool over the ctx.userQuestions seam",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/interaction/tool-ask-user"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@webot/agent": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/user-questions": "workspace:*",
+    "@webot/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/agent": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/tool-executor-native": "workspace:*",
+    "@webot/tool-testkit": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/user-questions": "workspace:*",
+    "@webot/cordis": "workspace:~"
+  },
+  "dependencies": {
+    "@webot/schemastery": "workspace:~"
+  }
+}

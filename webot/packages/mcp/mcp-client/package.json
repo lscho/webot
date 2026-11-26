@@ -1,0 +1,107 @@
+{
+  "name": "@webot/mcp-client",
+  "description": "MCP client bridge: connects to MCP servers and registers their tools on ctx.tools",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/mcp/mcp-client"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./src/*": "./src/*",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@webot/attachment": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/error": "workspace:*",
+    "@webot/scope": "workspace:*",
+    "@webot/subprocess": "workspace:*",
+    "@webot/timeout": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/mcp-resources": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/credentials": "workspace:*",
+    "@webot/authorization": "workspace:*",
+    "@webot/host-webserver": "workspace:*",
+    "@webot/agent": "workspace:*",
+    "@webot/output-retention": "workspace:*"
+  },
+  "dependencies": {
+    "@webot/schemastery": "workspace:~",
+    "@modelcontextprotocol/client": "2.2.0",
+    "@webot/util-values": "workspace:*",
+    "@webot/brand": "workspace:*",
+    "@modelcontextprotocol/core": "2.2.0",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/attachment": "workspace:*",
+    "@webot/attachment-local": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/error": "workspace:*",
+    "@webot/scope": "workspace:*",
+    "@webot/subprocess": "workspace:*",
+    "@webot/timeout": "workspace:*",
+    "@webot/tool-executor-native": "workspace:*",
+    "@webot/tool-testkit": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@modelcontextprotocol/server-everything": "^2026.8.31",
+    "@modelcontextprotocol/server-filesystem": "^2026.8.31",
+    "@webot/cordis": "workspace:~",
+    "@webot/http-proxy": "workspace:*",
+    "@modelcontextprotocol/server": "2.2.0",
+    "@modelcontextprotocol/node": "2.0.0",
+    "@webot/mcp-resources": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/credentials": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/authorization": "workspace:*",
+    "@webot/host-webserver": "workspace:*",
+    "@webot/credentials-local": "workspace:*",
+    "@webot/client-connection": "workspace:*",
+    "@webot/agent": "workspace:*",
+    "@webot/output-retention": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@webot/mcp-resources": {
+      "optional": true
+    },
+    "@webot/system-prompt": {
+      "optional": true
+    },
+    "@webot/authorization": {
+      "optional": true
+    },
+    "@webot/host-webserver": {
+      "optional": true
+    }
+  }
+}

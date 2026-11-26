@@ -1,0 +1,36 @@
+- insert:
+    - id: office-kit
+      name: '@webot/office-kit'
+      config:
+        outputDirectory: !!js webotHomePath('office-kit', 'outputs')
+
+    - id: tool-office
+      name: '@webot/tool-office'
+
+    - id: workspace-dependencies
+      name: '@webot/tool-workspace-dependencies'
+      config:
+        source: !!js process.cwd() + '/runtime-source'
+        root: !!js process.cwd() + '/runtime-installed'
+
+    - id: skill-office
+      name: '@webot/skill-office'
+      config:
+        assetRoot: !!js process.cwd() + '/office-skills'
+
+- id: tool-bash
+  disabled: true
+
+- id: tool-pwsh
+  disabled: true
+
+- id: tool-executor-native
+  disabled: true
+
+- id: tool-executor-ptc
+  disabled: false
+
+# Recorded programs are async function bodies, so replay keeps the per-call runtime.
+- id: ptc-runtime
+  config:
+    executionMode: per-call

@@ -1,0 +1,109 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/bundle/web-app/README.md
+/:
+  en: c26e0a5146e95dab
+  zh: 674892838c315b6a
+/webot-web-app:
+  en: 7717a0f1f8646b8b
+  zh: d59031b96472852b
+/webot-web-app/summary:
+  en: 58f461198b674b8e
+  zh: 36ec30f3187b8724
+/webot-web-app/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-web-app/use-this-package:
+  en: b8cbdac0fc51b6b8
+  zh: e7b3f2be33d52e4f
+/webot-web-app/use-this-package/starting-the-web-gui:
+  en: 0cd80d51b1856e9b
+  zh: fcc3fcd157be159a
+/webot-web-app/use-this-package/configuration:
+  en: 20d97ef65920e800
+  zh: 3f5739a97c310aad
+/webot-web-app/use-this-package/listening-trust-and-public-deployments:
+  en: dd9a1fadfa595a56
+  zh: b68c2d4260dc5ae7
+/webot-web-app/use-this-package/running-over-ssh:
+  en: e11d4bd4b94b00d2
+  zh: 26ed2141f20edff5
+/webot-web-app/use-this-package/per-session-agent-setup:
+  en: 52e6c516a76af55b
+  zh: fabd837a09d9ac98
+/webot-web-app/understand-the-implementation:
+  en: ec130094f1a2ec25
+  zh: b457f6791f85bee3
+/webot-web-app/understand-the-implementation/patch-semantics:
+  en: a6d126f30b1594d7
+  zh: 7f0ccc8a55d6f743
+/webot-web-app/understand-the-implementation/advertised-application-url:
+  en: 5542e6473f4698a5
+  zh: f9572ab4bfa78c05
+/webot-web-app/understand-the-implementation/readiness:
+  en: 7877e9da8aaa5151
+  zh: 3e96acf88f81baf2
+/webot-web-app/understand-the-implementation/source-map:
+  en: 1ca92fc35584ab91
+  zh: ea6ab6764fd571f3
+/webot-web-app/further-exploration:
+  en: 36b78927ef5de754
+  zh: 45208047311a1627
+/webot-web-app/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-web-app/model-experience/webot-documentation-skill:
+  en: 5a99d019142c3ce2
+  zh: 75c4d4bb2454f191
+/webot-web-app/model-experience/webot-documentation-skill/what-the-model-sees:
+  en: 85313b7279c7b186
+  zh: 1fe112a7007adb33
+/webot-web-app/model-experience/webot-documentation-skill/token-effect:
+  en: a639f2167f49dd3d
+  zh: 7b627d16829f1c75
+/webot-web-app/model-experience/webot-documentation-skill/kv-cache-effect:
+  en: f4c47481baa2ab03
+  zh: 31360e2558fca7f5
+/webot-web-app/model-experience/creator-persona:
+  en: da4ec024b0def1bd
+  zh: 79dc1eae53f87aa5
+/webot-web-app/model-experience/creator-persona/what-the-model-sees:
+  en: 7cf43321b899aea5
+  zh: 33ce43e33736ddf6
+/webot-web-app/model-experience/creator-persona/token-effect:
+  en: ba18342fd9e04f77
+  zh: 8d7a8af6f07becb0
+/webot-web-app/model-experience/creator-persona/kv-cache-effect:
+  en: d0825b48e8703dcd
+  zh: 4afb139ba7da5bbe
+/webot-web-app/model-experience/web-runtime-variable:
+  en: 623bf8a0bf05599d
+  zh: 398ded2e7b20c1ea
+/webot-web-app/model-experience/web-runtime-variable/what-the-model-sees:
+  en: cc8dcb43b49f4957
+  zh: c32511b24de5061d
+/webot-web-app/model-experience/web-runtime-variable/token-effect:
+  en: 449fbfa3986f98f0
+  zh: a7d66333594ab2dd
+/webot-web-app/model-experience/web-runtime-variable/kv-cache-effect:
+  en: 37542a8b81a744f5
+  zh: c0048aaadecae296
+/webot-web-app/model-experience/office-skills:
+  en: 8732b94114bef9e0
+  zh: ab5f53bf541fae12
+/webot-web-app/model-experience/office-skills/what-the-model-sees:
+  en: 7d7421bc9dca73d1
+  zh: 760792575bc35b50
+/webot-web-app/model-experience/office-skills/token-effect:
+  en: fca58c25961aa355
+  zh: 97ee6c1c728aee4f
+/webot-web-app/model-experience/office-skills/kv-cache-effect:
+  en: 98fb4d062fde8b8b
+  zh: c0942097ba3f9ea7
+/webot-web-app/known-limitations-and-deferred-work:
+  en: 736ccb6471fda165
+  zh: e7f96e6db4be666f
+/webot-web-app/known-limitations-and-deferred-work/dev-note:
+  en: 3f81b4f3beb74a0d
+  zh: 2e377ca40822d093

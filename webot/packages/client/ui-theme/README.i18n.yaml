@@ -1,0 +1,58 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-theme/README.md
+/:
+  en: a90d4d3b3b880fe9
+  zh: 62f4d393256e2fb1
+/webot-client-ui-theme:
+  en: 1bf74ab40e9c797a
+  zh: fa9374b7724e46b4
+/webot-client-ui-theme/summary:
+  en: e7a00b8043bc9c6d
+  zh: 206c4d780ee46eaf
+/webot-client-ui-theme/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-client-ui-theme/use-this-package:
+  en: 5a279269e31713c1
+  zh: dcd5c31fbdfd63e2
+/webot-client-ui-theme/use-this-package/appearance-and-font-size:
+  en: 7dff01929847efd1
+  zh: ec04b4c4485aba96
+/webot-client-ui-theme/use-this-package/fonts:
+  en: b45d5b48ca799c3a
+  zh: af65514b3759204f
+/webot-client-ui-theme/use-this-package/registering-a-theme:
+  en: 5244fc168d0a03f8
+  zh: c7ab12fdf8c6c55b
+/webot-client-ui-theme/use-this-package/pre-plugin-palette:
+  en: e47589d1835a9a0a
+  zh: 53ee4bb17492fa43
+/webot-client-ui-theme/understand-the-implementation:
+  en: 8eb45e8877df876c
+  zh: 2c2e9c734515c35d
+/webot-client-ui-theme/understand-the-implementation/stylesheets:
+  en: fa40664c29e9dd3b
+  zh: f4ac63fbbd28c39f
+/webot-client-ui-theme/understand-the-implementation/scrollbar-rebinding:
+  en: 03c3fe5e96a9c30e
+  zh: 94149159df137c31
+/webot-client-ui-theme/understand-the-implementation/preference-persistence:
+  en: 7f0013c568395757
+  zh: bd5beed6f6d49148
+/webot-client-ui-theme/further-exploration:
+  en: 61e6e87c2ce548ee
+  zh: bd5d5936088ba388
+/webot-client-ui-theme/model-experience:
+  en: 3120df665299c634
+  zh: 1d9f365d091d0d2a
+/webot-client-ui-theme/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: de54f3467ef3b9be
+/webot-client-ui-theme/known-limitations-and-deferred-work:
+  en: 2388061abb1dd40f
+  zh: 1a4ad9a8e12472df
+/webot-client-ui-theme/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

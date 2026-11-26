@@ -1,0 +1,61 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-primitives/README.md
+/:
+  en: 00196a3da874ad50
+  zh: 603d0051437c9a0e
+/webot-client-ui-primitives:
+  en: 56fa1ad3ce58cc1d
+  zh: b4fbb8b30e4a96e4
+/webot-client-ui-primitives/summary:
+  en: 50160a6245498d20
+  zh: 8f7e432206e9a51d
+/webot-client-ui-primitives/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-client-ui-primitives/use-this-package:
+  en: b143775eea582f0e
+  zh: a4083c6ac6ec46ae
+/webot-client-ui-primitives/use-this-package/component-catalog:
+  en: 427f02b629f27dd9
+  zh: 2704a4a1b06a0e73
+/webot-client-ui-primitives/use-this-package/controls-and-icons:
+  en: 1e3bff8923994991
+  zh: ba62084b924725fa
+/webot-client-ui-primitives/use-this-package/rendering-agent-output:
+  en: e8ab9e1586ea445c
+  zh: a0848fb8bdaf06fa
+/webot-client-ui-primitives/use-this-package/localizing-copy:
+  en: feafe4919db13609
+  zh: 5216b661f4f84220
+/webot-client-ui-primitives/understand-the-implementation:
+  en: ca452aeab38bf1ec
+  zh: 419776b9b15b1b2e
+/webot-client-ui-primitives/understand-the-implementation/source-map:
+  en: a39e67d79e171221
+  zh: 593e260c073336f9
+/webot-client-ui-primitives/understand-the-implementation/input-modality:
+  en: a4362b28a39933b4
+  zh: e0a39de19bd8699d
+/webot-client-ui-primitives/understand-the-implementation/streaming-markdown:
+  en: 8bbfa14c27f3bfd7
+  zh: 88f7548ac3a114e1
+/webot-client-ui-primitives/understand-the-implementation/geometry-and-overflow:
+  en: 45f4cd1ef96bb6d2
+  zh: f264d25b780ad1dc
+/webot-client-ui-primitives/further-exploration:
+  en: 17fb71c4892d1dcb
+  zh: 745ae6c3f8d7bf5e
+/webot-client-ui-primitives/model-experience:
+  en: 3120df665299c634
+  zh: 1d9f365d091d0d2a
+/webot-client-ui-primitives/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: de54f3467ef3b9be
+/webot-client-ui-primitives/known-limitations-and-deferred-work:
+  en: c0996c15d375f162
+  zh: 00a43dd2745b96f7
+/webot-client-ui-primitives/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

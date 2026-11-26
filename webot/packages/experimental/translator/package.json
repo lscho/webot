@@ -1,0 +1,76 @@
+{
+  "name": "@webot/experimental-translator",
+  "description": "Machine translation with reusable Session results",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/experimental/translator"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/schemastery": "workspace:~"
+  },
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/timeout": "workspace:*",
+    "@webot/util-values": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-persistence": "workspace:*",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/llm": "workspace:*",
+    "@webot/credentials": "workspace:*",
+    "@webot/launch-environment": "workspace:*"
+  },
+  "devDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/app-boot": "workspace:*",
+    "@webot/timeout": "workspace:*",
+    "@webot/util-values": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-persistence": "workspace:*",
+    "@webot/session-persistence-jsonl": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/credentials": "workspace:*",
+    "@webot/launch-environment": "workspace:*",
+    "@webot/llm-deepseek": "workspace:*",
+    "@webot/llm-deepseek-api-key": "workspace:*",
+    "@webot/llm-deepseek-account": "workspace:*",
+    "@webot/deepseek-account": "workspace:*",
+    "@webot/deepseek-llm-api-extensions": "workspace:*",
+    "@webot/session-log-deepseek": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/session-query-sqlite": "workspace:*",
+    "@webot/deepseek-auth": "workspace:*"
+  }
+}

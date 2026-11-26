@@ -1,0 +1,4 @@
+- id: sandbox
+  name: '@webot/sandbox-local'
+- id: skills
+  name: '@webot/skill'

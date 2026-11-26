@@ -1,0 +1,54 @@
+{
+  "name": "@webot/session-format-catalog",
+  "description": "Build-static first-party Session format codec and migration catalog",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/session/session-format-catalog"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./message-projections": {
+      "types": "./lib/types/message-projections.d.ts",
+      "default": "./lib/types/message-projections.js"
+    }
+  },
+  "files": [
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/session-format": "workspace:*",
+    "@webot/session-format-v0-to-v1": "workspace:*",
+    "@webot/session-format-v1-to-v2": "workspace:*",
+    "@webot/session-format-v2-to-v3": "workspace:*",
+    "@webot/session-format-v3-to-v4": "workspace:*",
+    "@webot/compaction-image-offload": "workspace:*"
+  },
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/session": "workspace:*"
+  },
+  "devDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/session": "workspace:*"
+  }
+}

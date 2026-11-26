@@ -1,0 +1,311 @@
+name: Build macOS Desktop
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Optional build version override (defaults to webot/package.json version; e.g. 0.2.3-alpha.2.1)"
+        required: false
+        type: string
+        default: ""
+      skip_notarization:
+        description: "Skip Apple notarization (signed debug build only; blocked on tag releases)"
+        required: false
+        type: boolean
+        default: false
+      unsigned:
+        description: "Build an unsigned macOS bundle without Apple credentials (debug only; blocked on tag releases)"
+        required: false
+        type: boolean
+        default: false
+  push:
+    tags:
+      - "v*"
+
+concurrency:
+  group: build-desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: macOS (arm64)
+    runs-on: macos-15
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+        working-directory: webot
+    env:
+      CI: true
+      WEBOT_TELEMETRY_DISABLED: "1"
+      WEBOT_DESKTOP_TARGET_PLATFORM: darwin
+      WEBOT_DESKTOP_TARGET_ARCH: arm64
+      ELECTRON_BUILDER_CACHE: ${{ runner.temp }}/electron-builder-cache
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Validate release mode and resolve build version
+        id: meta
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_SKIP_NOTARIZATION: ${{ inputs.skip_notarization }}
+          INPUT_UNSIGNED: ${{ inputs.unsigned }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+          GITHUB_REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          is_tag=false
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            is_tag=true
+            if [[ "$INPUT_UNSIGNED" == "true" || "$INPUT_SKIP_NOTARIZATION" == "true" ]]; then
+              echo "::error::Tag releases require a signed and notarized build."
+              exit 1
+            fi
+          fi
+          if [[ "$INPUT_UNSIGNED" == "true" && "$INPUT_SKIP_NOTARIZATION" == "true" ]]; then
+            echo "::error::unsigned and skip_notarization cannot both be enabled."
+            exit 1
+          fi
+
+          product_version="$(node -p "JSON.parse(require('node:fs').readFileSync('package.json', 'utf8')).version")"
+          raw_version="${INPUT_VERSION:-}"
+          if [[ -z "$raw_version" && "$is_tag" == "true" ]]; then
+            raw_version="${GITHUB_REF_NAME#v}"
+          fi
+          build_version="${raw_version#v}"
+          if [[ -z "$build_version" ]]; then
+            build_version="$product_version"
+          fi
+
+          echo "product_version=$product_version" >> "$GITHUB_OUTPUT"
+          echo "build_version=$build_version" >> "$GITHUB_OUTPUT"
+          echo "is_tag=$is_tag" >> "$GITHUB_OUTPUT"
+          echo "unsigned=${INPUT_UNSIGNED:-false}" >> "$GITHUB_OUTPUT"
+          echo "skip_notarization=${INPUT_SKIP_NOTARIZATION:-false}" >> "$GITHUB_OUTPUT"
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.28.5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+          cache-dependency-path: webot/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Prepare Apple signing and notarization config
+        if: steps.meta.outputs.unsigned != 'true'
+        env:
+          SKIP_NOTARIZATION: ${{ steps.meta.outputs.skip_notarization }}
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+          APPLE_SIGNING_IDENTITY: ${{ vars.APPLE_SIGNING_IDENTITY }}
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+          APPLE_API_KEY: ${{ vars.APPLE_API_KEY }}
+          APPLE_API_ISSUER: ${{ vars.APPLE_API_ISSUER }}
+          WEBOT_DESKTOP_APP_ID: ${{ vars.WEBOT_DESKTOP_APP_ID }}
+        run: |
+          set -euo pipefail
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+
+            const tempDir = process.env.RUNNER_TEMP;
+            if (!tempDir) throw new Error("RUNNER_TEMP is not set");
+
+            const certB64 = (process.env.APPLE_CERTIFICATE || "").trim();
+            const certPass = process.env.APPLE_CERTIFICATE_PASSWORD ?? "";
+            const rawIdentity = (process.env.APPLE_SIGNING_IDENTITY || "").trim();
+            const rawTeamId = (process.env.APPLE_TEAM_ID || "").trim();
+            const skipNotarization = process.env.SKIP_NOTARIZATION === "true";
+
+            if (!certB64) throw new Error("Missing GitHub Secret APPLE_CERTIFICATE");
+            if (!certPass) throw new Error("Missing GitHub Secret APPLE_CERTIFICATE_PASSWORD");
+            if (!rawIdentity) throw new Error("Missing GitHub Variable APPLE_SIGNING_IDENTITY");
+
+            const signingIdentity = rawIdentity.replace(/^Developer ID Application:\s*/u, "").trim();
+            const teamMatch = /\(([A-Z0-9]{10})\)\s*$/u.exec(signingIdentity);
+            const teamId = rawTeamId || (teamMatch ? teamMatch[1] : "");
+            if (!/^[A-Z0-9]{10}$/u.test(teamId)) {
+              throw new Error("Could not resolve 10-character Apple Team ID from APPLE_SIGNING_IDENTITY or APPLE_TEAM_ID");
+            }
+
+            const p12Path = path.join(tempDir, "developer-id.p12");
+            fs.writeFileSync(p12Path, Buffer.from(certB64.replace(/\s+/g, ""), "base64"), { mode: 0o600 });
+
+            const appId = (process.env.WEBOT_DESKTOP_APP_ID || "").trim() || "com.lscho.webot";
+            const lines = [
+              `WEBOT_DESKTOP_APP_ID=${appId}`,
+              "WEBOT_DESKTOP_AUTO_UPDATE_ENV=disabled",
+              "WEBOT_DESKTOP_MANDATORY_UPDATE_DISABLED=1",
+              `WEBOT_DESKTOP_MACOS_SIGNING_IDENTITY=${signingIdentity}`,
+              `WEBOT_DESKTOP_MACOS_TEAM_ID=${teamId}`,
+              `CSC_LINK=${p12Path}`,
+              `CSC_KEY_PASSWORD=${certPass}`,
+            ];
+
+            if (!skipNotarization) {
+              const keyId = (process.env.APPLE_API_KEY || "").trim();
+              const issuer = (process.env.APPLE_API_ISSUER || "").trim();
+              const rawP8 = (process.env.APPLE_API_KEY_P8 || "").trim();
+              if (!keyId) throw new Error("Missing GitHub Variable APPLE_API_KEY");
+              if (!issuer) throw new Error("Missing GitHub Variable APPLE_API_ISSUER");
+              if (!rawP8) throw new Error("Missing GitHub Secret APPLE_API_KEY_P8");
+
+              const p8Path = path.join(tempDir, `AuthKey_${keyId}.p8`);
+              const p8Content = rawP8.includes("BEGIN PRIVATE KEY")
+                ? `${rawP8}\n`
+                : Buffer.from(rawP8.replace(/\s+/g, ""), "base64");
+              fs.writeFileSync(p8Path, p8Content, { mode: 0o600 });
+
+              lines.push(
+                `APPLE_API_KEY=${p8Path}`,
+                `APPLE_API_KEY_ID=${keyId}`,
+                `APPLE_API_ISSUER=${issuer}`,
+              );
+            }
+
+            const envPath = path.resolve("apps/desktop/.env.macos");
+            fs.writeFileSync(envPath, `${lines.join("\n")}\n`, { mode: 0o600 });
+          '
+
+      - name: Check packaging configuration and toolchain
+        env:
+          BUILD_VERSION: ${{ steps.meta.outputs.build_version }}
+          IS_UNSIGNED: ${{ steps.meta.outputs.unsigned }}
+          SKIP_NOTARIZATION: ${{ steps.meta.outputs.skip_notarization }}
+        run: |
+          set -euo pipefail
+          args=(--check --build-version "$BUILD_VERSION")
+          if [[ "$IS_UNSIGNED" == "true" ]]; then
+            args+=(--unsigned)
+          elif [[ "$SKIP_NOTARIZATION" == "true" ]]; then
+            args+=(--skip-notarization)
+          fi
+          pnpm run package:desktop:mac:arm64 -- "${args[@]}"
+
+      - name: Build and stage notarized CUA helper
+        if: steps.meta.outputs.unsigned != 'true' && steps.meta.outputs.skip_notarization != 'true'
+        run: |
+          set -euo pipefail
+          if ! node -e "process.exit(require('./apps/cli/package.json').dependencies?.['@webot/cua-bundle'] ? 0 : 1)"; then
+            echo "Desktop runtime does not depend on @webot/cua-bundle; skipping CUA helper build."
+            exit 0
+          fi
+          cua_out="${RUNNER_TEMP}/cua-helper"
+          cua_extracted="${RUNNER_TEMP}/cua-helper/extracted"
+          rm -rf "$cua_out"
+          mkdir -p "$cua_extracted"
+          pnpm exec tsx scripts/cua-helper/package.ts --out "$cua_out"
+          tar -xzf "$cua_out/cua-helper.tgz" -C "$cua_extracted"
+          pnpm exec tsx scripts/cua-helper/stage.ts --from "$cua_extracted"
+
+      - name: Build macOS desktop package
+        env:
+          BUILD_VERSION: ${{ steps.meta.outputs.build_version }}
+          IS_UNSIGNED: ${{ steps.meta.outputs.unsigned }}
+          SKIP_NOTARIZATION: ${{ steps.meta.outputs.skip_notarization }}
+        run: |
+          set -euo pipefail
+          args=(--build-version "$BUILD_VERSION")
+          if [[ "$IS_UNSIGNED" == "true" ]]; then
+            args+=(--unsigned)
+          elif [[ "$SKIP_NOTARIZATION" == "true" ]]; then
+            args+=(--skip-notarization)
+          fi
+          pnpm run package:desktop:mac:arm64 -- "${args[@]}"
+
+      - name: Collect release artifacts
+        env:
+          IS_UNSIGNED: ${{ steps.meta.outputs.unsigned }}
+          SKIP_NOTARIZATION: ${{ steps.meta.outputs.skip_notarization }}
+        run: |
+          set -euo pipefail
+          target_root="apps/desktop/.desktop-build/targets/mac-arm64"
+          if [[ "$IS_UNSIGNED" == "true" ]]; then
+            artifact_dir="$target_root/unsigned-artifacts"
+          elif [[ "$SKIP_NOTARIZATION" == "true" ]]; then
+            artifact_dir="$target_root/unnotarized-artifacts"
+          else
+            artifact_dir="$target_root/artifacts"
+          fi
+
+          stage_dir="${RUNNER_TEMP}/release-artifacts"
+          rm -rf "$stage_dir"
+          mkdir -p "$stage_dir"
+
+          shopt -s nullglob
+          files=("$artifact_dir"/webot-*.dmg "$artifact_dir"/webot-*.zip "$artifact_dir"/webot-*.zip.blockmap)
+          if [[ ${#files[@]} -eq 0 ]]; then
+            echo "::error::No installer artifacts found in $artifact_dir"
+            ls -la "$artifact_dir" || true
+            exit 1
+          fi
+          cp -v "${files[@]}" "$stage_dir/"
+
+      - name: Cleanup temporary signing credentials
+        if: always()
+        run: |
+          rm -f apps/desktop/.env.macos
+          rm -f "${RUNNER_TEMP}/developer-id.p12" "${RUNNER_TEMP}"/AuthKey_*.p8
+
+      - name: Upload desktop artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: webot-macos-arm64
+          path: ${{ runner.temp }}/release-artifacts/*
+          if-no-files-found: error
+
+      - name: Upload packaging diagnostics on failure
+        if: failure()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: webot-macos-packaging-logs-${{ github.run_id }}-${{ github.run_attempt }}
+          include-hidden-files: true
+          path: webot/apps/desktop/.desktop-build/packaging-runs/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  release:
+    name: Create GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: webot-macos-arm64
+          path: release-assets
+
+      - name: List release assets
+        run: ls -lh release-assets
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG_NAME" >/dev/null 2>&1; then
+            gh release upload "$TAG_NAME" release-assets/* --clobber
+          else
+            gh release create "$TAG_NAME" release-assets/* \
+              --title "Webot $TAG_NAME" \
+              --generate-notes
+          fi

@@ -1,0 +1,61 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-settings-models/README.md
+/:
+  en: 438d5fe73f7f11d4
+  zh: 061a9b33fe7e25bf
+/webot-client-ui-settings-models:
+  en: c164f662fd81886d
+  zh: f357728277100366
+/webot-client-ui-settings-models/summary:
+  en: aaf6b6ee5d52da15
+  zh: 46f89e56d53f1f8b
+/webot-client-ui-settings-models/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-client-ui-settings-models/use-this-package:
+  en: 465b447c6e8b6391
+  zh: a2339bba59d6fbe8
+/webot-client-ui-settings-models/use-this-package/api-keys:
+  en: 07a41db80299faf9
+  zh: 07828c88b508a6d5
+/webot-client-ui-settings-models/use-this-package/editing-a-provider:
+  en: ec4760c00d39902a
+  zh: f15acdefb2c72b4d
+/webot-client-ui-settings-models/use-this-package/adding-and-deleting-providers:
+  en: 59472e717c2f87be
+  zh: dc2a51a5a40138bc
+/webot-client-ui-settings-models/use-this-package/first-run-dialog:
+  en: 7040eb991b9ff3d6
+  zh: 342fbceee2c173a2
+/webot-client-ui-settings-models/use-this-package/extension-slots:
+  en: f6a01f2aae72bf6a
+  zh: 530e2bdeeafb5a61
+/webot-client-ui-settings-models/understand-the-implementation:
+  en: b4adb51e0ceff8da
+  zh: 238873b13d0660cf
+/webot-client-ui-settings-models/understand-the-implementation/validation:
+  en: c13c195070dbd271
+  zh: 32fccafbf42f985c
+/webot-client-ui-settings-models/understand-the-implementation/concurrency-and-credentials:
+  en: 6e04c00818f014cd
+  zh: 2d57f8d8944e67ed
+/webot-client-ui-settings-models/understand-the-implementation/onboarding-coordinator:
+  en: 65309f4378a7fb16
+  zh: f9c8390013df0004
+/webot-client-ui-settings-models/further-exploration:
+  en: 1bf1df6765c7f84e
+  zh: b85c7aebd52184b3
+/webot-client-ui-settings-models/model-experience:
+  en: 3120df665299c634
+  zh: 1d9f365d091d0d2a
+/webot-client-ui-settings-models/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: 9779c98fff4c949a
+/webot-client-ui-settings-models/known-limitations-and-deferred-work:
+  en: 352101d81796eea8
+  zh: dadae6c3032471ab
+/webot-client-ui-settings-models/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

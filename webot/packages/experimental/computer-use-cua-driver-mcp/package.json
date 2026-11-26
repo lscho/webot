@@ -1,0 +1,59 @@
+{
+  "name": "@webot/experimental-computer-use-cua-driver-mcp",
+  "description": "Experimental computer use through an installed Cua Driver MCP executable",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/experimental/computer-use-cua-driver-mcp"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/schemastery": "workspace:~",
+    "@webot/mcp-client": "workspace:*"
+  },
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/computer-use": "workspace:*"
+  },
+  "devDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/cordis-plugin-include": "workspace:~",
+    "@webot/computer-use": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/tool-executor-native": "workspace:*",
+    "@webot/tool-testkit": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/agent": "workspace:*",
+    "@webot/agent-loop": "workspace:*",
+    "@webot/attachment-local": "workspace:*",
+    "@webot/session-projection": "workspace:*"
+  }
+}

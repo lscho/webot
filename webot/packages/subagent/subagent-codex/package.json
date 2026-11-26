@@ -1,0 +1,77 @@
+{
+  "name": "@webot/subagent-codex",
+  "description": "One-shot Codex subagent provider over the official app-server protocol",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/subagent/subagent-codex"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "icon.svg",
+    "locale/*.json",
+    "lib/index.js",
+    "cordis.patch.yml",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "webot": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/llm": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/subagent": "workspace:*",
+    "@webot/subprocess": "workspace:*",
+    "@webot/timeout": "workspace:*"
+  },
+  "dependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/sdk-protocol": "workspace:*",
+    "@webot/schemastery": "workspace:~",
+    "@openai/codex": "0.153.4",
+    "@webot/tool-subagent": "workspace:*"
+  },
+  "devDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/cordis-plugin-include": "workspace:~",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/app-boot": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/loader-smoke": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-checkpoint-policy": "workspace:*",
+    "@webot/session-persistence-jsonl": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/subagent": "workspace:*",
+    "@webot/subprocess": "workspace:*",
+    "@webot/subprocess-local": "workspace:*",
+    "@webot/timeout": "workspace:*",
+    "@webot/tool-jobs": "workspace:*",
+    "@webot/tools": "workspace:*"
+  },
+  "icon": "./icon.svg"
+}

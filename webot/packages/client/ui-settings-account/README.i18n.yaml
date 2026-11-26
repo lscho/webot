@@ -1,0 +1,40 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-settings-account/README.md
+/:
+  en: 13d891a226092817
+  zh: 90bf6ff56dd3c096
+/webot-client-ui-settings-account:
+  en: d47640f7b62edd27
+  zh: 95f739bc8f6bff34
+/webot-client-ui-settings-account/summary:
+  en: 54da65ea807d7af1
+  zh: 359f85d16724d71d
+/webot-client-ui-settings-account/table-of-contents:
+  en: c26f81e8adf0128b
+  zh: e11ab371f51f66bc
+/webot-client-ui-settings-account/use-this-package:
+  en: be3c7a554aba5528
+  zh: 68f2ddfeb4af2ea1
+/webot-client-ui-settings-account/use-this-package/desktop-onboarding:
+  en: b17e3d33f66af025
+  zh: 780f813205d955d9
+/webot-client-ui-settings-account/understand-the-implementation:
+  en: 0a63671d91308bb9
+  zh: 04c68ea6ebd44cc3
+/webot-client-ui-settings-account/further-exploration:
+  en: 5b0996d787433720
+  zh: 7b8f208caf6d0778
+/webot-client-ui-settings-account/model-experience:
+  en: ee1df7ca3467ee3f
+  zh: 84904a5148da3862
+/webot-client-ui-settings-account/model-experience/kv-cache-effect:
+  en: ca3015e252db0114
+  zh: ebca9253cf15e8e9
+/webot-client-ui-settings-account/known-limitations-and-deferred-work:
+  en: d13689e7032a30bd
+  zh: bdd7240085980aa7
+/webot-client-ui-settings-account/known-limitations-and-deferred-work/dev-note:
+  en: 4fad7c0afe58f1b1
+  zh: 8f391aa9d93f4ff5

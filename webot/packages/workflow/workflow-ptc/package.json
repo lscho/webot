@@ -1,0 +1,80 @@
+{
+  "name": "@webot/workflow-ptc",
+  "description": "Workflow orchestration in the shared sandboxed Node PTC runtime",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/workflow/workflow-ptc"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/subagent": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/workflow": "workspace:*",
+    "@webot/ptc-runtime": "workspace:*",
+    "@webot/sandbox": "workspace:*",
+    "@webot/sandbox-policy": "workspace:*",
+    "@webot/working-directory": "workspace:*"
+  },
+  "dependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/util-values": "workspace:*",
+    "@webot/schemastery": "workspace:~"
+  },
+  "devDependencies": {
+    "@webot/llm-deepseek-api-key": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/agent-loop": "workspace:*",
+    "@webot/agent-loop-testkit": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/subagent": "workspace:*",
+    "@webot/subagent-spawn-in-process": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/workflow": "workspace:*",
+    "@webot/http-proxy": "workspace:*",
+    "@webot/ptc-runtime": "workspace:*",
+    "@webot/sandbox": "workspace:*",
+    "@webot/sandbox-policy": "workspace:*",
+    "@webot/ptc-runtime-node": "workspace:*",
+    "@webot/fs": "workspace:*",
+    "@webot/fs-local": "workspace:*",
+    "@webot/subprocess": "workspace:*",
+    "@webot/subprocess-local": "workspace:*",
+    "@webot/sandbox-local": "workspace:*",
+    "@webot/session-persistence-jsonl": "workspace:*",
+    "@webot/working-directory": "workspace:*",
+    "@webot/deepseek-auth": "workspace:*"
+  }
+}

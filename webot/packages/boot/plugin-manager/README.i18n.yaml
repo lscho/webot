@@ -1,0 +1,58 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/boot/plugin-manager/README.md
+/:
+  en: 65283627208ef4c9
+  zh: aa3f833ec24bb65a
+/webot-plugin-manager:
+  en: 99844e0770c8551a
+  zh: 7a955ce00a7d8562
+/webot-plugin-manager/summary:
+  en: d6afcaa1594efcdb
+  zh: 459cb6ac0dcb2d46
+/webot-plugin-manager/table-of-contents:
+  en: 87679c51aa3693f5
+  zh: 11684a48a5806afb
+/webot-plugin-manager/use-this-package:
+  en: db01ad4ef4f20f6c
+  zh: 47bc7cfcdd91ee09
+/webot-plugin-manager/use-this-package/version-compatibility-and-exemptions:
+  en: d0cc7bffc17ba42e
+  zh: 9de6aee56a486e56
+/webot-plugin-manager/use-this-package/configuration:
+  en: 7fa743a7dbe2a20a
+  zh: 77b75ad2179f2bff
+/webot-plugin-manager/use-this-package/bundle-detail-documents:
+  en: 7dd7b347499fdd92
+  zh: 8241dab5d0ab901e
+/webot-plugin-manager/understand-the-implementation:
+  en: 27061114db03aaf4
+  zh: b9924a8c0d04d6aa
+/webot-plugin-manager/further-exploration:
+  en: b9d325000f32ff33
+  zh: 2eee2a75a69877d9
+/webot-plugin-manager/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-plugin-manager/model-experience/management-tool:
+  en: 1815ec6ce56c80d4
+  zh: 2d7ac75d3b25eb6b
+/webot-plugin-manager/model-experience/management-tool/what-the-model-sees:
+  en: d1ff0551fdc0a291
+  zh: 453b4a5d72cd1ef6
+/webot-plugin-manager/model-experience/management-tool/token-effect:
+  en: bc70208bd361dbcd
+  zh: bb651d6066066c6c
+/webot-plugin-manager/model-experience/management-tool/kv-cache-effect:
+  en: c29f60be7f3edc1a
+  zh: d9b9388b96ef95cc
+/webot-plugin-manager/known-limitations-and-deferred-work:
+  en: d9f5f06eaa76977e
+  zh: a050d04ed2f3340a
+/webot-plugin-manager/known-limitations-and-deferred-work/failure-behavior:
+  en: dd64251e5a3ed6c9
+  zh: a80dda70db1aea95
+/webot-plugin-manager/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

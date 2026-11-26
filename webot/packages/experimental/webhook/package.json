@@ -1,0 +1,67 @@
+{
+  "name": "@webot/webhook",
+  "description": "Fire-and-forget webhook rule runtime that creates Workspace-backed Webot Sessions",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/experimental/webhook"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./src/*": "./src/*",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/agent-default-model": "workspace:*",
+    "@webot/agent-preset-registry": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/permission-presets": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-title": "workspace:*",
+    "@webot/workspace": "workspace:*"
+  },
+  "devDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/cordis-plugin-include": "workspace:~",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/agent-default-model": "workspace:*",
+    "@webot/agent-preset-registry": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/permission-presets": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-title": "workspace:*",
+    "@webot/workspace": "workspace:*"
+  },
+  "dependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/util-values": "workspace:*"
+  }
+}

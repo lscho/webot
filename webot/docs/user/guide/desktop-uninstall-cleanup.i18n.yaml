@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for desktop-uninstall-cleanup.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/user/guide/desktop-uninstall-cleanup.md
+/uninstall-webot-desktop:
+  en: 003fcce1c76765d2
+  zh: bd9ffec23a486627
+/uninstall-webot-desktop/1-uninstall-the-app:
+  en: f1490022bd0bd589
+  zh: b563ce3b28a747e9
+/uninstall-webot-desktop/2-clean-up-local-data:
+  en: dc04e64933a1d844
+  zh: 1531cdb903b5c07c
+/uninstall-webot-desktop/3-verify-cleanup:
+  en: 396bdba7cd24b278
+  zh: 2488dc9721081aee

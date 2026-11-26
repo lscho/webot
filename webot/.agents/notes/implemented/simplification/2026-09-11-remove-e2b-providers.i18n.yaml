@@ -1,0 +1,25 @@
+# Bilingual-pair consistency record for 2026-09-11-remove-e2b-providers.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/simplification/2026-09-11-remove-e2b-providers.md
+/agent-note-remove-the-e2b-execution-providers:
+  en: b47f9569189ae1cf
+  zh: 8e9eb0ef66d76370
+/agent-note-remove-the-e2b-execution-providers/problem:
+  en: 92edfc6f0da7a874
+  zh: 21487929a5631087
+/agent-note-remove-the-e2b-execution-providers/decision:
+  en: eb4169414b027436
+  zh: 45bcfe9304df4e63
+/agent-note-remove-the-e2b-execution-providers/alternatives-considered:
+  en: dc8a267887d4a65c
+  zh: 806f4a6c844b6284
+/agent-note-remove-the-e2b-execution-providers/consequences:
+  en: 8f465839cbe4cde8
+  zh: 739b566e597155c7
+/agent-note-remove-the-e2b-execution-providers/reintroduction-conditions:
+  en: 4ba6216ad520b6e9
+  zh: a65dbd5c6faa24fa
+/agent-note-remove-the-e2b-execution-providers/verification:
+  en: d4f3b559dd32d80a
+  zh: c4ba5b64178faf81

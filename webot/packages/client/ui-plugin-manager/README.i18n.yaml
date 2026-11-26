@@ -1,0 +1,67 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-plugin-manager/README.md
+/:
+  en: 65c981be6a40344b
+  zh: 468873de4e2db85f
+/webot-client-ui-plugin-manager:
+  en: da6b948d0d6f932b
+  zh: fa23ea49b296c3d5
+/webot-client-ui-plugin-manager/summary:
+  en: 3c168fb38c18d523
+  zh: 13c37617819af3fe
+/webot-client-ui-plugin-manager/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-client-ui-plugin-manager/use-this-package:
+  en: c542e37cbf7e3bf2
+  zh: a74baf9607978a1b
+/webot-client-ui-plugin-manager/use-this-package/installing-a-bundle:
+  en: 726c2b68169a4e3e
+  zh: 6c6e23130323688a
+/webot-client-ui-plugin-manager/use-this-package/updating-a-bundle:
+  en: ed6564dee3e22d5d
+  zh: fcc7382d639b13d5
+/webot-client-ui-plugin-manager/use-this-package/switching-a-bundle:
+  en: 4ba314eadb1934c8
+  zh: b505b9d72d29e1e7
+/webot-client-ui-plugin-manager/use-this-package/switching-one-row-of-a-bundle:
+  en: 7ffb1812d5163273
+  zh: be19dbb68ba55604
+/webot-client-ui-plugin-manager/use-this-package/configuration-pages:
+  en: dff66052326ff3ff
+  zh: b135b91293595a66
+/webot-client-ui-plugin-manager/use-this-package/detail-page-extension-points:
+  en: 16dbfb0ab558c951
+  zh: adf098c0751a7144
+/webot-client-ui-plugin-manager/use-this-package/page-tabs:
+  en: 8764fde15578fcec
+  zh: 97c070f6719f993a
+/webot-client-ui-plugin-manager/understand-the-implementation:
+  en: 203168fc87e939bd
+  zh: 72d0ccd2c54f3f44
+/webot-client-ui-plugin-manager/understand-the-implementation/registration:
+  en: 93871919adaf1082
+  zh: 67c9ef0b500e6917
+/webot-client-ui-plugin-manager/understand-the-implementation/the-store:
+  en: ef7ab41b4119c7b9
+  zh: 3166661bf84415e5
+/webot-client-ui-plugin-manager/understand-the-implementation/configuration-slots:
+  en: a0eec2a5cd07fa80
+  zh: ab45298de35955c2
+/webot-client-ui-plugin-manager/further-exploration:
+  en: 72b51d923f91f7c2
+  zh: 9a9357331a169bcf
+/webot-client-ui-plugin-manager/model-experience:
+  en: 8dcc6c6fbfb567d2
+  zh: 43690ae350f1d6a7
+/webot-client-ui-plugin-manager/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: 2064958b0754647e
+/webot-client-ui-plugin-manager/known-limitations-and-deferred-work:
+  en: 8f1ab86da6ba6e8e
+  zh: 5ff9b2d727d6af94
+/webot-client-ui-plugin-manager/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

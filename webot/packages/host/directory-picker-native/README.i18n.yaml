@@ -1,0 +1,55 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/host/directory-picker-native/README.md
+/:
+  en: caa1e08492610d5a
+  zh: ea5b4fca758305d4
+/webot-host-directory-picker-native:
+  en: 751645a276581bd4
+  zh: a8ca89a0166b0581
+/webot-host-directory-picker-native/summary:
+  en: 0d7f7d8e2b57e395
+  zh: 254c73ace3534574
+/webot-host-directory-picker-native/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-host-directory-picker-native/use-this-package:
+  en: ae1b7eabeea5047d
+  zh: 192d3f3bdb96b5eb
+/webot-host-directory-picker-native/use-this-package/when-to-choose-it:
+  en: d35b805321fab67f
+  zh: 7e04796eed23a88e
+/webot-host-directory-picker-native/use-this-package/what-an-operator-experiences:
+  en: 6ea5dc02d78653c1
+  zh: 5d247656f3650d6f
+/webot-host-directory-picker-native/use-this-package/observable-failures:
+  en: a74a935c3fe61427
+  zh: 419c718afd26751e
+/webot-host-directory-picker-native/understand-the-implementation:
+  en: 42b15ac6321706aa
+  zh: 4ed0861911abaf5d
+/webot-host-directory-picker-native/understand-the-implementation/design-concept:
+  en: 7aa7dc3dddbb293b
+  zh: 6366d155ff00c38e
+/webot-host-directory-picker-native/understand-the-implementation/platform-mechanics:
+  en: 7c637e3e9d30a1bd
+  zh: 488841dc6e737b43
+/webot-host-directory-picker-native/understand-the-implementation/source-map:
+  en: 22ecabd6b74d6ecb
+  zh: af59381cf2957b68
+/webot-host-directory-picker-native/further-exploration:
+  en: 0d78fa6c2674e01a
+  zh: b0d76c98bf24c8e0
+/webot-host-directory-picker-native/model-experience:
+  en: cdbb9c75fbb91bb5
+  zh: 35047dda1956f0ac
+/webot-host-directory-picker-native/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: de54f3467ef3b9be
+/webot-host-directory-picker-native/known-limitations-and-deferred-work:
+  en: fc511afb34a48243
+  zh: 86874eb5a723c748
+/webot-host-directory-picker-native/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

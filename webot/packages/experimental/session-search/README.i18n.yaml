@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/session-search/README.md
+/:
+  en: c8e3f38d9f1a4e2f
+  zh: 0ece950cf48261a1
+/webot-experimental-session-search:
+  en: 3b62c62ac4ce5187
+  zh: 48aecda5b2b56582
+/webot-experimental-session-search/summary:
+  en: b97bf7f544470659
+  zh: ca0cc17a5806963f
+/webot-experimental-session-search/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 988e839059414d27
+/webot-experimental-session-search/use-this-package:
+  en: 8ee7d6d5695eedd7
+  zh: d25922970ae00f17
+/webot-experimental-session-search/understand-the-implementation:
+  en: 364b0a424b0e1645
+  zh: 0c770c55cd5d914f
+/webot-experimental-session-search/further-exploration:
+  en: 67f707a76375f026
+  zh: 325647cf524dd923
+/webot-experimental-session-search/model-experience:
+  en: d9981717aff8d4e2
+  zh: 4189426c312bc3c3
+/webot-experimental-session-search/model-experience/kv-cache-effect:
+  en: 25f20eda0e696067
+  zh: 378c4a15a5704ba0
+/webot-experimental-session-search/known-limitations-and-deferred-work:
+  en: 5ba4aae8ef1f62d2
+  zh: a7599243880f7482
+/webot-experimental-session-search/known-limitations-and-deferred-work/dev-note:
+  en: 279d01435256cd2a
+  zh: 83780964e5de2f54

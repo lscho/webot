@@ -1,0 +1,67 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/typert/protocol/README.md
+/:
+  en: f05430dc6311d1e1
+  zh: ad9779e051bc21f8
+/webot-typert-protocol:
+  en: a0c72f601b7540cb
+  zh: 9ac46dbb36652070
+/webot-typert-protocol/summary:
+  en: 03a1a596b83de625
+  zh: ebeac64b1d5d9966
+/webot-typert-protocol/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-typert-protocol/use-this-package:
+  en: c479b5b665822198
+  zh: 1ffb789c18043baf
+/webot-typert-protocol/use-this-package/exposing-a-host-method:
+  en: 8fbf195b98f53f6d
+  zh: 0b68ecb1912a1b92
+/webot-typert-protocol/use-this-package/identifying-the-caller-and-admitting-non-owner-callers:
+  en: 8ceb01bcc594792d
+  zh: 36b332c3401b78ba
+/webot-typert-protocol/use-this-package/associating-host-objects-and-contexts-with-wire-identities:
+  en: 3db384ae6f215632
+  zh: 56207184b09d4018
+/webot-typert-protocol/use-this-package/reporting-and-reading-a-remote-failure:
+  en: da33a767746491b0
+  zh: fdeb4f1c40bc6f48
+/webot-typert-protocol/use-this-package/receiving-forwarded-host-events-on-the-client:
+  en: 1101bd1d1419618c
+  zh: 6ff036538d237e0a
+/webot-typert-protocol/understand-the-implementation:
+  en: f1a51c9826244574
+  zh: bd3ebd8831c6bf84
+/webot-typert-protocol/understand-the-implementation/design-concept:
+  en: 4f45bb46a1920984
+  zh: 70408d3b59d2735a
+/webot-typert-protocol/understand-the-implementation/remote-markers:
+  en: 082530713c5cea83
+  zh: 592fe5d9636ef288
+/webot-typert-protocol/understand-the-implementation/protocol-maps-and-descriptors:
+  en: c202904201402211
+  zh: 3db1d83683b4fd2a
+/webot-typert-protocol/understand-the-implementation/wire-identity-grammar:
+  en: aac79a7b4682371e
+  zh: bc9cc513c1ced3e6
+/webot-typert-protocol/understand-the-implementation/source-map:
+  en: 74fdb78bf4e7753b
+  zh: dad439ba2a323ff9
+/webot-typert-protocol/further-exploration:
+  en: b99b6347750cea6d
+  zh: 9f60100206dacb8a
+/webot-typert-protocol/model-experience:
+  en: dc0c83c97e195e97
+  zh: 1f11dd080898d6c0
+/webot-typert-protocol/model-experience/kv-cache-effect:
+  en: b1c49d5e440d9d41
+  zh: 87ead78472415189
+/webot-typert-protocol/known-limitations-and-deferred-work:
+  en: 32a7ede4de20ad4e
+  zh: 57b86c314cd376b8
+/webot-typert-protocol/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

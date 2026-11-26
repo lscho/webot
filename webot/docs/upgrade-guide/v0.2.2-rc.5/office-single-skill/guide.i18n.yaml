@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.2-rc.5/office-single-skill/guide.md
+/:
+  en: c18807e44f44a606
+  zh: 2a19adf2628e9216
+/one-bundled-office-skill-replaces-the-office-format-skills:
+  en: 771363b8dc61a193
+  zh: c294eb5a13d85079
+/one-bundled-office-skill-replaces-the-office-format-skills/change:
+  en: 2055f6b72192ef7b
+  zh: 621d16afa428bca2
+/one-bundled-office-skill-replaces-the-office-format-skills/migration:
+  en: 985fc9406fe54bf0
+  zh: a1221d9073ff68f4

@@ -1,0 +1,109 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/core/agent/README.md
+/:
+  en: b6bcf3c8b941d336
+  zh: 28b5d2aa43fdd026
+/webot-agent:
+  en: 035bd348f4a78c74
+  zh: 1c08f6984470c10a
+/webot-agent/summary:
+  en: 6475d6ce1c925d46
+  zh: 243d138639791af3
+/webot-agent/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-agent/use-this-package:
+  en: 6e4b082f1b61271f
+  zh: 33ee8c6a028bb504
+/webot-agent/use-this-package/create-or-resume-an-agent:
+  en: 2db1c45897e3c02d
+  zh: 584122c6139d71db
+/webot-agent/use-this-package/select-a-model:
+  en: e6f842f43ad614bc
+  zh: 70b5dd7e233305cc
+/webot-agent/use-this-package/drive-an-agent-s-conversation:
+  en: 8dcb90a344e7ef2c
+  zh: d48f07379f4674d6
+/webot-agent/use-this-package/scope-registrations-to-one-agent:
+  en: 2594a1e02adea801
+  zh: cae8860369728efb
+/webot-agent/use-this-package/intercept-or-observe-work-in-flight:
+  en: 2f794e51b5b083ae
+  zh: 6f83ad8697667b7e
+/webot-agent/understand-the-implementation:
+  en: ce7e776e9d516bdb
+  zh: 59d2751743db7795
+/webot-agent/understand-the-implementation/design-concept:
+  en: 8021659ce2f8fdca
+  zh: e3163eb50113ef24
+/webot-agent/understand-the-implementation/step-admission:
+  en: c5ebf07dbc1a883f
+  zh: 847735016e1727a3
+/webot-agent/understand-the-implementation/durable-inbox:
+  en: 50589a82fd6ea972
+  zh: 3f750103634efef8
+/webot-agent/understand-the-implementation/durable-model-selection:
+  en: 692ec951bbb16b33
+  zh: 5a650805ae8943c3
+/webot-agent/understand-the-implementation/source-map:
+  en: bdeb146a53d8eee6
+  zh: 38024efe70a2776f
+/webot-agent/understand-the-implementation/registry-and-lifecycle:
+  en: 6c788436026a9314
+  zh: fe22c9c5c72da02d
+/webot-agent/understand-the-implementation/initiator-scope:
+  en: efe81fa29f59c8f1
+  zh: 259db5f8c811e8b5
+/webot-agent/understand-the-implementation/ownership-invariants:
+  en: e48eae6c7de88cf8
+  zh: 1f5b37bdb0e53788
+/webot-agent/further-exploration:
+  en: cad5d4b1fba74efe
+  zh: 727bd774e08773a9
+/webot-agent/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-agent/model-experience/user-steering-and-injected-messages:
+  en: 962c598672b0eed6
+  zh: d05b3bc936685ad3
+/webot-agent/model-experience/user-steering-and-injected-messages/what-the-model-sees:
+  en: 2383fe2ec2859ac5
+  zh: 4211b6083cf58ecb
+/webot-agent/model-experience/user-steering-and-injected-messages/token-effect:
+  en: 95ed6c912ead0fba
+  zh: d5ad3d7257f7836c
+/webot-agent/model-experience/user-steering-and-injected-messages/kv-cache-effect:
+  en: 75dc61fe240860f0
+  zh: 621720291d1b4bd3
+/webot-agent/model-experience/agent-scoped-request-composition:
+  en: 215fc35b0f30e38a
+  zh: 21788ec980c300ea
+/webot-agent/model-experience/agent-scoped-request-composition/what-the-model-sees:
+  en: 09a31923f42fcadf
+  zh: c52117c2afbca7c6
+/webot-agent/model-experience/agent-scoped-request-composition/token-effect:
+  en: b25f4a4bb14fdfce
+  zh: 9369ace52f58a579
+/webot-agent/model-experience/agent-scoped-request-composition/kv-cache-effect:
+  en: 0d6f538ede133159
+  zh: 4f32f218e06fa432
+/webot-agent/model-experience/optional-model-switch-notice:
+  en: 43e32660a38f9ea1
+  zh: 334d24a453b14322
+/webot-agent/model-experience/optional-model-switch-notice/what-the-model-sees:
+  en: d7de2f137ff3b9b6
+  zh: 53e9098d97832b70
+/webot-agent/model-experience/optional-model-switch-notice/token-effect:
+  en: e38815dd2b8cf92e
+  zh: ec449b3b5ce10bf1
+/webot-agent/model-experience/optional-model-switch-notice/kv-cache-effect:
+  en: 2aba63100fcafc58
+  zh: 7484f7981d8cc955
+/webot-agent/known-limitations-and-deferred-work:
+  en: 00a2d12980ffe756
+  zh: c8bf69d06d165b36
+/webot-agent/known-limitations-and-deferred-work/dev-note:
+  en: 217405c92be96543
+  zh: 7bc21e6842079a57

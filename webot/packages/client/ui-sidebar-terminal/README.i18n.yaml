@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-sidebar-terminal/README.md
+/:
+  en: cbb34e66a0b2a790
+  zh: 51f560b10b0a10cd
+/webot-client-ui-sidebar-terminal:
+  en: d8acda2e59a0a18f
+  zh: bacd967d3a18f450
+/webot-client-ui-sidebar-terminal/summary:
+  en: 5bebfa59e20ceb59
+  zh: 69f6a8215736f4ca
+/webot-client-ui-sidebar-terminal/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 1fa9a72d1ee045cc
+/webot-client-ui-sidebar-terminal/use-this-package:
+  en: 6aa8e4588af955ee
+  zh: c17ed233b58b7124
+/webot-client-ui-sidebar-terminal/understand-the-implementation:
+  en: 49db98cd8fe4758d
+  zh: 6e0b44f3cc3c009d
+/webot-client-ui-sidebar-terminal/further-exploration:
+  en: fb9bcc9ed1c7abf8
+  zh: 2a8e3a261275840a
+/webot-client-ui-sidebar-terminal/model-experience:
+  en: 2c52eec781441d2a
+  zh: 35a7c88f180f74a1
+/webot-client-ui-sidebar-terminal/model-experience/kv-cache-effect:
+  en: 507d3b3b80596fdc
+  zh: 4659007c4671afdc
+/webot-client-ui-sidebar-terminal/known-limitations-and-deferred-work:
+  en: 680cf4d409741aeb
+  zh: f350b002387436f1
+/webot-client-ui-sidebar-terminal/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 7aeea62eda52b83b

@@ -1,0 +1,70 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/boot/app-boot/README.md
+/:
+  en: f0c5bd61574604d5
+  zh: 6259a1c98ffab9cb
+/webot-app-boot:
+  en: 3416538339cd9f55
+  zh: 8549f8b0daa4e404
+/webot-app-boot/summary:
+  en: 47d0a18be8749fcf
+  zh: d8c2e29910722d71
+/webot-app-boot/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-app-boot/use-this-package:
+  en: cb54a17901966ffa
+  zh: 1d12c9cd1fa82dcb
+/webot-app-boot/use-this-package/when-to-use-it:
+  en: 55a1be20d08402c1
+  zh: 3f42b74463374246
+/webot-app-boot/use-this-package/starting-the-app:
+  en: 65bf2834b81f87da
+  zh: c864ac60a3005b99
+/webot-app-boot/use-this-package/profiles:
+  en: df16343e7083187e
+  zh: 4f9cbb5c66fd7e1f
+/webot-app-boot/use-this-package/previewing-the-effective-configuration:
+  en: 646a0ccdd7881ad1
+  zh: e3696acb1573dd7b
+/webot-app-boot/use-this-package/inspecting-plugin-configuration-schemas:
+  en: fcd9839540bea37c
+  zh: 07d7e29dd40db2b0
+/webot-app-boot/use-this-package/reading-plugin-display-metadata:
+  en: b01bb491703ab80c
+  zh: a7cf1d70c681d23b
+/webot-app-boot/use-this-package/startup-and-reload-failures:
+  en: 191c2fc86f3e7f4f
+  zh: 9105f3f2b2763065
+/webot-app-boot/understand-the-implementation:
+  en: f4a2695cb4c8a570
+  zh: 89837235d2f376cf
+/webot-app-boot/understand-the-implementation/design-notes:
+  en: e0894f1691d5ad64
+  zh: 23e42ab2a6b5a859
+/webot-app-boot/understand-the-implementation/helper-behavior:
+  en: 6fa850d1bb000d0e
+  zh: aa83a40a9d3db295
+/webot-app-boot/understand-the-implementation/source-map:
+  en: 541700d5c39e0ab4
+  zh: 7522dbd9cd68c930
+/webot-app-boot/further-exploration:
+  en: 6e68cc11479b7244
+  zh: da3048aeb8ad81d8
+/webot-app-boot/model-experience:
+  en: d2d0a21502d88c50
+  zh: 82a60c7a490a6834
+/webot-app-boot/model-experience/kv-cache-effect:
+  en: 5a1d9344c8fdc790
+  zh: 0b32579f658b2ca1
+/webot-app-boot/known-limitations-and-deferred-work:
+  en: 1400c4f22a79b59a
+  zh: 269f6c91584aec3e
+/webot-app-boot/known-limitations-and-deferred-work/dev-note:
+  en: d2f0d68fe29fb750
+  zh: 323d21ee73a9e3f6
+/webot-app-boot/known-limitations-and-deferred-work/dev-note/open-yaml-config-dump-stability:
+  en: cf4ed0260bf7d0f5
+  zh: 1d480fa3fd17163e

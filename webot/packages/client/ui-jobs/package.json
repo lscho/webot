@@ -1,0 +1,74 @@
+{
+  "name": "@webot/client-ui-jobs",
+  "description": "Session panel background-job list with on-demand streaming record panels",
+  "version": "0.2.3-alpha.2",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/client/ui-jobs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/api-job-controller": "workspace:*",
+    "@webot/brand": "workspace:*",
+    "@webot/client-locale": "workspace:*",
+    "@webot/client-store": "workspace:*",
+    "@webot/client-test-runtime": "workspace:*",
+    "@webot/client-ui-primitives": "workspace:*",
+    "@webot/client-ui-renderer": "workspace:*",
+    "@webot/client-ui-session": "workspace:*",
+    "@webot/client-ui-session-panel": "workspace:*",
+    "@webot/client-ui-slots": "workspace:*",
+    "@webot/jobs": "workspace:*",
+    "@webot/session": "workspace:*",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "webot": {
+    "client": {
+      "inject": [
+        "@webot/api-job-controller",
+        "@webot/client-locale",
+        "@webot/client-ui-primitives",
+        "@webot/client-ui-session-panel"
+      ],
+      "platform": "web"
+    }
+  }
+}

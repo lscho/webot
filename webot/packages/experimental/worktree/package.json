@@ -1,0 +1,85 @@
+{
+  "name": "@webot/experimental-worktree",
+  "description": "Creates a named Git worktree and changes the calling Session working directory",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./src/*": "./src/*",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/experimental/worktree"
+  },
+  "dependencies": {
+    "@webot/schemastery": "workspace:~",
+    "@webot/timeout": "workspace:*",
+    "zod": "4.6.6"
+  },
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/fs": "workspace:*",
+    "@webot/sandbox": "workspace:*",
+    "@webot/sandbox-policy": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/session-projection-cache": "workspace:*",
+    "@webot/session-query": "workspace:*",
+    "@webot/settings": "workspace:*",
+    "@webot/subprocess": "workspace:*",
+    "@webot/working-directory": "workspace:*",
+    "@webot/workspace": "workspace:*",
+    "@webot/error": "workspace:*"
+  },
+  "devDependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/agent-loop-testkit": "workspace:*",
+    "@webot/fs": "workspace:*",
+    "@webot/fs-local": "workspace:*",
+    "@webot/sandbox": "workspace:*",
+    "@webot/sandbox-local": "workspace:*",
+    "@webot/sandbox-policy": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-persistence-jsonl": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/session-projection-cache": "workspace:*",
+    "@webot/session-query": "workspace:*",
+    "@webot/settings": "workspace:*",
+    "@webot/storage": "workspace:*",
+    "@webot/storage-domain": "workspace:*",
+    "@webot/subprocess": "workspace:*",
+    "@webot/subprocess-local": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/working-directory": "workspace:*",
+    "@webot/workspace": "workspace:*",
+    "@webot/error": "workspace:*"
+  }
+}

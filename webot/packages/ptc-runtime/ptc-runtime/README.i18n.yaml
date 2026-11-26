@@ -1,0 +1,70 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/ptc-runtime/ptc-runtime/README.md
+/:
+  en: 8904d5f5d5251a83
+  zh: 69b48f289b0416f0
+/webot-ptc-runtime:
+  en: cc6ce7fda2988335
+  zh: bd98b00b9f1c11bc
+/webot-ptc-runtime/summary:
+  en: cde88fa346a4e23a
+  zh: fd616d351b8a7c32
+/webot-ptc-runtime/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-ptc-runtime/use-this-package:
+  en: 489dc041c648f9d4
+  zh: 4123bde872efaa56
+/webot-ptc-runtime/use-this-package/run-a-program:
+  en: 9c13673b9b4f0a18
+  zh: 2cfa94ff4bf067fd
+/webot-ptc-runtime/use-this-package/choose-a-backend:
+  en: 2d0ee4ba02d6a7ba
+  zh: e519eb7fc5e9abda
+/webot-ptc-runtime/use-this-package/name-your-bindings:
+  en: b770e26d4e3906d3
+  zh: 97e6a4ecb7dc15f2
+/webot-ptc-runtime/use-this-package/what-can-go-wrong:
+  en: 88ab4ad5b18ad4b7
+  zh: 9768b8444a5b9005
+/webot-ptc-runtime/understand-the-implementation:
+  en: 686d570f5e669fa4
+  zh: 2075cf27c30f251a
+/webot-ptc-runtime/understand-the-implementation/design-concept:
+  en: f93359a9ddeb67e7
+  zh: 56285e4c4fb801c1
+/webot-ptc-runtime/understand-the-implementation/service-api:
+  en: 35a14a15e77816e1
+  zh: 842537680d999aff
+/webot-ptc-runtime/understand-the-implementation/vocabulary:
+  en: a499ed426b20e296
+  zh: 53a2bdb062cf85ba
+/webot-ptc-runtime/understand-the-implementation/binding-exclusions:
+  en: d789477b517ac7a2
+  zh: abd7b26775494056
+/webot-ptc-runtime/understand-the-implementation/source-map:
+  en: 9aac7516a53e3b41
+  zh: 56373e751fd97c37
+/webot-ptc-runtime/further-exploration:
+  en: 997449f2c4c324e3
+  zh: cd34ec50a225d0ac
+/webot-ptc-runtime/model-experience:
+  en: f868d6416d3ba0e9
+  zh: cbba43c819d30c29
+/webot-ptc-runtime/model-experience/kv-cache-effect:
+  en: 40294c1c31b74824
+  zh: 081cebc2e2650f03
+/webot-ptc-runtime/known-limitations-and-deferred-work:
+  en: 11bf73cc8d315c8b
+  zh: cf31f6b353584241
+/webot-ptc-runtime/known-limitations-and-deferred-work/dev-note:
+  en: d56846da29ad869c
+  zh: 0397151a7e29b8ba
+/webot-ptc-runtime/known-limitations-and-deferred-work/dev-note/retained-state:
+  en: cd86d95f288b86dc
+  zh: 2157b7a97eb62667
+/webot-ptc-runtime/known-limitations-and-deferred-work/dev-note/future-container-backend:
+  en: 2b94202842f0556c
+  zh: 5aa0311fa621a018

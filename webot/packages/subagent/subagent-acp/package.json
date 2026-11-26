@@ -1,0 +1,65 @@
+{
+  "name": "@webot/subagent-acp",
+  "description": "Out-of-process ACP subagent backend: drives a child agent in a spawned subprocess over the Agent Client Protocol",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/subagent/subagent-acp"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/subagent": "workspace:*",
+    "@webot/subprocess": "workspace:*",
+    "@webot/timeout": "workspace:*"
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "1.4.0",
+    "@webot/brand": "workspace:*",
+    "@webot/schemastery": "workspace:~"
+  },
+  "devDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/app-boot": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/loader-smoke": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-checkpoint-policy": "workspace:*",
+    "@webot/session-persistence-jsonl": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/subagent": "workspace:*",
+    "@webot/subprocess": "workspace:*",
+    "@webot/subprocess-local": "workspace:*",
+    "@webot/timeout": "workspace:*",
+    "@webot/tool-subagent": "workspace:*"
+  }
+}

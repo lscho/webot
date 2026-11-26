@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-10-14-experimental-dependency-policy.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/process/2026-10-14-experimental-dependency-policy.md
+/agent-note-experimental-packages-follow-the-same-dependency-declaration-rules:
+  en: b067a8b5b084988e
+  zh: 7ccf88313d9e123f
+/agent-note-experimental-packages-follow-the-same-dependency-declaration-rules/problem:
+  en: ca2a2d82e2e0fe46
+  zh: d2e2ef27ff845584
+/agent-note-experimental-packages-follow-the-same-dependency-declaration-rules/decision:
+  en: bc5567744d273a92
+  zh: 119058320866cd3e
+/agent-note-experimental-packages-follow-the-same-dependency-declaration-rules/alternatives-considered:
+  en: 28c320fb3547502d
+  zh: 9563fd1709ed8b54
+/agent-note-experimental-packages-follow-the-same-dependency-declaration-rules/consequences:
+  en: cc50e617e4893a30
+  zh: c2d2b9efd2955127
+/agent-note-experimental-packages-follow-the-same-dependency-declaration-rules/testing:
+  en: 9542331ca97ac00a
+  zh: 34857e7b85128c7b

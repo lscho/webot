@@ -1,0 +1,91 @@
+{
+  "name": "@webot/client-product-analytics",
+  "description": "Desktop product event collection and authenticated Host reporting",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/client/product-analytics"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./typert": {
+      "types": "./lib/typert.host.d.ts",
+      "default": "./lib/typert.host.js"
+    },
+    "./remote": {
+      "types": "./lib/typert.remote-client.d.ts",
+      "default": "./lib/typert.remote-client.js"
+    },
+    "./types": {
+      "types": "./lib/types/events.d.ts"
+    },
+    "./locale/*.json": "./locale/*.json"
+  },
+  "webot": {
+    "client": {
+      "inject": [
+        "@webot/api-gateway"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/api-gateway": "workspace:*",
+    "@webot/compaction": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/host-product-telemetry-otel": "workspace:*",
+    "@webot/deepseek-account": "workspace:*",
+    "@webot/host-webserver": "workspace:*",
+    "@webot/settings": "workspace:*",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/otel": "workspace:*",
+    "@webot/app-boot": "workspace:*",
+    "@webot/loader-smoke": "workspace:*"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
+  ],
+  "dependencies": {
+    "@webot/typert-protocol": "workspace:*",
+    "@webot/schemastery": "workspace:~",
+    "zod": "4.6.6"
+  }
+}

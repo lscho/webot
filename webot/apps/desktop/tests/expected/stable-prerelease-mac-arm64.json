@@ -1,0 +1,42 @@
+[
+  {
+    "environment": "test",
+    "version": "1.2.3-alpha.1",
+    "keys": [
+      "webot-desk/0123456789abcdef0123456789abcdef/bin/mac-arm64/stable/webot-1.2.3-alpha.1-mac-arm64.dmg",
+      "webot-desk/0123456789abcdef0123456789abcdef/bin/mac-arm64/stable/webot-1.2.3-alpha.1-mac-arm64.zip",
+      "webot-desk/0123456789abcdef0123456789abcdef/bin/mac-arm64/stable/webot-1.2.3-alpha.1-mac-arm64.zip.blockmap",
+      "webot-desk/0123456789abcdef0123456789abcdef/feeds/mac-arm64/stable-mac.yml"
+    ]
+  },
+  {
+    "environment": "test",
+    "version": "1.2.3-rc.1",
+    "keys": [
+      "webot-desk/0123456789abcdef0123456789abcdef/bin/mac-arm64/stable/webot-1.2.3-rc.1-mac-arm64.dmg",
+      "webot-desk/0123456789abcdef0123456789abcdef/bin/mac-arm64/stable/webot-1.2.3-rc.1-mac-arm64.zip",
+      "webot-desk/0123456789abcdef0123456789abcdef/bin/mac-arm64/stable/webot-1.2.3-rc.1-mac-arm64.zip.blockmap",
+      "webot-desk/0123456789abcdef0123456789abcdef/feeds/mac-arm64/stable-mac.yml"
+    ]
+  },
+  {
+    "environment": "production",
+    "version": "1.2.3-alpha.1",
+    "keys": [
+      "webot-desk/bin/mac-arm64/stable/webot-1.2.3-alpha.1-mac-arm64.dmg",
+      "webot-desk/bin/mac-arm64/stable/webot-1.2.3-alpha.1-mac-arm64.zip",
+      "webot-desk/bin/mac-arm64/stable/webot-1.2.3-alpha.1-mac-arm64.zip.blockmap",
+      "webot-desk/feeds/mac-arm64/stable-mac.yml"
+    ]
+  },
+  {
+    "environment": "production",
+    "version": "1.2.3-rc.1",
+    "keys": [
+      "webot-desk/bin/mac-arm64/stable/webot-1.2.3-rc.1-mac-arm64.dmg",
+      "webot-desk/bin/mac-arm64/stable/webot-1.2.3-rc.1-mac-arm64.zip",
+      "webot-desk/bin/mac-arm64/stable/webot-1.2.3-rc.1-mac-arm64.zip.blockmap",
+      "webot-desk/feeds/mac-arm64/stable-mac.yml"
+    ]
+  }
+]

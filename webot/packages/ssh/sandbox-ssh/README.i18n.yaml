@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/ssh/sandbox-ssh/README.md
+/:
+  en: 222090dbd09cc030
+  zh: 24e479b8ff87e6d4
+/webot-sandbox-ssh:
+  en: 0e1e0a8a1649dcc8
+  zh: 6e7294ebee064492
+/webot-sandbox-ssh/summary:
+  en: 46aa1324326165b2
+  zh: 2d9b55ebcc85abd5
+/webot-sandbox-ssh/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 725b47765ee8f30b
+/webot-sandbox-ssh/use-this-package:
+  en: f8ca12ae7dc668ed
+  zh: dc3ebe01c43ebffb
+/webot-sandbox-ssh/understand-the-implementation:
+  en: b4c1c32707dc9f7e
+  zh: 33a0b69e312aa80d
+/webot-sandbox-ssh/further-exploration:
+  en: f1c9deb0e727e00e
+  zh: 4e5ea453f7a6f160
+/webot-sandbox-ssh/model-experience:
+  en: 586c0afcf6a3097d
+  zh: 4723c59f600a3b04
+/webot-sandbox-ssh/model-experience/kv-cache-effect:
+  en: 21f304c66e5ba98b
+  zh: 18185d5b164f8216
+/webot-sandbox-ssh/known-limitations-and-deferred-work:
+  en: 916d7c0e971765bb
+  zh: 56d347094c07bc5d
+/webot-sandbox-ssh/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 8ec3e73528ddb1a6

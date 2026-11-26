@@ -1,0 +1,34 @@
+# Bilingual-pair consistency record for cli-help.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/cli-help.md
+/:
+  en: d11ca88bdc409249
+  zh: d11ca88bdc409249
+/webot-cli-help:
+  en: 2cbad6dba254b4f9
+  zh: 4b1d0ca899639d55
+/webot-cli-help/contents:
+  en: 8e2d5511db805b36
+  zh: 2684d30974d879d4
+/webot-cli-help/webot:
+  en: 178cc3f29f217921
+  zh: cd808b8a7a2888c0
+/webot-cli-help/webot-plugin:
+  en: ee336c36422983af
+  zh: c6695c0f1046490f
+/webot-cli-help/webot-acp:
+  en: 348758ea14001cee
+  zh: bed514d33e56472a
+/webot-cli-help/webot-headless:
+  en: 5ad54dad1635cd68
+  zh: 9cdcc058009e5a0f
+/webot-cli-help/webot-sdk:
+  en: 467f60bd6d8cedbc
+  zh: 192c65303960214f
+/webot-cli-help/webot-sdk-minimal:
+  en: ea5e720d900c31c5
+  zh: 542e2a5c7fd4593d
+/webot-cli-help/webot-web:
+  en: afab9efa5e445cca
+  zh: 54900d013159b027

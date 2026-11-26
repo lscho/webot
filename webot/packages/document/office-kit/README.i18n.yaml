@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/document/office-kit/README.md
+/:
+  en: 3aa02c9e17e94752
+  zh: 1157a4f1863e19de
+/webot-office-kit:
+  en: 87ebc805396df723
+  zh: 32c720bbc8976af5
+/webot-office-kit/summary:
+  en: fe9c42abe01693ae
+  zh: d3f1a9533a48b40e
+/webot-office-kit/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: a134331a31395608
+/webot-office-kit/use-this-package:
+  en: 9c2fb11cfda6ec6f
+  zh: fc8dce721e55992d
+/webot-office-kit/understand-the-implementation:
+  en: 1d354bb1577ceb9f
+  zh: 87a966e0f86fadb2
+/webot-office-kit/further-exploration:
+  en: fa3cdfeccb2da15e
+  zh: e3592abab9dc42b1
+/webot-office-kit/model-experience:
+  en: de9eb1490b1fd3be
+  zh: a52391412e7ed627
+/webot-office-kit/model-experience/kv-cache-effect:
+  en: cd1110fd1b70aaa0
+  zh: 623d77245348d129
+/webot-office-kit/known-limitations-and-deferred-work:
+  en: 69c3e07db32dd27e
+  zh: 8c056a6253b9d0b0
+/webot-office-kit/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 8ec3e73528ddb1a6

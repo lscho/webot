@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-11-13-no-new-cordis-root-reads.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/process/2026-11-13-no-new-cordis-root-reads.md
+/agent-note-prohibit-new-reads-of-the-cordis-root-context:
+  en: 6a75fe20e5f49020
+  zh: d12c9e83f4c27543
+/agent-note-prohibit-new-reads-of-the-cordis-root-context/problem:
+  en: c6935cb7ef54f299
+  zh: 214ed828b3201539
+/agent-note-prohibit-new-reads-of-the-cordis-root-context/decision:
+  en: 364c189804f30921
+  zh: 6f4cc7cc2a6521e6
+/agent-note-prohibit-new-reads-of-the-cordis-root-context/alternatives-considered:
+  en: 81d959fa34f3e682
+  zh: 861f22528134e255
+/agent-note-prohibit-new-reads-of-the-cordis-root-context/consequences:
+  en: 6067864f7a2ff1c8
+  zh: df4c9af26a1abd5d

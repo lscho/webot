@@ -1,0 +1,49 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/extensions/plugin-recommendations/README.md
+/:
+  en: c34591bc4458dc55
+  zh: 7672f17a222f287e
+/webot-plugin-recommendations:
+  en: b19b85b6445b1da4
+  zh: 2dba4bab4f76a159
+/webot-plugin-recommendations/summary:
+  en: 7f9cc893940537f7
+  zh: 418ed2a0a2a2521b
+/webot-plugin-recommendations/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 59094206ec49ad20
+/webot-plugin-recommendations/use-this-package:
+  en: 7ee0a092982769d5
+  zh: d6aecc84849648cd
+/webot-plugin-recommendations/use-this-package/outcomes-and-recovery:
+  en: a48561e361fe4f01
+  zh: 28e714ce66543418
+/webot-plugin-recommendations/understand-the-implementation:
+  en: 1f3b39b8edea2379
+  zh: 56de8ec06a307052
+/webot-plugin-recommendations/further-exploration:
+  en: 42970eeb32fa9d35
+  zh: e460006e6d735195
+/webot-plugin-recommendations/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-plugin-recommendations/model-experience/official-plugin-recommendations:
+  en: 79e932b35e50619a
+  zh: 821b4d95d6ce1d22
+/webot-plugin-recommendations/model-experience/official-plugin-recommendations/what-the-model-sees:
+  en: 6e3523433a2cb138
+  zh: 174d47dbfa337bb7
+/webot-plugin-recommendations/model-experience/official-plugin-recommendations/token-effect:
+  en: fdf00ce3dd804af4
+  zh: 7c15382ab4808672
+/webot-plugin-recommendations/model-experience/official-plugin-recommendations/kv-cache-effect:
+  en: 824ac5b5a9c7d5e5
+  zh: 63f1374bbe340b0f
+/webot-plugin-recommendations/known-limitations-and-deferred-work:
+  en: 41515fb0359f8b28
+  zh: 1459209f6cbb7055
+/webot-plugin-recommendations/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: e88aeb617ffb74ea

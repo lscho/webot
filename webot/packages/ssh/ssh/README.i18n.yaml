@@ -1,0 +1,40 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/ssh/ssh/README.md
+/:
+  en: e8056e7ebc59ace5
+  zh: 69512c6dc08b162f
+/webot-ssh:
+  en: 773359fd05ff015b
+  zh: 86016b74488621a6
+/webot-ssh/summary:
+  en: a31f3b6caf71d510
+  zh: 8299525ccd6ab8a7
+/webot-ssh/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 725b47765ee8f30b
+/webot-ssh/use-this-package:
+  en: 895d625d8c37f00e
+  zh: 14bef39b99cc405f
+/webot-ssh/use-this-package/deployment-prerequisites:
+  en: c0828fd3fc1e10df
+  zh: 82b7bf4c00e4c883
+/webot-ssh/understand-the-implementation:
+  en: 6156b76f56e241c3
+  zh: 6688f94f6db930e4
+/webot-ssh/further-exploration:
+  en: 180b1d239a7a59a2
+  zh: 71370d3c5fa24383
+/webot-ssh/model-experience:
+  en: 46f8a19ad50774a3
+  zh: cfa8af8f94f691f5
+/webot-ssh/model-experience/kv-cache-effect:
+  en: 21f304c66e5ba98b
+  zh: 18185d5b164f8216
+/webot-ssh/known-limitations-and-deferred-work:
+  en: c173949c197e6deb
+  zh: a951c8cfeca150ab
+/webot-ssh/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 8ec3e73528ddb1a6

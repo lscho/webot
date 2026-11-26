@@ -1,0 +1,79 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/subagent/subagent-spawn-in-process/README.md
+/:
+  en: d510765ec1bebc28
+  zh: 35efb9f71f05f326
+/webot-subagent-spawn-in-process:
+  en: bf30d5621abb9d08
+  zh: 6bf3a261d25647e9
+/webot-subagent-spawn-in-process/summary:
+  en: 97e7a1d84e72586d
+  zh: 870bd7629a6a8faa
+/webot-subagent-spawn-in-process/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-subagent-spawn-in-process/use-this-package:
+  en: 06760e8cb65f3d7a
+  zh: f42f9bbaa193c8c1
+/webot-subagent-spawn-in-process/use-this-package/when-to-choose-it:
+  en: 5f14443940e59bb5
+  zh: 3e8610aec21c55e8
+/webot-subagent-spawn-in-process/use-this-package/minimal-configuration:
+  en: c74f1de92d44854c
+  zh: 0fa636e0d52f2373
+/webot-subagent-spawn-in-process/use-this-package/what-a-delegation-does:
+  en: a5b0188e6b077821
+  zh: 672f743b299cd4f4
+/webot-subagent-spawn-in-process/understand-the-implementation:
+  en: 7f34637751939818
+  zh: 2937553168e1aee5
+/webot-subagent-spawn-in-process/understand-the-implementation/design-concept:
+  en: d311c6192dc36f4a
+  zh: f850eb4cfd329bad
+/webot-subagent-spawn-in-process/understand-the-implementation/source-map:
+  en: b7c55a4bff3ae1f0
+  zh: 9d0f514f433250c6
+/webot-subagent-spawn-in-process/understand-the-implementation/run-flow:
+  en: 5f07f1044bf7c370
+  zh: d31a485a3e333500
+/webot-subagent-spawn-in-process/understand-the-implementation/ownership-and-scope:
+  en: 1288272d1eabfdc1
+  zh: 6efde7517f434179
+/webot-subagent-spawn-in-process/further-exploration:
+  en: 3902b157dd27e585
+  zh: e5e2453bced1b9a7
+/webot-subagent-spawn-in-process/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-subagent-spawn-in-process/model-experience/child-agent-request:
+  en: 05e6180f1498fdf9
+  zh: 2b05d2b97bfa67da
+/webot-subagent-spawn-in-process/model-experience/child-agent-request/what-the-model-sees:
+  en: 84a5e689a55f5bec
+  zh: 89d6bcbe1a7fb6e7
+/webot-subagent-spawn-in-process/model-experience/child-agent-request/token-effect:
+  en: eb373a4b35a4b548
+  zh: 9537d0e466e8bcd9
+/webot-subagent-spawn-in-process/model-experience/child-agent-request/kv-cache-effect:
+  en: 6da85bad412c741e
+  zh: c9af9fd1b4e7eed2
+/webot-subagent-spawn-in-process/model-experience/parent-tool-result-indirectly:
+  en: 75d061c2151624a7
+  zh: 71e58e020b60ff90
+/webot-subagent-spawn-in-process/model-experience/parent-tool-result-indirectly/what-the-model-sees:
+  en: 9a8e6e9b6b12bb53
+  zh: e7b3bffb67d20b4d
+/webot-subagent-spawn-in-process/model-experience/parent-tool-result-indirectly/token-effect:
+  en: ff8045aa0f466c2a
+  zh: e38fc5c6af2ce076
+/webot-subagent-spawn-in-process/model-experience/parent-tool-result-indirectly/kv-cache-effect:
+  en: f5d5f97a153f7c70
+  zh: 3d6bc05b9eadfbc2
+/webot-subagent-spawn-in-process/known-limitations-and-deferred-work:
+  en: 0c0b19dc1ccec027
+  zh: a7799c516dc3b034
+/webot-subagent-spawn-in-process/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

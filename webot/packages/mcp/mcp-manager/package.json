@@ -1,0 +1,84 @@
+{
+  "name": "@webot/mcp-manager",
+  "description": "MCP server manager: a settings-driven fleet of mcp-client instances with runtime status, restart, and probe",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/mcp/mcp-manager"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./typert": {
+      "types": "./lib/typert.host.d.ts",
+      "default": "./lib/typert.host.js"
+    },
+    "./remote": {
+      "types": "./lib/typert.remote-client.d.ts",
+      "default": "./lib/typert.remote-client.js"
+    },
+    "./src/*": "./src/*",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@webot/mcp-client": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/util-values": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/typert-protocol": "workspace:*",
+    "@webot/credentials": "workspace:*"
+  },
+  "dependencies": {
+    "@webot/timeout": "workspace:*",
+    "@webot/schemastery": "workspace:~",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.2.0",
+    "@webot/credentials": "workspace:*",
+    "@webot/mcp-client": "workspace:*",
+    "@webot/settings": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/tool-testkit": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/util-values": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/app-boot": "workspace:*",
+    "@webot/config-editor": "workspace:*",
+    "@webot/hmr": "workspace:*",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/cordis-plugin-timer": "workspace:~",
+    "@webot/typert-protocol": "workspace:*",
+    "@webot/session-projection": "workspace:*"
+  }
+}

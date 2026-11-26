@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Anpassung des Pi-AI-Modells",
+    "description": "Bereitstellung der DeepSeek-Modellanpassung über pi-ai für Webot als designverifizierte Implementierung von webot-llm-deepseek."
+  }
+}

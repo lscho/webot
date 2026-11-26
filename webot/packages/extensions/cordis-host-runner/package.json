@@ -1,0 +1,84 @@
+{
+  "name": "@webot/cordis-host-runner",
+  "description": "Dynamic package definition registry, host-half sandbox lifecycle, and invoke handler table for model-mounted dual-half packages",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/extensions/cordis-host-runner"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./typert": {
+      "types": "./lib/typert.host.d.ts",
+      "default": "./lib/typert.host.js"
+    },
+    "./remote": {
+      "types": "./lib/typert.remote-client.d.ts",
+      "default": "./lib/typert.remote-client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/util-values": "workspace:*",
+    "@webot/schemastery": "workspace:~",
+    "zod": "4.6.6"
+  },
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/error": "workspace:*",
+    "@webot/scope": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/typert-protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/cordis-plugin-timer": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/api-gateway": "workspace:*",
+    "@webot/api-remote-access": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/error": "workspace:*",
+    "@webot/scope": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/tool-executor-native": "workspace:*",
+    "@webot/tool-testkit": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/typert-protocol": "workspace:*",
+    "@webot/session-projection": "workspace:*"
+  }
+}

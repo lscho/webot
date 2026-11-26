@@ -1,0 +1,67 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/mcp/mcp-manager/README.md
+/:
+  en: 706845526cca8ee3
+  zh: 8807cb31259da85a
+/webot-mcp-manager:
+  en: 22ab16b0a93f9013
+  zh: 5bc2750c5af7465b
+/webot-mcp-manager/summary:
+  en: 4f52dfaf82b9a2e1
+  zh: def02038ef6f7f97
+/webot-mcp-manager/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: f14f34fce35a8d90
+/webot-mcp-manager/use-this-package:
+  en: e4a18f6ac0723855
+  zh: 1dc4b281fed0bf66
+/webot-mcp-manager/use-this-package/when-to-choose-it:
+  en: 0af46ce04eabb276
+  zh: b12701fdfa1f415b
+/webot-mcp-manager/use-this-package/minimal-configuration:
+  en: 8a043e9e89905eca
+  zh: d977a59490aa31f4
+/webot-mcp-manager/use-this-package/managing-configured-servers:
+  en: bef1edaa7b7afec2
+  zh: 668f8ede80e59f99
+/webot-mcp-manager/use-this-package/registering-a-server-from-a-plugin:
+  en: 313bcb35b12be8e1
+  zh: a85f75db6b138547
+/webot-mcp-manager/use-this-package/observing-and-recovering:
+  en: 93154c31a85aa340
+  zh: 3931c7ac2e99f4f2
+/webot-mcp-manager/use-this-package/oauth-authorization:
+  en: ff9e2d8cb1f73627
+  zh: 982fff9c1d8fe9e2
+/webot-mcp-manager/use-this-package/remote-operations:
+  en: e7530ce9b4c11788
+  zh: fdf63c21134b54ca
+/webot-mcp-manager/understand-the-implementation:
+  en: 8a74186fa5bfe79d
+  zh: c7c952876ca2992b
+/webot-mcp-manager/understand-the-implementation/design-philosophy:
+  en: 8140d6676c500bda
+  zh: def13c78fd7949db
+/webot-mcp-manager/understand-the-implementation/source-map:
+  en: 874fe61698123da8
+  zh: 85f9cb1eb4881cbc
+/webot-mcp-manager/understand-the-implementation/lifecycle-notes:
+  en: ca31d0c252cc42ac
+  zh: e9c4c537a6b10426
+/webot-mcp-manager/further-exploration:
+  en: 4e3204e04e00d590
+  zh: 62c636aac05f8933
+/webot-mcp-manager/model-experience:
+  en: 3b8c1e3efdce0687
+  zh: e1f8bf6c8f7dee4b
+/webot-mcp-manager/model-experience/kv-cache-effect:
+  en: 7a8d0bf11425040b
+  zh: b39181f89ba4fbe8
+/webot-mcp-manager/known-limitations-and-deferred-work:
+  en: 2c4dea07aa229614
+  zh: 7b73903a84c8c0f0
+/webot-mcp-manager/known-limitations-and-deferred-work/dev-note:
+  en: 22b977acde90c5b7
+  zh: 756afde34c9bcd99

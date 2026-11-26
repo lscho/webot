@@ -1,0 +1,31 @@
+# Bilingual-pair consistency record for 2026-11-06-chat-history-consumption.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/proposed/feature/2026-11-06-chat-history-consumption.md
+/agent-note-chat-history-prefetch-and-safe-consumption:
+  en: 50a5825c67d51343
+  zh: bb6c819a1be93982
+/agent-note-chat-history-prefetch-and-safe-consumption/problem:
+  en: fbdf714be9ea6c90
+  zh: d9b6c07347812fc1
+/agent-note-chat-history-prefetch-and-safe-consumption/proposal:
+  en: 0b26aef79dcd66b3
+  zh: 1318c24d4a441760
+/agent-note-chat-history-prefetch-and-safe-consumption/proposal/manual-and-automatic-loading:
+  en: 9f3707f7d6c3d98e
+  zh: f8903e2d1d652535
+/agent-note-chat-history-prefetch-and-safe-consumption/proposal/position-and-status-presentation:
+  en: 33f2466b802f3957
+  zh: 095227215a22b403
+/agent-note-chat-history-prefetch-and-safe-consumption/proposal/scope-and-retained-decisions:
+  en: 6739f85142d266c7
+  zh: 42c1a502a38b62dd
+/agent-note-chat-history-prefetch-and-safe-consumption/alternatives-considered:
+  en: 7c6d9d470c5b5c93
+  zh: dc12846ee0f56aae
+/agent-note-chat-history-prefetch-and-safe-consumption/acceptance-criteria:
+  en: f9efd25288474b8a
+  zh: 9271fde45be71de6
+/agent-note-chat-history-prefetch-and-safe-consumption/risks:
+  en: 838633b0db9fdc8d
+  zh: 2f67f27b7e2378b5

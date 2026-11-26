@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-06-13-twin-llm-adapters.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-06-13-twin-llm-adapters.md
+/agent-note-two-llm-adapters-as-a-design-verification-twin:
+  en: e2d0d6c204c2710b
+  zh: f61faf8500f1a820
+/agent-note-two-llm-adapters-as-a-design-verification-twin/problem:
+  en: fbc49944e406611b
+  zh: 1afd9e1d7f8b6d90
+/agent-note-two-llm-adapters-as-a-design-verification-twin/decision:
+  en: 0dd6ebb29aebc164
+  zh: 20065ae72f4d131d
+/agent-note-two-llm-adapters-as-a-design-verification-twin/alternatives-considered:
+  en: c523a9b402588189
+  zh: bced37eb1040360a
+/agent-note-two-llm-adapters-as-a-design-verification-twin/consequences:
+  en: afa17bec121398d3
+  zh: d3e79e0f11d38d24

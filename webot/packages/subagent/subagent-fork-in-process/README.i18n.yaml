@@ -1,0 +1,82 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/subagent/subagent-fork-in-process/README.md
+/:
+  en: a4a75d423f70c4de
+  zh: a60816274b877a80
+/webot-subagent-fork-in-process:
+  en: 055c88c9c7d8e880
+  zh: 565290e88e07083e
+/webot-subagent-fork-in-process/summary:
+  en: e8f72e90ea458399
+  zh: 14252ccb203cd013
+/webot-subagent-fork-in-process/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-subagent-fork-in-process/use-this-package:
+  en: 8c10d98fbc9e7d07
+  zh: af74b1ce6e0902e6
+/webot-subagent-fork-in-process/use-this-package/when-to-choose-it:
+  en: 05090df7cc302c6a
+  zh: bd988019ba062e0a
+/webot-subagent-fork-in-process/use-this-package/seed-boundary:
+  en: f4dfd1ce652f019b
+  zh: 9bb75239491f07cc
+/webot-subagent-fork-in-process/use-this-package/minimal-configuration:
+  en: 65b6822fee78fb7a
+  zh: f3b71063e7b0fea6
+/webot-subagent-fork-in-process/use-this-package/what-a-fork-delegation-does:
+  en: 69aa80db5f3aff0c
+  zh: 9b3b77ea42a6f29c
+/webot-subagent-fork-in-process/understand-the-implementation:
+  en: 6a0fe4b9cc780aaa
+  zh: 50cd69ceb8296827
+/webot-subagent-fork-in-process/understand-the-implementation/design-concept:
+  en: 49c8725fee5330ed
+  zh: 9050680f2011820a
+/webot-subagent-fork-in-process/understand-the-implementation/source-map:
+  en: f1f45255fd9f71c1
+  zh: 9a3f016b8fe9754a
+/webot-subagent-fork-in-process/understand-the-implementation/run-flow:
+  en: cca92ec964b4314b
+  zh: edd8ecd4b59dbe8f
+/webot-subagent-fork-in-process/understand-the-implementation/lifecycle-binding:
+  en: b4dee8f57a537f0a
+  zh: 0c759154a69de3ba
+/webot-subagent-fork-in-process/further-exploration:
+  en: 08ac0a3233fc3d76
+  zh: 8eb79362108ab745
+/webot-subagent-fork-in-process/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-subagent-fork-in-process/model-experience/child-agent-history-and-envelope:
+  en: 91a5bd22001586e9
+  zh: 456e5bf20881a70d
+/webot-subagent-fork-in-process/model-experience/child-agent-history-and-envelope/what-the-model-sees:
+  en: aa73e4e958b4d1af
+  zh: f514cf0ec0ef3ef4
+/webot-subagent-fork-in-process/model-experience/child-agent-history-and-envelope/token-effect:
+  en: 19b588baaa87126b
+  zh: 7010e93bbe7d71ba
+/webot-subagent-fork-in-process/model-experience/child-agent-history-and-envelope/kv-cache-effect:
+  en: 349ef385a31d72c4
+  zh: 1668016e00279293
+/webot-subagent-fork-in-process/model-experience/parent-tool-result-indirectly:
+  en: 75d061c2151624a7
+  zh: 71e58e020b60ff90
+/webot-subagent-fork-in-process/model-experience/parent-tool-result-indirectly/what-the-model-sees:
+  en: ac0729395e71f370
+  zh: d3f098c9c200f730
+/webot-subagent-fork-in-process/model-experience/parent-tool-result-indirectly/token-effect:
+  en: 8c81bab3c5d6a38a
+  zh: 44c798432a4bfdfb
+/webot-subagent-fork-in-process/model-experience/parent-tool-result-indirectly/kv-cache-effect:
+  en: f5d5f97a153f7c70
+  zh: 3d6bc05b9eadfbc2
+/webot-subagent-fork-in-process/known-limitations-and-deferred-work:
+  en: 8440d648aa9047dd
+  zh: 46cce77542cedaa6
+/webot-subagent-fork-in-process/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

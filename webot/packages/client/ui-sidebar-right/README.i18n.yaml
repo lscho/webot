@@ -1,0 +1,55 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-sidebar-right/README.md
+/:
+  en: d66671b33d2f7d82
+  zh: a3794107161a26c7
+/webot-client-ui-sidebar-right:
+  en: 758c801d443f2e95
+  zh: a584ff0b36e505f2
+/webot-client-ui-sidebar-right/summary:
+  en: 8aafe5400014fdac
+  zh: b2d7d0e8dc4f1291
+/webot-client-ui-sidebar-right/table-of-contents:
+  en: ff17f27d8c5557d1
+  zh: 6efe4b3d4902a441
+/webot-client-ui-sidebar-right/what-lives-here-and-what-does-not:
+  en: 6065b6cc792889ac
+  zh: 0f32536b54890408
+/webot-client-ui-sidebar-right/presentations:
+  en: 54b68a9ca3d404a9
+  zh: 8afcbe204f99df7d
+/webot-client-ui-sidebar-right/the-expand-button:
+  en: ca7a1966ad9cef31
+  zh: b9a7a967a14f067e
+/webot-client-ui-sidebar-right/state:
+  en: 2122ea54ac36d25d
+  zh: bc50464699a4d167
+/webot-client-ui-sidebar-right/extension-seats:
+  en: 3e906d1538112b71
+  zh: f253113453bc7301
+/webot-client-ui-sidebar-right/ctx-sidebarright:
+  en: 0016f11769da1831
+  zh: c0d45a2d7e0d456c
+/webot-client-ui-sidebar-right/the-tab-domain:
+  en: 6a683180695dbc33
+  zh: 31ddaa895b722f08
+/webot-client-ui-sidebar-right/the-guide:
+  en: 2cc38fa6666dbc17
+  zh: 1063018c8fe95012
+/webot-client-ui-sidebar-right/copy:
+  en: 3ffc1632ddf21c77
+  zh: 3ff552818415f1b6
+/webot-client-ui-sidebar-right/model-experience:
+  en: 3120df665299c634
+  zh: 242f3d68e8267e55
+/webot-client-ui-sidebar-right/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: f57cc48a1b5cbfa9
+/webot-client-ui-sidebar-right/known-limitations-and-deferred-work:
+  en: 76a763b4dd71babd
+  zh: fdc966dd427a82fb
+/webot-client-ui-sidebar-right/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: e88aeb617ffb74ea

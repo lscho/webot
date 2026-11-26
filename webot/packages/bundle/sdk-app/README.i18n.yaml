@@ -1,0 +1,40 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/bundle/sdk-app/README.md
+/:
+  en: 8148fef9eb6f852e
+  zh: f4419bed153c9760
+/webot-sdk-app:
+  en: 2899c0b80b3020c4
+  zh: 6c50bfea0dfb7297
+/webot-sdk-app/summary:
+  en: efcc18be18263ca2
+  zh: f016757b56194ec7
+/webot-sdk-app/table-of-contents:
+  en: 4e53164159b5ce41
+  zh: 89582dc0294d0776
+/webot-sdk-app/use-this-package:
+  en: 6533cc2d3ad5be6d
+  zh: c01537744ab59f3f
+/webot-sdk-app/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-sdk-app/model-experience/sdk-model-context:
+  en: 4f88e647c6df4f42
+  zh: 2bd3e4b0bdfe9412
+/webot-sdk-app/model-experience/sdk-model-context/what-the-model-sees:
+  en: 4da4c9eacb6a34ee
+  zh: 302cd8d3a412f99a
+/webot-sdk-app/model-experience/sdk-model-context/token-effect:
+  en: aeb410059adf96cc
+  zh: 24b258d61ff42068
+/webot-sdk-app/model-experience/sdk-model-context/kv-cache-effect:
+  en: a493642b8ce8c91c
+  zh: b1c0e128d9207b63
+/webot-sdk-app/known-limitations-and-deferred-work:
+  en: 5e81de030e773948
+  zh: e98f0ad76f1e0531
+/webot-sdk-app/known-limitations-and-deferred-work/dev-note:
+  en: b9b4e27513ebba78
+  zh: 51b123ac60ff28c6

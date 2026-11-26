@@ -1,0 +1,77 @@
+{
+  "name": "@webot/client-ui-file-actions",
+  "description": "Original-file saving and image clipboard actions for Web and Desktop",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/client/ui-file-actions"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./types": {
+      "types": "./lib/types/types.d.ts"
+    }
+  },
+  "webot": {
+    "client": {
+      "inject": [
+        "@webot/client-locale",
+        "@webot/client-ui-context-menu",
+        "@webot/api-workspace-files",
+        "@webot/api-session-controller"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@webot/brand": "workspace:*",
+    "react": "^18.2.0",
+    "@webot/client-ui-primitives": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/client-ui-slots": "workspace:*",
+    "@webot/api-session-controller": "workspace:*",
+    "@webot/client-test-runtime": "workspace:*",
+    "@webot/util-file-drag": "workspace:*",
+    "@webot/client-locale": "workspace:*",
+    "@webot/client-ui-context-menu": "workspace:*",
+    "@webot/api-workspace-files": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/util-workspace-path": "workspace:*",
+    "mime": "^4.1.0",
+    "@webot/client-ui-renderer": "workspace:*"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ]
+}

@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-08-24-user-authorized-subagent-model-routes.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-08-24-user-authorized-subagent-model-routes.md
+/agent-note-user-authorized-subagent-model-routes:
+  en: ef1eefb76c85e2fe
+  zh: e175ce6ce52aeb66
+/agent-note-user-authorized-subagent-model-routes/problem:
+  en: 3238dfb7db7dfdd8
+  zh: ec3bdd9a9da0a321
+/agent-note-user-authorized-subagent-model-routes/decision:
+  en: 82a8dbea02656558
+  zh: 82f8552237ce36d1
+/agent-note-user-authorized-subagent-model-routes/alternatives-considered:
+  en: a6a4d56a3e795adb
+  zh: fffd3acb4bfeee99
+/agent-note-user-authorized-subagent-model-routes/consequences:
+  en: 856c751fcf2326d9
+  zh: 3f3ee671b0dfd2e3
+/agent-note-user-authorized-subagent-model-routes/related-decisions:
+  en: 7796e5ee29a36952
+  zh: e11ba8478a2c2615

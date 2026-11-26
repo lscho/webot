@@ -1,0 +1,70 @@
+{
+  "name": "@webot/client-connection",
+  "description": "Authenticated RPC transport and generation lifecycle",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/client/connection"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "node": "./lib/client.node.js",
+      "browser": "./lib/client.browser.js",
+      "default": "./lib/client.browser.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "webot": {
+    "client": {
+      "inject": [],
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/schemastery": "workspace:~",
+    "zod": "4.6.6"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.browser.js",
+    "lib/client.node.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/scope": "workspace:*"
+  },
+  "devDependencies": {
+    "@webot/credentials": "workspace:*",
+    "@webot/host-authentication-token": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/attachment": "workspace:*",
+    "@webot/host-webserver": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/scope": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/typert-protocol": "workspace:*",
+    "@webot/client-config": "workspace:*"
+  }
+}

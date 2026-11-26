@@ -1,0 +1,34 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/util/plugin-market-index/README.md
+/:
+  en: 30a89f757ead2325
+  zh: 4fc55390562f9a91
+/webot-plugin-market-index:
+  en: e6b08dbe3598489c
+  zh: c46a6a4cae162ab5
+/webot-plugin-market-index/summary:
+  en: cfc17d899fa1fc4b
+  zh: b256cb07cc740a81
+/webot-plugin-market-index/table-of-contents:
+  en: cd2a60a905c978d6
+  zh: cc71d387d0cbd442
+/webot-plugin-market-index/use-this-package:
+  en: 805309629581926d
+  zh: 4c76d8e94585e8f0
+/webot-plugin-market-index/api:
+  en: 2ad54d6b55c9dacf
+  zh: 818ce06e52f97e67
+/webot-plugin-market-index/model-experience:
+  en: ab8c9392d547d603
+  zh: 9d6f51e994a16b5f
+/webot-plugin-market-index/model-experience/kv-cache-effect:
+  en: a7a5484352ac021c
+  zh: fe00da8797e85e06
+/webot-plugin-market-index/known-limitations-and-deferred-work:
+  en: a42c5174e45b4b45
+  zh: 535fcffa13018067
+/webot-plugin-market-index/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

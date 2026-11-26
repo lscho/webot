@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.1-alpha.1/plugin-option-placement/guide.md
+/:
+  en: 04e9eafd6d0f028c
+  zh: d543c2d10d1a6ef8
+/webot-plugin-option-placement:
+  en: 46581266a7033a73
+  zh: 6473848dfb81d1fd
+/webot-plugin-option-placement/change:
+  en: 3993fddffa3c9859
+  zh: 78ecd756cc68a5c8
+/webot-plugin-option-placement/migration:
+  en: 363411eab70388cc
+  zh: 8a32dc81860317d6

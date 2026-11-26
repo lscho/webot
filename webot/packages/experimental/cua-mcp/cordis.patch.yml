@@ -1,0 +1,145 @@
+# The Computer Use MCP application: a standalone profile composed from this one
+# insert over the empty profile root. No model turn ever runs here, so the
+# composition carries no model adapter, prompt-side tools, telemetry, or
+# session-management rows; stdout belongs exclusively to MCP JSON-RPC, and one
+# stdio connection owns one Agent whose cua_run_code programs retain state until
+# the client disconnects or calls cua_reset.
+#
+# Row ids match webot-base where the plugin is the same, so a profile or home
+# cordis.patch.yml written for a base-backed profile addresses them unchanged.
+
+- insert:
+    # Sessions: the connection Agent's Session log (nested tool/ptc-dispatch events
+    # and screenshots) and the projections that approval, sandbox policy, and the
+    # Agent registry derive from it.
+    - id: session
+      name: '@webot/session'
+
+    - id: session-persistence-jsonl
+      name: '@webot/session-persistence-jsonl'
+      config:
+        root: !!js webotHomePath('sessions')
+
+    - id: session-projection
+      name: '@webot/session-projection'
+
+    - id: attachment-local
+      name: '@webot/attachment-local'
+
+    - id: working-directory
+      name: '@webot/working-directory'
+
+    # Durable KV storage for the provider's application grants.
+    - id: storage
+      name: '@webot/storage'
+
+    - id: storage-json
+      name: '@webot/storage-json'
+      config:
+        root: !!js webotHomePath('storages')
+
+    - id: storage-domain
+      name: '@webot/storage-domain'
+      config:
+        backend: json
+
+    # Program processes: the dedicated CUA runtime launches under the same
+    # file-effect boundary as every shipped CLI mode. A program's workspace-write
+    # root is its Agent's working directory, which the cua-mcp row sets to the
+    # workspace below; this row's root covers calls without a Session.
+    - id: subprocess
+      name: '@webot/subprocess-local'
+
+    - id: sandbox
+      name: '@webot/sandbox-local'
+
+    - id: sandbox-policy
+      name: '@webot/sandbox-policy'
+      config:
+        mode: !!js process.env.WEBOT_PERMISSION_MODE ?? 'workspace-write'
+        workspaceRoot: !!js process.env.WEBOT_CUA_WORKSPACE ?? webotHomePath('cua-mcp', 'workspace')
+
+    - id: approval
+      name: '@webot/user-approval'
+      config:
+        policy: !!js "(process.env.WEBOT_PERMISSION_MODE ?? 'workspace-write') === 'danger-full-access' ? 'never' : 'ask'"
+
+    - id: fs-sandbox
+      name: '@webot/fs-sandbox'
+
+    # Tool execution and the Agent that owns the connection.
+    - id: tools
+      name: '@webot/tools'
+
+    - id: tool-executor-native
+      name: '@webot/tool-executor-native'
+
+    - id: system-prompt
+      name: '@webot/system-prompt'
+      config:
+        personaPrefix: ''
+
+    - id: user-questions
+      name: '@webot/user-questions'
+
+    # The Agent registry creates the connection Agent through the agent-loop
+    # factory; no model adapter is mounted on the llm hub, so no turn can run.
+    - id: llm
+      name: '@webot/llm'
+
+    - id: agent
+      name: '@webot/agent'
+
+    - id: agent-loop
+      name: '@webot/agent-loop'
+      config:
+        agents: []
+
+    # A composed preset selects cua_run_code for the connection's Agent; the
+    # empty preset keeps every model-facing row out of this profile.
+    - id: cua-mcp-presets
+      name: '@webot/agent-preset-registry'
+      config:
+        default: cua-mcp
+
+    - id: cua-mcp-preset
+      name: '@webot/agent-preset'
+      config:
+        id: cua-mcp
+        plugins: []
+
+    - id: cua-mcp-computer-use
+      name: '@webot/computer-use'
+
+    # One native provider per Host: macOS, and native Windows (not WSL). Both
+    # are optional dependencies that an installation on another platform can
+    # lack, so each row is disabled off its own Host.
+    # Screenshots target a fixed request image because no model route exists here.
+    - id: cua-mcp-provider
+      name: '@webot/cua-macos'
+      disabled: !!js process.platform !== 'darwin'
+      config:
+        agentPreset: ptc
+        screenshotTarget:
+          longEdge: 2048
+          maxBytes: 2097152
+
+    - id: cua-mcp-provider-windows
+      name: '@webot/cua-windows'
+      disabled: !!js process.platform !== 'win32'
+      config:
+        agentPreset: ptc
+        screenshotTarget:
+          longEdge: 2048
+          maxBytes: 2097152
+
+    # WEBOT_CUA_CONSENT=allow grants application and pointer access without a human;
+    # the default forwards each request to the MCP client as an elicitation.
+    # WEBOT_CUA_WORKSPACE is the directory programs start in and may write under
+    # workspace-write; the default stays inside the Harness home whatever
+    # directory the client started the server in.
+    - id: cua-mcp
+      name: '@webot/cua-mcp'
+      config:
+        consent: !!js process.env.WEBOT_CUA_CONSENT ?? 'elicit'
+        workspace: !!js process.env.WEBOT_CUA_WORKSPACE ?? webotHomePath('cua-mcp', 'workspace')

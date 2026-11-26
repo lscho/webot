@@ -1,0 +1,77 @@
+{
+  "name": "@webot/experimental-subagent-oar",
+  "description": "Experimental one-shot subagents through OAR runtimes",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/experimental/subagent-oar"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "icon.svg",
+    "locale/*.json",
+    "lib/index.js",
+    "LICENSE-OAR",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "icon": "./icon.svg",
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/llm": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/subagent": "workspace:*",
+    "@webot/subprocess": "workspace:*",
+    "@webot/error": "workspace:*"
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "^1.4.0",
+    "@webot/brand": "workspace:*",
+    "@webot/timeout": "workspace:*",
+    "@webot/util-values": "workspace:*",
+    "@webot/schemastery": "workspace:~",
+    "@earendil-works/pi-ai": "^1.3.0",
+    "@earendil-works/pi-coding-agent": "^1.3.0",
+    "cross-spawn": "^7.0.6",
+    "undici": "8.12.4",
+    "which": "^2.0.2"
+  },
+  "devDependencies": {
+    "@botiverse/oar": "0.67.0",
+    "@webot/cordis": "workspace:~",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/app-boot": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/loader-smoke": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-checkpoint-policy": "workspace:*",
+    "@webot/session-persistence-jsonl": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/subagent": "workspace:*",
+    "@webot/subprocess": "workspace:*",
+    "@webot/tool-jobs": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/agent-loop-testkit": "workspace:*",
+    "@webot/experimental-tool-subagent-oar": "workspace:*",
+    "@webot/error": "workspace:*"
+  }
+}

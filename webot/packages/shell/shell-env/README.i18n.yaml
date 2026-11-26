@@ -1,0 +1,58 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/shell/shell-env/README.md
+/:
+  en: 3e97aa934ce46299
+  zh: 0b2ea300708a96da
+/webot-shell-env:
+  en: 6acbc89d160bcedd
+  zh: d311644d66e29ddd
+/webot-shell-env/summary:
+  en: 7a6a353ebe98fc7e
+  zh: 85b0756d76375bc7
+/webot-shell-env/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-shell-env/use-this-package:
+  en: 5d742db3890bafec
+  zh: 5097a5d9fea7b84d
+/webot-shell-env/use-this-package/what-every-shell-call-receives:
+  en: 22fcec4066723a6b
+  zh: 6e1565491352ddad
+/webot-shell-env/use-this-package/adding-your-own-environment-facts:
+  en: 725c0d007d6421bb
+  zh: bade03d022dd8d52
+/webot-shell-env/use-this-package/choosing-the-harness-home:
+  en: 82414548e907176f
+  zh: 01f39990203dba2a
+/webot-shell-env/use-this-package/what-can-go-wrong:
+  en: 738c7779cf5c3510
+  zh: f54eb20230f48e0a
+/webot-shell-env/understand-the-implementation:
+  en: f782557ca8da3138
+  zh: e8f0082b9692cacc
+/webot-shell-env/understand-the-implementation/design-philosophy:
+  en: 6b76dc645ccece02
+  zh: a9d8b8f2e5cdc2bd
+/webot-shell-env/understand-the-implementation/source-map:
+  en: da18240c8c1dc687
+  zh: a854ddaca8953832
+/webot-shell-env/understand-the-implementation/collection:
+  en: 5f1877e695fd0237
+  zh: 8cf60dc42af590fa
+/webot-shell-env/further-exploration:
+  en: 31f08e3ef3178101
+  zh: c6e01c8eb7d9d238
+/webot-shell-env/model-experience:
+  en: 99d6027b6f75714a
+  zh: cfdb782a2b971f4f
+/webot-shell-env/model-experience/kv-cache-effect:
+  en: e95e649f0410fa75
+  zh: b3d64877420b4c0d
+/webot-shell-env/known-limitations-and-deferred-work:
+  en: 56957455cf9d44af
+  zh: 632ed09d5e7d1584
+/webot-shell-env/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

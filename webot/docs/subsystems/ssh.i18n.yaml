@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for ssh.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/subsystems/ssh.md
+/ssh:
+  en: 095e0a0ce1c47ff7
+  zh: 3df28688b2c14c1e
+/ssh/execution-coordinates:
+  en: 464ab490aa8dc901
+  zh: 484de44964549046
+/ssh/transport-and-trust:
+  en: 242e39368041623a
+  zh: 1de466e1010500f3
+/ssh/process-lifetime-and-cancellation:
+  en: 3e29eb0f47ca4d21
+  zh: 9d880e082d39577e
+/ssh/composition-scope:
+  en: e993b0a3a684df2d
+  zh: 8bc17eeca531b5a8
+/ssh/connection-api:
+  en: eae91ed9211f563b
+  zh: 78bebc76c4a82306

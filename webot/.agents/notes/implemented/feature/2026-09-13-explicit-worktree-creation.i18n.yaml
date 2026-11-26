@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-09-13-explicit-worktree-creation.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-09-13-explicit-worktree-creation.md
+/agent-note-explicit-worktree-creation:
+  en: 48e48ccc3996bbb4
+  zh: 0b004100d10c3c02
+/agent-note-explicit-worktree-creation/problem:
+  en: 12ab239ab0c58e31
+  zh: c32874442ce66041
+/agent-note-explicit-worktree-creation/decision:
+  en: f00fcfd05b556851
+  zh: bb8b59b4bba108e6
+/agent-note-explicit-worktree-creation/alternatives-considered:
+  en: dfb8a6583a707b87
+  zh: b21a1efdf69cb40d
+/agent-note-explicit-worktree-creation/consequences:
+  en: 2643edaca2e8b283
+  zh: 6e2b66ce43638a39

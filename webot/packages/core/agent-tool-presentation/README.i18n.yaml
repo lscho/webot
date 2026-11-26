@@ -1,0 +1,55 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/core/agent-tool-presentation/README.md
+/:
+  en: 1c67fea11cb4a325
+  zh: 7dc1256148273b02
+/webot-agent-tool-presentation:
+  en: 920bb5ea25403118
+  zh: b5c4939378911e0f
+/webot-agent-tool-presentation/summary:
+  en: 939931cfb6df3531
+  zh: 43b87c5e193f2c7f
+/webot-agent-tool-presentation/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-agent-tool-presentation/use-this-package:
+  en: 9ad88c3b4d6e389e
+  zh: f5d78ac15598aabb
+/webot-agent-tool-presentation/use-this-package/add-the-row-to-a-preset:
+  en: 8f67fe374d609a78
+  zh: 4edbdf659204e260
+/webot-agent-tool-presentation/use-this-package/what-ptc-mode-requires:
+  en: 6038354ad83c2d8f
+  zh: f44959551c34c202
+/webot-agent-tool-presentation/use-this-package/one-presentation-per-agent:
+  en: 46bf80f051175567
+  zh: 8f5e1623da5d1520
+/webot-agent-tool-presentation/understand-the-implementation:
+  en: ce7e776e9d516bdb
+  zh: 59d2751743db7795
+/webot-agent-tool-presentation/understand-the-implementation/design-concept:
+  en: 0fbb3dd32193e54c
+  zh: 5b3835aef5115bb7
+/webot-agent-tool-presentation/understand-the-implementation/source-map:
+  en: 89ecdb3d5d032e7f
+  zh: 64ae2feb4344c679
+/webot-agent-tool-presentation/understand-the-implementation/behavior-notes:
+  en: d9300d0a040f3e70
+  zh: 11969cc8c9e60ad0
+/webot-agent-tool-presentation/further-exploration:
+  en: b7c95e5bb830f35b
+  zh: 0f4e9fade28e9ec5
+/webot-agent-tool-presentation/model-experience:
+  en: 84716649163494a0
+  zh: 0c102b935e36fd01
+/webot-agent-tool-presentation/model-experience/kv-cache-effect:
+  en: c75b16e38577f026
+  zh: f802d115af4bf9a1
+/webot-agent-tool-presentation/known-limitations-and-deferred-work:
+  en: 583b046bb6d61acf
+  zh: 155601a35aac8ca8
+/webot-agent-tool-presentation/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

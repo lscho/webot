@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.2-rc.1/window-drag-regions/guide.md
+/:
+  en: 3733ed8d0c40fb64
+  zh: f886cd8c61db2bd8
+/explicit-window-regions-for-custom-client-overlays:
+  en: 1706765b06db9631
+  zh: 3fe543c85151a63d
+/explicit-window-regions-for-custom-client-overlays/change:
+  en: a3c55aed10fdeeb8
+  zh: dd628088de04631f
+/explicit-window-regions-for-custom-client-overlays/migration:
+  en: a98fe95720f42df4
+  zh: 124f800877f6622f

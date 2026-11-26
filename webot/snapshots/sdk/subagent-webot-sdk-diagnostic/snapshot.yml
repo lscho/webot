@@ -1,0 +1,8 @@
+version: 1
+scenario: subagent-webot-sdk-diagnostic
+profile: sdk
+composition: sdk-webot-sdk-diagnostic
+recording: live
+header:
+  class: sdk-webot-sdk-diagnostic
+  pin: true

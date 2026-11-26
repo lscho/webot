@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-09-17-standalone-schedules.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-17-standalone-schedules.md
+/agent-note-standalone-schedules-and-session-targets:
+  en: 428281c8a7f4a2b9
+  zh: d60d00de121aa726
+/agent-note-standalone-schedules-and-session-targets/problem:
+  en: 2a6769cd378455bb
+  zh: 84cfb0f2e1fde8e1
+/agent-note-standalone-schedules-and-session-targets/decision:
+  en: de4bb3c756ea5acc
+  zh: 29770ef633b166f4
+/agent-note-standalone-schedules-and-session-targets/alternatives-considered:
+  en: 1def5c19511fc59e
+  zh: 84f0f5d568272c39
+/agent-note-standalone-schedules-and-session-targets/consequences:
+  en: ca7fe0f76cb68da8
+  zh: 72ad533310490754

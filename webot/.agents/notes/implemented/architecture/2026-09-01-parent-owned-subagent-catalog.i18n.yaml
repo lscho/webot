@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-09-01-parent-owned-subagent-catalog.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-01-parent-owned-subagent-catalog.md
+/agent-note-parent-owned-subagent-catalog-events:
+  en: b8355523d2106527
+  zh: 0f867adefa3e2735
+/agent-note-parent-owned-subagent-catalog-events/problem:
+  en: 5a991fec31578cea
+  zh: 13b75aa36eb22907
+/agent-note-parent-owned-subagent-catalog-events/decision:
+  en: 2f38778ee3a0c033
+  zh: c7fb8b8579046f3f
+/agent-note-parent-owned-subagent-catalog-events/alternatives-considered:
+  en: 7a3d4b9f69c243d8
+  zh: 82b03d16ccc94dd2
+/agent-note-parent-owned-subagent-catalog-events/consequences:
+  en: d9e62a574f0a54e7
+  zh: dc157975c0348776

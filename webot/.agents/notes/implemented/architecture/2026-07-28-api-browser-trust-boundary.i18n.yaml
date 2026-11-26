@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-07-28-api-browser-trust-boundary.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-07-28-api-browser-trust-boundary.md
+/agent-note-one-carrier-level-browser-trust-boundary-for-all-api-routes:
+  en: 4a19328c096798ed
+  zh: 957c428768e1970e
+/agent-note-one-carrier-level-browser-trust-boundary-for-all-api-routes/problem:
+  en: c25db2ef111b2276
+  zh: 557891ca9e030ae5
+/agent-note-one-carrier-level-browser-trust-boundary-for-all-api-routes/decision:
+  en: ced379c94b2bf63a
+  zh: 687dde1e78da2f25
+/agent-note-one-carrier-level-browser-trust-boundary-for-all-api-routes/alternatives-considered:
+  en: 5bd7ee6697c1242d
+  zh: 30cf8a98c85997af
+/agent-note-one-carrier-level-browser-trust-boundary-for-all-api-routes/consequences:
+  en: 6727d8160908138d
+  zh: 081d18dc9e7a14a9

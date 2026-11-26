@@ -1,0 +1,52 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-conversation/README.md
+/:
+  en: 0ca51f37788dcbdb
+  zh: 14d73c6bc8d4e17f
+/webot-client-ui-conversation:
+  en: d35922292e465b40
+  zh: afd651d023ad03a2
+/webot-client-ui-conversation/summary:
+  en: 8811c28013fdc6dc
+  zh: 0a86edc422b38ba8
+/webot-client-ui-conversation/table-of-contents:
+  en: eef4f18c3972ccc4
+  zh: 6be65c6ac84ce497
+/webot-client-ui-conversation/conversation-assembly:
+  en: d27fe9b4ddf42c09
+  zh: 61dae30af8c1809b
+/webot-client-ui-conversation/sent-user-text:
+  en: 855f8fe7e6be1f08
+  zh: 953beb8a2eaf473f
+/webot-client-ui-conversation/shell-and-standard-props:
+  en: d6b4e7e503f822b9
+  zh: b9e0ab8d8a091617
+/webot-client-ui-conversation/shell-and-standard-props/control-geometry:
+  en: 876be274c65b56d9
+  zh: c3adbf5a16e0e38e
+/webot-client-ui-conversation/temporary-composer-entries:
+  en: 39c1c0c099668139
+  zh: 782c30f6d18b5b0f
+/webot-client-ui-conversation/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-client-ui-conversation/model-experience/manual-continuation-request:
+  en: 6a7ae99570c9c007
+  zh: 26e86063e97d82c7
+/webot-client-ui-conversation/model-experience/manual-continuation-request/what-the-model-sees:
+  en: 017391d7ad0f9eb7
+  zh: 2693ed29d44b1164
+/webot-client-ui-conversation/model-experience/manual-continuation-request/token-effect:
+  en: 517c56dbd522c929
+  zh: 55fa3a02d026e36a
+/webot-client-ui-conversation/model-experience/manual-continuation-request/kv-cache-effect:
+  en: f8621bbc481c26ae
+  zh: 5be844989dc80803
+/webot-client-ui-conversation/known-limitations-and-deferred-work:
+  en: 50c3ae2c611b3030
+  zh: f7c2e8d74ca9c26e
+/webot-client-ui-conversation/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: e88aeb617ffb74ea

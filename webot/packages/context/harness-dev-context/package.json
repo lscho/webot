@@ -1,0 +1,55 @@
+{
+  "name": "@webot/harness-dev-context",
+  "description": "Model context naming the Webot checkout and Web GUI URL without letting either change the system prompt",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/context/harness-dev-context"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "zod": "4.6.6"
+  },
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/system-prompt": "workspace:*"
+  },
+  "devDependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/agent-loop-testkit": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/web-app": "workspace:*"
+  }
+}

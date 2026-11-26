@@ -1,0 +1,49 @@
+- id: agent-default-model
+  name: '@webot/agent-default-model'
+  config:
+    provider: deepseek-official
+    model: deepseek-v4-flash-vision-exp
+
+- id: session-persistence-jsonl
+  name: '@webot/session-persistence-jsonl'
+  config:
+    root: !!js webotHomePath('sessions')
+    compression: none
+
+- id: agent-instructions
+  name: '@webot/agent-instructions'
+  config:
+    maxBytes: 65536
+
+- id: system-prompt
+  name: '@webot/system-prompt'
+  config:
+    personaPrefix: |
+      You are a coding assistant powered by the {{model}} model. Your bash tool runs under a file sandbox — a `[sandbox: file access denied …]` result is policy, not a command bug.
+
+      Verify your work by running the code or tests. Keep answers brief and factual.
+
+- id: tool-executor-native
+  disabled: true
+
+- id: tool-executor-ptc
+  disabled: false
+
+- id: attachment-local
+  name: '@webot/attachment-local'
+
+- insert:
+    - id: computer-use
+      name: '@webot/computer-use'
+    - id: computer-use-cua-driver-mcp
+      name: '@webot/experimental-computer-use-cua-driver-mcp'
+      config:
+        command: !!js process.execPath
+        args: [driver.mjs, .webot/computer-use-fixture]
+        reconnect:
+          enabled: false
+
+# Recorded programs are async function bodies, so replay keeps the per-call runtime.
+- id: ptc-runtime
+  config:
+    executionMode: per-call

@@ -1,0 +1,78 @@
+{
+  "name": "@webot/experimental-browser-use-stagehand-native",
+  "description": "Experimental Stagehand browser tools with separately configured native models",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/experimental/browser-use-stagehand-native"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json",
+    "./worker": {
+      "types": "./lib/types/worker.d.ts",
+      "default": "./lib/worker.js"
+    }
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/worker.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/browser-use": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/error": "workspace:*"
+  },
+  "dependencies": {
+    "@webot/brand": "workspace:*",
+    "@browserbasehq/stagehand": "4.4.0",
+    "@webot/experimental-browser-use-runtime": "workspace:*",
+    "@webot/mcp-client": "workspace:*",
+    "@webot/util-values": "workspace:*",
+    "@webot/schemastery": "workspace:~",
+    "zod": "4.6.6",
+    "@webot/subprocess": "workspace:*",
+    "@puppeteer/browsers": "3.2.2"
+  },
+  "devDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/cordis-plugin-include": "workspace:~",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/agent-loop": "workspace:*",
+    "@webot/agent-loop-testkit": "workspace:*",
+    "@webot/attachment": "workspace:*",
+    "@webot/attachment-local": "workspace:*",
+    "@webot/browser-use": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/tool-executor-native": "workspace:*",
+    "@webot/tool-testkit": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "tsx": "^4.23.13",
+    "@webot/error": "workspace:*"
+  }
+}

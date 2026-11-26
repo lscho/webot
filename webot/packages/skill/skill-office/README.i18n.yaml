@@ -1,0 +1,40 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/skill/skill-office/README.md
+/:
+  en: 37d51ab7e946c445
+  zh: 74b2ac91f65d7a5f
+/webot-skill-office:
+  en: 5e832dd6ce095d37
+  zh: 2afe3d741cc0c483
+/webot-skill-office/summary:
+  en: 7a6ced864ffc5d78
+  zh: 2620f7e0742a75fb
+/webot-skill-office/table-of-contents:
+  en: c361195a73cf5755
+  zh: 745b04e7be0be369
+/webot-skill-office/use-this-package:
+  en: e2ee9610636022e7
+  zh: 05a51ba33be06341
+/webot-skill-office/use-this-package/progressive-loading:
+  en: 09ccaf951ecdd395
+  zh: 6222ef0173787258
+/webot-skill-office/understand-the-implementation:
+  en: 75e5b453026b9819
+  zh: a05352cc3822b8e0
+/webot-skill-office/further-exploration:
+  en: 3def39184484fb18
+  zh: 0038cf60f2818497
+/webot-skill-office/model-experience:
+  en: 0a0edab8cfb5bde7
+  zh: 677171851d0ecab7
+/webot-skill-office/model-experience/kv-cache-effect:
+  en: 95c11ef025386d33
+  zh: 89610030d0488cfd
+/webot-skill-office/known-limitations-and-deferred-work:
+  en: bb8d082768d817f7
+  zh: 3e583aeab6213e69
+/webot-skill-office/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 8ec3e73528ddb1a6

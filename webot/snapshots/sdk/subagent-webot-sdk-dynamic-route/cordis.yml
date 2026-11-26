@@ -1,0 +1,68 @@
+# SDK-profile patch for a deterministic parent model that selects a route for
+# a separate SDK child runtime. Both runtimes persist their request headers.
+
+- id: llm-deepseek
+  name: '@webot/llm-deepseek-api-key'
+  disabled: true
+
+- id: tool-subagent
+  name: '@webot/tool-subagent'
+  disabled: true
+
+- id: sdk-jsonrpc-server
+  name: '@webot/sdk-jsonrpc-server'
+  disabled: true
+
+- id: session-persistence-jsonl
+  name: '@webot/session-persistence-jsonl'
+  config:
+    root: !!js webotHomePath('sessions')
+    compression: none
+
+- insert:
+    - id: mock-llm
+      name: '../../../packages/subagent/subagent-webot-sdk/tests/fixtures/loader/mock-delegating-llm.ts'
+      disabled: !!js process.env.WEBOT_SNAPSHOT !== 'record'
+
+    - id: subagent-webot-sdk
+      name: '@webot/subagent-webot-sdk'
+      config:
+        profile: sdk
+        patches: !!js JSON.parse(process.env.WEBOT_TEST_CHILD_PATCHES ?? '[]')
+        webotHome: !!js process.env.WEBOT_TEST_CHILD_HOME
+        provider: mock
+        model: mock-routed
+        env:
+          WEBOT_TELEMETRY_DISABLED: '1'
+
+    - id: subagent-model-selection-settings
+      name: '@webot/tool-subagent/model-selection-settings'
+      config:
+        enabled: true
+        allowedModels:
+          - provider: mock
+            model: mock-routed
+
+    - id: tool-subagent-webot-sdk
+      name: '../../../packages/subagent/subagent-webot-sdk/tests/fixtures/loader/scoped-tool-subagent.ts'
+      config:
+        provider: webot-sdk
+        toolName: subagent
+        agentOptions:
+          maxTokens: 777
+        maxDepth: 'provider-managed'
+
+    - id: sdk-jsonrpc-server-dynamic-live
+      name: '@webot/sdk-jsonrpc-server'
+      inject: [sdkAppStartup, loader]
+      disabled: !!js process.env.WEBOT_SNAPSHOT !== 'record'
+      config:
+        maxTokensAsSuccess: true
+
+- id: session-log-deepseek
+  config:
+    enabled: false
+
+- insert:
+    - id: await-external-subagents
+      name: '../../../packages/test-support/session-snapshot/tests/fixtures/subagent-settlement-barrier.ts'

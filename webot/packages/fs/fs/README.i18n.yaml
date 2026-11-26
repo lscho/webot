@@ -1,0 +1,58 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/fs/fs/README.md
+/:
+  en: a94eb1470c498a2c
+  zh: cdd5faa0a8fcb562
+/webot-fs:
+  en: eab76f672c070140
+  zh: a930b28690146e87
+/webot-fs/summary:
+  en: 44c3e961e9151d14
+  zh: d48e9590883d8a3a
+/webot-fs/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-fs/use-this-package:
+  en: 544ec6a0c319c3c3
+  zh: 49e7c4389e5f7aca
+/webot-fs/use-this-package/choosing-and-mounting-a-backend:
+  en: f406ac2f357ca1ff
+  zh: eb6b69e67a459add
+/webot-fs/use-this-package/what-the-service-lets-you-do:
+  en: b13d350dcb4a3b91
+  zh: d16da7d57b9f73fc
+/webot-fs/understand-the-implementation:
+  en: 7e13d669ecc96d59
+  zh: b5fe7ae65812d926
+/webot-fs/understand-the-implementation/design-philosophy:
+  en: eb815e4de017e6ac
+  zh: 8730371b002f6f6e
+/webot-fs/understand-the-implementation/source-map:
+  en: 8ab63fdfa9f95759
+  zh: bb88918900d7458b
+/webot-fs/understand-the-implementation/how-a-call-flows:
+  en: 3cefede64907731c
+  zh: 529ef3851c2fb5c1
+/webot-fs/understand-the-implementation/the-fs-policy-events:
+  en: 9addf6fbfab04db1
+  zh: b29942be20c13558
+/webot-fs/understand-the-implementation/invariants:
+  en: 15b98bc9800b6eae
+  zh: 434d9dd05fa1a332
+/webot-fs/further-exploration:
+  en: 70ba577a0b9f4107
+  zh: 76cdecfcf23eaba9
+/webot-fs/model-experience:
+  en: 447b13d84e56f0a6
+  zh: 85253894f246bd31
+/webot-fs/model-experience/kv-cache-effect:
+  en: 40294c1c31b74824
+  zh: 0857e9b4dd363e0a
+/webot-fs/known-limitations-and-deferred-work:
+  en: 6f7b06eb488006c4
+  zh: 028836fd85859d59
+/webot-fs/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

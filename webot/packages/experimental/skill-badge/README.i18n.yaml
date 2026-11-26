@@ -1,0 +1,55 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/skill-badge/README.md
+/:
+  en: dc56b1e50e3c8dda
+  zh: 1b1920d71a37e23d
+/webot-skill-badge:
+  en: 6f68490fb5171716
+  zh: aaf85da3317d61e8
+/webot-skill-badge/summary:
+  en: 2011b0831c7d19e7
+  zh: c4d33020bec4210a
+/webot-skill-badge/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-skill-badge/use-this-package:
+  en: 28ed7f7b5291acb3
+  zh: 2bd657fb78e50bdf
+/webot-skill-badge/use-this-package/when-to-choose-it:
+  en: 30fc8dac415d03d0
+  zh: d769cd467ad82743
+/webot-skill-badge/use-this-package/enable-the-plugin:
+  en: 48d9d359395f80ec
+  zh: f478dc73bb6db317
+/webot-skill-badge/use-this-package/what-the-badge-skill-provides:
+  en: e4602631d043c885
+  zh: 386ced7fa96e96b0
+/webot-skill-badge/use-this-package/observable-success-and-failures:
+  en: d8a341ff0e65dc30
+  zh: 2ab00d199032a3a9
+/webot-skill-badge/understand-the-implementation:
+  en: 63465b0133f30e85
+  zh: 84bebb7c1fe0ceba
+/webot-skill-badge/understand-the-implementation/design-concept:
+  en: 27c9ec5547bdc4fe
+  zh: ae87f75c4a6d17aa
+/webot-skill-badge/understand-the-implementation/source-map:
+  en: 2c3fc0a44619cbd3
+  zh: f158659cc52bd30e
+/webot-skill-badge/further-exploration:
+  en: 132665abfb738277
+  zh: e200f73f3db21570
+/webot-skill-badge/model-experience:
+  en: 0b52af6c556cc75c
+  zh: 25276913202d4cc7
+/webot-skill-badge/model-experience/kv-cache-effect:
+  en: 5b5bcb4fc0513bef
+  zh: 67a1d939c6a18c2e
+/webot-skill-badge/known-limitations-and-deferred-work:
+  en: 124e9d78785095e1
+  zh: b69e1fa93b43fee0
+/webot-skill-badge/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

@@ -1,0 +1,127 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/shell/tool-bash/README.md
+/:
+  en: aa0f6a31440050d2
+  zh: 388fc575115b9a4f
+/webot-tool-bash:
+  en: 6b6f40f0b360db9c
+  zh: 91e17eaaf93c74e1
+/webot-tool-bash/summary:
+  en: 1c83c32f808abf86
+  zh: e07549c112ec9431
+/webot-tool-bash/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-tool-bash/use-this-package:
+  en: 53acee668b693f17
+  zh: 738ee3e14b441e6e
+/webot-tool-bash/use-this-package/minimal-configuration:
+  en: a7aa50e5c2157708
+  zh: 1be74465755fa571
+/webot-tool-bash/use-this-package/running-a-command:
+  en: 7610fa7c373e339a
+  zh: e3001ca072f53734
+/webot-tool-bash/use-this-package/running-long-commands-in-the-background:
+  en: a653ad63b1c8780f
+  zh: 26fe47d7f83586cd
+/webot-tool-bash/use-this-package/foreground-commands-as-jobs:
+  en: d6da2d08afdca324
+  zh: 606b7b1da7447874
+/webot-tool-bash/use-this-package/sandboxed-execution-and-escalation:
+  en: 6ca43a748189fbbc
+  zh: b355d51c11cfe153
+/webot-tool-bash/use-this-package/what-can-go-wrong:
+  en: 8b1668b1de861b03
+  zh: 9d567b3c2b1ec8cf
+/webot-tool-bash/understand-the-implementation:
+  en: 165313776a851b51
+  zh: 828f48807036aff0
+/webot-tool-bash/understand-the-implementation/design-philosophy:
+  en: faf63df2cfadd920
+  zh: 456b76583f425e44
+/webot-tool-bash/understand-the-implementation/source-map:
+  en: 0547d68864628d08
+  zh: 5adb79f945b17a0d
+/webot-tool-bash/understand-the-implementation/request-resolution:
+  en: 56dae7757fab0a79
+  zh: 7930235dc0490c73
+/webot-tool-bash/understand-the-implementation/rendering-story:
+  en: 355d52aca06f0c5a
+  zh: ba42c3f8db3cf16d
+/webot-tool-bash/further-exploration:
+  en: 24efc2210bcd13a4
+  zh: dff60589c0dd8947
+/webot-tool-bash/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-tool-bash/model-experience/system-prompt:
+  en: cf78b9dd5596495f
+  zh: bd44560f8c2435e8
+/webot-tool-bash/model-experience/system-prompt/what-the-model-sees:
+  en: f8173d0103e0c6b6
+  zh: ed8b92539ee74156
+/webot-tool-bash/model-experience/system-prompt/what-the-model-sees/bash-guidance:
+  en: 2d65d6ca9b82df1d
+  zh: 016a14eee33eba62
+/webot-tool-bash/model-experience/system-prompt/token-effect:
+  en: a38d59e3e6d8a1c9
+  zh: 96d60abecd38307b
+/webot-tool-bash/model-experience/system-prompt/kv-cache-effect:
+  en: 06f29b209347522f
+  zh: 4dd39a5a3b738c59
+/webot-tool-bash/model-experience/tool-schemas:
+  en: 3039bc5e7a796b21
+  zh: 6b7a9eaf69c9ea53
+/webot-tool-bash/model-experience/tool-schemas/what-the-model-sees:
+  en: e8c5c22168f2eeac
+  zh: 4011e44ef776c99d
+/webot-tool-bash/model-experience/tool-schemas/token-effect:
+  en: cdbd4262314e6856
+  zh: e8c12c0cf5492386
+/webot-tool-bash/model-experience/tool-schemas/kv-cache-effect:
+  en: 8b821a8b34948af9
+  zh: 858244c080bfc5cb
+/webot-tool-bash/model-experience/foreground-result:
+  en: d83f1f25a3719c54
+  zh: 445ca808e28dc936
+/webot-tool-bash/model-experience/foreground-result/what-the-model-sees:
+  en: a3f166bd0f62f7aa
+  zh: 79729a36d7ac3969
+/webot-tool-bash/model-experience/foreground-result/token-effect:
+  en: b2018adbda15b8a7
+  zh: 79521073a45c7f80
+/webot-tool-bash/model-experience/foreground-result/kv-cache-effect:
+  en: f5d5f97a153f7c70
+  zh: 31911b4f3506d6c8
+/webot-tool-bash/model-experience/background-job-context-and-results:
+  en: 38ce70c1818a5694
+  zh: ed3ad10f12ed1b8e
+/webot-tool-bash/model-experience/background-job-context-and-results/what-the-model-sees:
+  en: 724d0b05f702e8bb
+  zh: 2247709010075efa
+/webot-tool-bash/model-experience/background-job-context-and-results/token-effect:
+  en: 3a0d2d43640158d6
+  zh: 45ae711aedaa1d41
+/webot-tool-bash/model-experience/background-job-context-and-results/kv-cache-effect:
+  en: f5d5f97a153f7c70
+  zh: 31911b4f3506d6c8
+/webot-tool-bash/model-experience/tool-errors:
+  en: 2d4f2c8605eccab3
+  zh: 67f1f0218f73c6bf
+/webot-tool-bash/model-experience/tool-errors/what-the-model-sees:
+  en: d4cf8fb6d31769f5
+  zh: 055c05de4b77f371
+/webot-tool-bash/model-experience/tool-errors/token-effect:
+  en: a3a78ef476ec5e56
+  zh: dd2c8ad0f69e8ff1
+/webot-tool-bash/model-experience/tool-errors/kv-cache-effect:
+  en: f5d5f97a153f7c70
+  zh: 31911b4f3506d6c8
+/webot-tool-bash/known-limitations-and-deferred-work:
+  en: e6c78c9e7d449e3a
+  zh: d3ed40b8117ec63b
+/webot-tool-bash/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/voice-input-bundle/README.md
+/:
+  en: a610a36da32c92ad
+  zh: 19434bfe1701828d
+/webot-experimental-voice-input-bundle:
+  en: 7555b2047fd22880
+  zh: 0c1f6a0007728860
+/webot-experimental-voice-input-bundle/summary:
+  en: e84cf8d1493e2a08
+  zh: f0549f75a5234388
+/webot-experimental-voice-input-bundle/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 364c80ee00a374ff
+/webot-experimental-voice-input-bundle/use-this-package:
+  en: 9151bf11e64b4f1c
+  zh: 7c9638c16ac6a0db
+/webot-experimental-voice-input-bundle/understand-the-implementation:
+  en: f3e6ab7f6cb3454b
+  zh: 24f661bd7ba2a067
+/webot-experimental-voice-input-bundle/further-exploration:
+  en: a29d53e556953684
+  zh: 9697ca37be55f1d8
+/webot-experimental-voice-input-bundle/model-experience:
+  en: 3c5a85f8b7129ce8
+  zh: d5f491ca88d9a810
+/webot-experimental-voice-input-bundle/model-experience/kv-cache-effect:
+  en: b5ec79db2e1d0dbc
+  zh: e5aff567ae5ee6fc
+/webot-experimental-voice-input-bundle/known-limitations-and-deferred-work:
+  en: 9d0b3adc2408202a
+  zh: 61ecc4d226ff3a99
+/webot-experimental-voice-input-bundle/known-limitations-and-deferred-work/dev-note:
+  en: 0225ba087c5266f3
+  zh: 4e706f1b2b984e63

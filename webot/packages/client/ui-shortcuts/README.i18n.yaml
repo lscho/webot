@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-shortcuts/README.md
+/:
+  en: 425afaf83c04db08
+  zh: d9e6db1541ba0911
+/webot-client-ui-shortcuts:
+  en: 1b7e87fa1fa20e84
+  zh: 12aa304f957f151b
+/webot-client-ui-shortcuts/summary:
+  en: 17b5fa1a23fa2756
+  zh: ec6223b8d2a090f0
+/webot-client-ui-shortcuts/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 0cd57b7b8d8c9b59
+/webot-client-ui-shortcuts/use-this-package:
+  en: 20c6cb9bc49d6cbc
+  zh: 76b0ac99679ba6c3
+/webot-client-ui-shortcuts/understand-the-implementation:
+  en: 4f04c5262cc25a0d
+  zh: 86016074dd8d71c5
+/webot-client-ui-shortcuts/further-exploration:
+  en: 7afe6ffe3d58b346
+  zh: 619b8a51355e2713
+/webot-client-ui-shortcuts/model-experience:
+  en: 3120df665299c634
+  zh: e2dc75ed76d271bc
+/webot-client-ui-shortcuts/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: a0e9f8d52b4b62ee
+/webot-client-ui-shortcuts/known-limitations-and-deferred-work:
+  en: 26de8ddcedcb0f40
+  zh: 2c983c594e838564
+/webot-client-ui-shortcuts/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: e88aeb617ffb74ea

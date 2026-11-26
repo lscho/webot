@@ -1,0 +1,52 @@
+# Bilingual-pair consistency record for llm-streaming.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/subsystems/llm-streaming.md
+/llm-streaming:
+  en: 4d31eb10548b4b86
+  zh: 85991fb86240a7c5
+/llm-streaming/content-blocks-and-messages:
+  en: 9eabd024c7e56673
+  zh: 9d1f83ca73dc21b6
+/llm-streaming/streamchunk-the-raw-protocol:
+  en: a18fe401763efde4
+  zh: ef59a76d9c694654
+/llm-streaming/compact-assistant-streams:
+  en: acc3d050c6b7c394
+  zh: dc88788327087493
+/llm-streaming/llmfailure:
+  en: 13415501869b4ca9
+  zh: 723c7533cce3d1d6
+/llm-streaming/request-image-pricing:
+  en: 10598e1a98262415
+  zh: 7fb85b22174a1497
+/llm-streaming/the-adapter-contract:
+  en: e5dc4c44b26a4cef
+  zh: da91dd3fbc2c6625
+/llm-streaming/resolvedretrypolicy:
+  en: b441424b2e28e268
+  zh: 1e63ff3e92dd74e9
+/llm-streaming/appidentity-app-attribution:
+  en: 59f1b0dcd819b158
+  zh: 741ad6ca627ce760
+/llm-streaming/tokenusage:
+  en: 0b09c6d47136d922
+  zh: f43a4502c4c3bfff
+/llm-streaming/blockassembler:
+  en: 58dec2259b0b1c6f
+  zh: fc99fe965acaabf3
+/llm-streaming/the-model-request:
+  en: 75a8c7806426a42c
+  zh: 38f5c50d2aa994e8
+/llm-streaming/the-model-request/the-request-envelope-llmcallconfig-and-the-logged-header:
+  en: 3d5ffdfac2c7bca4
+  zh: a0de423940d53df1
+/llm-streaming/official-deepseek-request-extensions:
+  en: 7cf3f4475c8870d4
+  zh: f8cda045fcc4ab57
+/llm-streaming/pi-ai-request-headers:
+  en: 74b9875e2b9368f9
+  zh: a85ea2463119035f
+/llm-streaming/service-and-provider-contracts:
+  en: 2414728f2145da2e
+  zh: e9de107b90f0ae34

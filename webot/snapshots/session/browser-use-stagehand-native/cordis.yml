@@ -1,0 +1,33 @@
+- id: agent-default-model
+  name: '@webot/agent-default-model'
+  config:
+    provider: deepseek-official
+    model: deepseek-v4-flash-vision-exp
+
+- id: session-persistence-jsonl
+  name: '@webot/session-persistence-jsonl'
+  config:
+    root: !!js webotHomePath('sessions')
+    compression: none
+
+- id: agent-instructions
+  name: '@webot/agent-instructions'
+  config:
+    maxBytes: 65536
+
+- id: system-prompt
+  name: '@webot/system-prompt'
+  config:
+    personaPrefix: |
+      You are a coding assistant powered by the {{model}} model. Your bash tool runs under a file sandbox — a `[sandbox: file access denied …]` result is policy, not a command bug.
+
+      Verify your work by running the code or tests. Keep answers brief and factual.
+
+- id: attachment-local
+  name: '@webot/attachment-local'
+
+- insert:
+    - id: browser-use
+      name: '@webot/browser-use'
+    - id: native-browser-use-fixture
+      name: './native-fixture.mjs'

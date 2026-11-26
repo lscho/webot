@@ -1,0 +1,55 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/util/atomic-write/README.md
+/:
+  en: 1065a4fcafd0430d
+  zh: 40bc911b6d01288b
+/webot-atomic-write:
+  en: 184af512974a89d3
+  zh: cfd75adbf85e5b63
+/webot-atomic-write/summary:
+  en: 94b4f2ff466fb312
+  zh: 959e84f449871c95
+/webot-atomic-write/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-atomic-write/use-this-package:
+  en: 30fbc2c61904195d
+  zh: 09c2ac3f44aa3f08
+/webot-atomic-write/use-this-package/writing-a-file-atomically:
+  en: 7b757dc3c3b27335
+  zh: a097d90a2561475d
+/webot-atomic-write/use-this-package/coordinating-writers:
+  en: 77c865c1f78d2a0c
+  zh: 5a91874c352c6f18
+/webot-atomic-write/use-this-package/failures-to-plan-for:
+  en: 42b7eb35baa5108e
+  zh: 8e71741706633475
+/webot-atomic-write/understand-the-implementation:
+  en: 93b537308f7c88c7
+  zh: 282e0d2042aeb1be
+/webot-atomic-write/understand-the-implementation/source-map:
+  en: a61cdb47bbdeddc8
+  zh: 80be9542a518c3c6
+/webot-atomic-write/understand-the-implementation/write-path:
+  en: 93a267c716d7ae0b
+  zh: 0be6384272435c11
+/webot-atomic-write/understand-the-implementation/why-the-swap-stays-safe:
+  en: 784e985c1fb3a25e
+  zh: 4afda1b9bf5f29cc
+/webot-atomic-write/further-exploration:
+  en: 1104d0387c09cee5
+  zh: 51f0bc7e902ec390
+/webot-atomic-write/model-experience:
+  en: 225fc1d94a284905
+  zh: 7319a43c3b8a884d
+/webot-atomic-write/model-experience/kv-cache-effect:
+  en: 815e93723a98919c
+  zh: 921da870f67e4033
+/webot-atomic-write/known-limitations-and-deferred-work:
+  en: fa413fe1ee23e01f
+  zh: 8563b57f91ea194b
+/webot-atomic-write/known-limitations-and-deferred-work/dev-note:
+  en: d3461ceeaf041974
+  zh: f59df2adbf52fed9

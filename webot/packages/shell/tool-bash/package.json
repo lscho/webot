@@ -1,0 +1,81 @@
+{
+  "name": "@webot/tool-bash",
+  "description": "Model-facing bash tool with optional generic background-job and sandbox-escalation support",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/shell/tool-bash"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@webot/agent": "workspace:*",
+    "@webot/shell": "workspace:*",
+    "@webot/shell-env": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/sandbox": "workspace:*",
+    "@webot/sandbox-policy": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/jobs": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/user-approval": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/working-directory": "workspace:*",
+    "@webot/subprocess": "workspace:*"
+  },
+  "dependencies": {
+    "@webot/schemastery": "workspace:~"
+  },
+  "devDependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/ptc-runtime": "workspace:*",
+    "@webot/agent": "workspace:*",
+    "@webot/agent-loop": "workspace:*",
+    "@webot/agent-loop-testkit": "workspace:*",
+    "@webot/shell": "workspace:*",
+    "@webot/shell-env": "workspace:*",
+    "@webot/bash-local": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/subprocess-local": "workspace:*",
+    "@webot/sandbox": "workspace:*",
+    "@webot/sandbox-policy": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-persistence-jsonl": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/jobs": "workspace:*",
+    "@webot/jobs-local": "workspace:*",
+    "@webot/tool-executor-native": "workspace:*",
+    "@webot/tool-executor-ptc": "workspace:*",
+    "@webot/tool-jobs": "workspace:*",
+    "@webot/tool-testkit": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/user-approval": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/session-projection": "workspace:*",
+    "@webot/working-directory": "workspace:*",
+    "@webot/subprocess": "workspace:*"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "name": "@webot/headless",
+  "description": "The webot one-shot bundle: a direct core Agent/Session runner over webot-base with no Host, HTTP, or browser layer",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/bundle/headless"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./startup": {
+      "types": "./lib/types/startup.d.ts",
+      "default": "./lib/startup.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./src/*": "./src/*",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/startup.js",
+    "cordis.patch.yml",
+    "lib/json-stream-*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "webot": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/cmdline": "workspace:*",
+    "@webot/util-values": "workspace:*",
+    "@webot/schemastery": "workspace:~",
+    "commander": "^15.0.0"
+  },
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/agent-default-model": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-query": "workspace:*",
+    "@webot/fs": "workspace:*",
+    "@webot/permission-presets": "workspace:*",
+    "@webot/sandbox-policy": "workspace:*",
+    "@webot/subagent": "workspace:*",
+    "@webot/user-approval": "workspace:*"
+  },
+  "devDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/agent-default-model": "workspace:*",
+    "@webot/agent-loop": "workspace:*",
+    "@webot/agent-loop-testkit": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-query": "workspace:*",
+    "@webot/fs": "workspace:*",
+    "@webot/permission-presets": "workspace:*",
+    "@webot/sandbox-policy": "workspace:*",
+    "@webot/subagent": "workspace:*",
+    "@webot/user-approval": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@webot/permission-presets": {
+      "optional": true
+    },
+    "@webot/sandbox-policy": {
+      "optional": true
+    },
+    "@webot/subagent": {
+      "optional": true
+    }
+  }
+}

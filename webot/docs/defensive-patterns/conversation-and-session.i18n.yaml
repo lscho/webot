@@ -1,0 +1,34 @@
+# Bilingual-pair consistency record for conversation-and-session.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/defensive-patterns/conversation-and-session.md
+/conversation-and-session-rules:
+  en: ac78213930675b69
+  zh: 78b2cd060b8389fc
+/conversation-and-session-rules/projection-is-the-only-read-and-compute-path:
+  en: 0ce1e057a6676689
+  zh: 6707a97dd48d2b91
+/conversation-and-session-rules/cold-reads-are-the-last-resort:
+  en: 32991da738e47f7f
+  zh: b138910f8c16d103
+/conversation-and-session-rules/retention-follows-one-lifecycle-rule:
+  en: 294022b1443625e4
+  zh: 5d04845dd7e95bcc
+/conversation-and-session-rules/retained-excerpts-do-not-keep-their-source-string-alive:
+  en: 6834b8020ee324b5
+  zh: 10e76904d1470cec
+/conversation-and-session-rules/node-computation-is-incremental-and-streaming-publication-is-batched:
+  en: 630fa1725fad12cc
+  zh: 7e2973a1cdbcbcfe
+/conversation-and-session-rules/the-node-build-and-grouping-engine-carries-no-business-rule:
+  en: 971f410c2869bce0
+  zh: 323ead7f456383d2
+/conversation-and-session-rules/the-node-list-and-seat-components-carry-no-business-branch:
+  en: b479a81f9fc47540
+  zh: 1a5fd5e839b299a5
+/conversation-and-session-rules/the-markdown-pipeline-carries-no-business-branch:
+  en: 8eeb7cd9670846e9
+  zh: d4983f395322d29d
+/conversation-and-session-rules/the-user-message-model-and-rendering-carry-no-business-field:
+  en: 4f9c3e9ceab2726e
+  zh: e2851135418a1923

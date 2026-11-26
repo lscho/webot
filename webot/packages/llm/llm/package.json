@@ -1,0 +1,79 @@
+{
+  "name": "@webot/llm",
+  "description": "Provider-neutral LLM service interface for the Webot",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/llm/llm"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./message": {
+      "types": "./lib/types/message.d.ts",
+      "default": "./lib/types/message.js"
+    },
+    "./assistant-stream": {
+      "types": "./lib/types/assistant-stream.d.ts",
+      "default": "./lib/types/assistant-stream.js"
+    },
+    "./typert": {
+      "types": "./lib/typert.host.d.ts",
+      "default": "./lib/typert.host.js"
+    },
+    "./remote": {
+      "types": "./lib/typert.remote-client.d.ts",
+      "default": "./lib/typert.remote-client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@webot/error": "workspace:*",
+    "@webot/cordis": "workspace:~"
+  },
+  "dependencies": {
+    "@webot/util-crypto": "workspace:*",
+    "@webot/schemastery": "workspace:~",
+    "zod": "4.6.6",
+    "@webot/timeout": "workspace:*",
+    "@webot/brand": "workspace:*",
+    "@webot/util-values": "workspace:*",
+    "@webot/typert-protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "@webot/attachment": "workspace:*",
+    "@webot/error": "workspace:*",
+    "@webot/package-manifest": "workspace:*",
+    "@webot/cordis": "workspace:~"
+  }
+}

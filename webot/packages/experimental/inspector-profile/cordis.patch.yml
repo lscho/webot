@@ -1,0 +1,10 @@
+- insert:
+    - id: experimental-inspector
+      name: '@webot/experimental-inspector'
+      disabled: false
+      config:
+        captureFetch: true
+    - id: session-inspector
+      name: '@webot/experimental-session-inspector'
+    - id: client-ui-stats
+      name: '@webot/experimental-client-ui-stats'

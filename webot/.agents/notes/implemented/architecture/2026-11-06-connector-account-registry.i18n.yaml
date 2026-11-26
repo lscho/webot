@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-11-06-connector-account-registry.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-11-06-connector-account-registry.md
+/agent-note-one-host-registry-and-one-browser-half-for-connector-accounts:
+  en: 79810595cdd9de97
+  zh: b3af7a5f6440a1af
+/agent-note-one-host-registry-and-one-browser-half-for-connector-accounts/problem:
+  en: 2a7b59cd509a0b9a
+  zh: 38130ce17829342d
+/agent-note-one-host-registry-and-one-browser-half-for-connector-accounts/decision:
+  en: e0b54926343cabd7
+  zh: 160df7c40383a736
+/agent-note-one-host-registry-and-one-browser-half-for-connector-accounts/alternatives-considered:
+  en: ee0aa3f9ea40ef15
+  zh: fded69a6dcc8ca87
+/agent-note-one-host-registry-and-one-browser-half-for-connector-accounts/consequences:
+  en: 5228f32becfbdec3
+  zh: 013f1073e70d46f7

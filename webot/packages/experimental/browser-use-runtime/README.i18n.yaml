@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/browser-use-runtime/README.md
+/:
+  en: 32bd01db6a5146ed
+  zh: 31e56827b98bc1b3
+/webot-experimental-browser-use-runtime:
+  en: 296cb1fc40732bad
+  zh: 70849a1b1a066aa6
+/webot-experimental-browser-use-runtime/summary:
+  en: ac29eb4a94d3cbff
+  zh: 66f2e800cabb19aa
+/webot-experimental-browser-use-runtime/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: f14f34fce35a8d90
+/webot-experimental-browser-use-runtime/use-this-package:
+  en: aaf1bad1c25d8a23
+  zh: e5d954e77a0c191a
+/webot-experimental-browser-use-runtime/understand-the-implementation:
+  en: 1025e910e1b6ba04
+  zh: 42f9a088aa7b080b
+/webot-experimental-browser-use-runtime/further-exploration:
+  en: 45b7a27064e46912
+  zh: 0c2b6cb83d750ae5
+/webot-experimental-browser-use-runtime/model-experience:
+  en: e40a453e25ace1a7
+  zh: 4062e0e805f9d182
+/webot-experimental-browser-use-runtime/model-experience/kv-cache-effect:
+  en: 066ff4d955210cfe
+  zh: 74ad1b1444383493
+/webot-experimental-browser-use-runtime/known-limitations-and-deferred-work:
+  en: 0c6cffa01ac53d71
+  zh: 71591cc766cc76b2
+/webot-experimental-browser-use-runtime/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 8ec3e73528ddb1a6

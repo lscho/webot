@@ -1,0 +1,25 @@
+# Bilingual-pair consistency record for network-proxy.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/user/guide/network-proxy.md
+/run-webot-behind-a-network-proxy:
+  en: 110d5774479b7371
+  zh: 652a0e286e6f551b
+/run-webot-behind-a-network-proxy/export-the-variables:
+  en: ce4045e7a95537aa
+  zh: a2afa533365847e7
+/run-webot-behind-a-network-proxy/why-your-browser-is-proxied-but-your-terminal-is-not:
+  en: 512bca718cf4cfcf
+  zh: 4d1da5ed90b65e90
+/run-webot-behind-a-network-proxy/choose-what-stays-direct:
+  en: a6ffc281695f767c
+  zh: a76a67f2458ec781
+/run-webot-behind-a-network-proxy/limits-worth-knowing:
+  en: 929f8b4852a82755
+  zh: ead6b84c1869aa32
+/run-webot-behind-a-network-proxy/what-stays-direct:
+  en: c3d24590edd75549
+  zh: fabfae7e46aac9be
+/run-webot-behind-a-network-proxy/check-that-it-worked:
+  en: eb80e9b4fea9406a
+  zh: dfc9ed6d8ba250f4

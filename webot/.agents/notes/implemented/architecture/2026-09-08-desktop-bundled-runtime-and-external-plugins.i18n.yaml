@@ -1,0 +1,25 @@
+# Bilingual-pair consistency record for 2026-09-08-desktop-bundled-runtime-and-external-plugins.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-08-desktop-bundled-runtime-and-external-plugins.md
+/agent-note-bundle-the-desktop-runtime-and-retain-external-plugins:
+  en: ddad3e112837db24
+  zh: d5abd5105126711c
+/agent-note-bundle-the-desktop-runtime-and-retain-external-plugins/problem:
+  en: fe97fe6ba33cb23a
+  zh: c83a1f023c4e352d
+/agent-note-bundle-the-desktop-runtime-and-retain-external-plugins/decision:
+  en: c0fc2e6e884a7052
+  zh: d4887d272f402d60
+/agent-note-bundle-the-desktop-runtime-and-retain-external-plugins/package-ownership:
+  en: b7d8e81a917543c4
+  zh: 22f6d7702a17007b
+/agent-note-bundle-the-desktop-runtime-and-retain-external-plugins/transactions-and-upgrades:
+  en: 208c82f7128fe9c1
+  zh: 1a6333195dd73bd4
+/agent-note-bundle-the-desktop-runtime-and-retain-external-plugins/alternatives-considered:
+  en: 73bb2289eaec00a8
+  zh: 8a319be7c97728f4
+/agent-note-bundle-the-desktop-runtime-and-retain-external-plugins/consequences:
+  en: 86151ac5cfdf571e
+  zh: 1487e7c088d51b44

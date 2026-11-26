@@ -1,0 +1,86 @@
+{
+  "name": "@webot/goal",
+  "description": "Event-sourced same-session goal state and lifecycle service for the Webot",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/goal/goal"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./client": {
+      "types": "./lib/types/client.d.ts",
+      "default": "./lib/types/client.js"
+    },
+    "./typert": {
+      "types": "./lib/typert.host.d.ts",
+      "default": "./lib/typert.host.js"
+    },
+    "./remote": {
+      "types": "./lib/typert.remote-client.d.ts",
+      "default": "./lib/typert.remote-client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@webot/agent": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/scope": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/typert-protocol": "workspace:*",
+    "@webot/cordis": "workspace:~"
+  },
+  "dependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/schemastery": "workspace:~",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "@webot/agent": "workspace:*",
+    "@webot/agent-loop": "workspace:*",
+    "@webot/agent-loop-testkit": "workspace:*",
+    "@webot/bash-local": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/loader-smoke": "workspace:*",
+    "@webot/scope": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-checkpoint-policy": "workspace:*",
+    "@webot/session-persistence-jsonl": "workspace:*",
+    "@webot/subprocess-local": "workspace:*",
+    "@webot/typert-protocol": "workspace:*",
+    "@webot/cordis": "workspace:~"
+  }
+}

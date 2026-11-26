@@ -1,0 +1,91 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/core/tools/README.md
+/:
+  en: 3b12a77945c0d1e9
+  zh: e9af32047e4f658b
+/webot-tools:
+  en: 178c731d6ac9cb68
+  zh: e6b0024c2cb70736
+/webot-tools/summary:
+  en: 824be00dfd961a1c
+  zh: 942096b2a1833e9f
+/webot-tools/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-tools/use-this-package:
+  en: f30066cbf217a66f
+  zh: 22b77ff7531979af
+/webot-tools/use-this-package/register-a-tool:
+  en: 1808e2a95ee21584
+  zh: 40c40da7d1418407
+/webot-tools/use-this-package/conditional-tools:
+  en: eb80334754c2493a
+  zh: b431635ec1f4664f
+/webot-tools/use-this-package/select-an-executor:
+  en: d13ffe0376c0e0ba
+  zh: 069d50b06f81fc34
+/webot-tools/use-this-package/restrict-tools-per-agent:
+  en: c6f98b2283cc2e47
+  zh: c2cdce5d13473f15
+/webot-tools/use-this-package/enforce-policy-on-calls:
+  en: cbfe8317565ac62d
+  zh: 1e71c66941e50881
+/webot-tools/use-this-package/host-presentation-descriptors:
+  en: 9d6cdc9fd9175243
+  zh: 4c00eb602d592892
+/webot-tools/understand-the-implementation:
+  en: ce7e776e9d516bdb
+  zh: 59d2751743db7795
+/webot-tools/understand-the-implementation/design-concept:
+  en: 516a6195a21e742b
+  zh: 33c7b99b42c5acac
+/webot-tools/understand-the-implementation/source-map:
+  en: 2dee0a37e0c1fa38
+  zh: 0963cba32685612e
+/webot-tools/understand-the-implementation/execution-and-cancellation:
+  en: 5f289c5a05345776
+  zh: c2b488e03fa38deb
+/webot-tools/understand-the-implementation/ptc-mode:
+  en: d59be899e12f3ca7
+  zh: caa63fc83c6032dd
+/webot-tools/understand-the-implementation/extension-points:
+  en: c2a14d6f22bc9428
+  zh: 89c1414fca465931
+/webot-tools/further-exploration:
+  en: 50f5fdea2c58157f
+  zh: 7b71b5269aad038b
+/webot-tools/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-tools/model-experience/normal-tool-schemas:
+  en: 483b01d9bb2cb49a
+  zh: 1d95095e76fb0996
+/webot-tools/model-experience/normal-tool-schemas/what-the-model-sees:
+  en: f5e7e372db4c8915
+  zh: a5c2b1b9d03d6fe2
+/webot-tools/model-experience/normal-tool-schemas/token-effect:
+  en: d594b71ff5e4cc87
+  zh: dcec1ea0dd2a0fa6
+/webot-tools/model-experience/normal-tool-schemas/kv-cache-effect:
+  en: 7c5e75964e020b2c
+  zh: d50d0402d15232d9
+/webot-tools/model-experience/tool-call-history-and-results:
+  en: a8503137ad03720c
+  zh: 611a2dadf7c0c706
+/webot-tools/model-experience/tool-call-history-and-results/what-the-model-sees:
+  en: 7c568da5a45e99ab
+  zh: 7e78f04448fc5450
+/webot-tools/model-experience/tool-call-history-and-results/token-effect:
+  en: 8fe3f024f364ed9f
+  zh: 89c1d5d24c5f950b
+/webot-tools/model-experience/tool-call-history-and-results/kv-cache-effect:
+  en: 2fbf2175168e8244
+  zh: ad59a120b54a0996
+/webot-tools/known-limitations-and-deferred-work:
+  en: 9dc010f5f1cdd969
+  zh: c40e91aad2ef11c5
+/webot-tools/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

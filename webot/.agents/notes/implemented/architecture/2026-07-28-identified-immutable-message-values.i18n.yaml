@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-07-28-identified-immutable-message-values.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-07-28-identified-immutable-message-values.md
+/agent-note-create-every-message-as-an-identified-immutable-value:
+  en: fdaf22a4f3c9f2c7
+  zh: fb01e963e396aac3
+/agent-note-create-every-message-as-an-identified-immutable-value/problem:
+  en: 9334a7a325a88fda
+  zh: c21c8cee318c6a35
+/agent-note-create-every-message-as-an-identified-immutable-value/decision:
+  en: a4434de753a41d41
+  zh: f16e5cd634245f0e
+/agent-note-create-every-message-as-an-identified-immutable-value/alternatives-considered:
+  en: bf73901dd2b977ed
+  zh: 5ba5d4d05051b1da
+/agent-note-create-every-message-as-an-identified-immutable-value/consequences:
+  en: 9f2c40ccfcf03ee1
+  zh: 0e8ba6c97f2e32af
+/agent-note-create-every-message-as-an-identified-immutable-value/related:
+  en: d772bf21014c4ed6
+  zh: 0efc58cb42a5d26a

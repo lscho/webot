@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write apps/web/tests/README.md
+/apps-web-browser-e2e:
+  en: c263c074f74f1503
+  zh: 66917447a50c1134
+/apps-web-browser-e2e/completion-observations:
+  en: 153fbdc39892b13e
+  zh: b24e7c9e223c6aa2
+/apps-web-browser-e2e/these-are-host-face-tests:
+  en: 101d687b1d98c5b7
+  zh: f8c31115e8a15be7
+/apps-web-browser-e2e/do-not-import-webot-client-here:
+  en: 2f18a97ab582d548
+  zh: 37ed38bf290bdc57

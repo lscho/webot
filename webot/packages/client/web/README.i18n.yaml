@@ -1,0 +1,61 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/web/README.md
+/:
+  en: bd6e5fc50f07893f
+  zh: 0ee146674eb01770
+/webot-client-web:
+  en: e608e236c82c0bc0
+  zh: 1ad7ada4b3a0faf5
+/webot-client-web/summary:
+  en: e0732ef673f7b795
+  zh: f0009775c49c1f08
+/webot-client-web/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-client-web/use-this-package:
+  en: 69a049183e828888
+  zh: eccdc3b4317ff8d1
+/webot-client-web/use-this-package/what-boot-looks-like:
+  en: f3b01aa878764e5c
+  zh: f02eab65d441bfe0
+/webot-client-web/use-this-package/the-boot-page:
+  en: 0e77a7d3fc52f5a7
+  zh: 9da54cac5839906e
+/webot-client-web/use-this-package/the-shared-module-table:
+  en: e57616e8e7e29575
+  zh: 29171ad109dbf4de
+/webot-client-web/use-this-package/configuration:
+  en: 27a1345caf8d08f2
+  zh: 1592131df2e2f057
+/webot-client-web/understand-the-implementation:
+  en: 17494ed98395f020
+  zh: f72e64c29e5d5a4a
+/webot-client-web/understand-the-implementation/design-concept:
+  en: a8e8f2e466eff0a1
+  zh: e0216136dcf36934
+/webot-client-web/understand-the-implementation/two-stage-boot:
+  en: 146c402f297c532a
+  zh: 632012f6cf36532f
+/webot-client-web/understand-the-implementation/boot-page-mechanics:
+  en: 53a2ba69069e423d
+  zh: 2ae3d6799d737c07
+/webot-client-web/understand-the-implementation/source-map:
+  en: 36046f6bc4347fa5
+  zh: a6a8c55ba77fd77b
+/webot-client-web/further-exploration:
+  en: afbfceabd805c5ef
+  zh: cab23526488cd7af
+/webot-client-web/model-experience:
+  en: ec17334dcce181f3
+  zh: bc8bc6e25ecbf9e8
+/webot-client-web/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: de54f3467ef3b9be
+/webot-client-web/known-limitations-and-deferred-work:
+  en: b17cba687bc54061
+  zh: 9950234ef2168329
+/webot-client-web/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

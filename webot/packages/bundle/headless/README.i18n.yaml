@@ -1,0 +1,73 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/bundle/headless/README.md
+/:
+  en: fa257bd7ca4f92a4
+  zh: e339f36d933727f3
+/webot-headless:
+  en: 5239f45032db9440
+  zh: f6b5a76c1d75cac2
+/webot-headless/summary:
+  en: dafa144c6f810bae
+  zh: ecd894b43b98d9d5
+/webot-headless/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-headless/use-this-package:
+  en: 4447012f4c84100d
+  zh: faf579ae9f04c096
+/webot-headless/use-this-package/running-a-one-shot-task:
+  en: fe99a1b4f4957439
+  zh: 5cc6202e47e379e7
+/webot-headless/use-this-package/credentials:
+  en: b892744c41541e7d
+  zh: 77a728a8a7a5bb6d
+/webot-headless/use-this-package/choosing-the-session-identity:
+  en: 85120c2d6db2cac4
+  zh: bac532df6c84e755
+/webot-headless/use-this-package/supervising-implementation-tasks:
+  en: b707bb494c613f8d
+  zh: 521e6dbb03ebf400
+/webot-headless/use-this-package/experimental-auto-review:
+  en: a1fad0739161be11
+  zh: b987abd5ec443efa
+/webot-headless/use-this-package/machine-readable-output:
+  en: 43397de6a11b8641
+  zh: 280dcea7d6b26ca5
+/webot-headless/use-this-package/when-to-use-it:
+  en: 210899ba98a3f4ad
+  zh: 8555a44d6ece17ad
+/webot-headless/use-this-package/help-and-task-errors:
+  en: 14a605e9b0458e51
+  zh: fa6ee672fb2c6a7e
+/webot-headless/understand-the-implementation:
+  en: be1b73a6d0ee3902
+  zh: bdba099685d68b27
+/webot-headless/understand-the-implementation/run-flow:
+  en: f2bc2ebb6451a473
+  zh: 49187d1b1fb2fc24
+/webot-headless/understand-the-implementation/patch-surface-over-base:
+  en: 4175d2400eee79d7
+  zh: bc2b758642c67d89
+/webot-headless/understand-the-implementation/exit-mapping:
+  en: db6c4b273dfb7abf
+  zh: f3f68a675979930c
+/webot-headless/understand-the-implementation/source-map:
+  en: c9f0234c56b3b242
+  zh: 37d459bd55b91560
+/webot-headless/further-exploration:
+  en: ae4b5cabb9c23183
+  zh: f48af39318998565
+/webot-headless/model-experience:
+  en: c5a0991833f64dd7
+  zh: 46f9feb255778f11
+/webot-headless/model-experience/kv-cache-effect:
+  en: 0b0f74b412c7c6d8
+  zh: 6e8f918d0c4bf342
+/webot-headless/known-limitations-and-deferred-work:
+  en: 76efee98cdde95da
+  zh: 75c401865a47d5e8
+/webot-headless/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

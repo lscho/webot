@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-10-13-cua-hover-routes-and-coordinates.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-10-13-cua-hover-routes-and-coordinates.md
+/agent-note-background-hover-and-screenshot-coordinates:
+  en: 4970fa310876bda4
+  zh: 8263ddc21ef9bb1f
+/agent-note-background-hover-and-screenshot-coordinates/problem:
+  en: f96bf1ebc0719fb0
+  zh: e9a1144f0e76572d
+/agent-note-background-hover-and-screenshot-coordinates/decision:
+  en: 061ab7b81061987a
+  zh: ad622688ce8ea5e0
+/agent-note-background-hover-and-screenshot-coordinates/alternatives-considered:
+  en: ead78c5dbf013637
+  zh: 2e2abfa064a2f3df
+/agent-note-background-hover-and-screenshot-coordinates/consequences:
+  en: 07a67707e1df59f8
+  zh: 459c4f2629cd3190

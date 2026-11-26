@@ -1,0 +1,34 @@
+# Bilingual-pair consistency record for contributing-system-messages.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/cookbook/contributing-system-messages.md
+/cookbook-contributing-system-messages:
+  en: 2041d30eff72ae7d
+  zh: 95d40eafdbc6a9ac
+/cookbook-contributing-system-messages/summary:
+  en: 198ff6d8fb8ec87b
+  zh: b1c45d1c3078d826
+/cookbook-contributing-system-messages/table-of-contents:
+  en: 27d98da04e0f22eb
+  zh: e709b895f5d17e7e
+/cookbook-contributing-system-messages/1-register-instructions:
+  en: 3790dd96714c9175
+  zh: ed5b540ea8aa12d0
+/cookbook-contributing-system-messages/2-update-the-text:
+  en: 56c376c2ad789185
+  zh: 67fa94e9f156e34b
+/cookbook-contributing-system-messages/3-end-the-registration:
+  en: 16245f682af4bdb3
+  zh: c3140db50904760d
+/cookbook-contributing-system-messages/4-choose-scope-and-message-kind:
+  en: 22f72b445073fa77
+  zh: 1854ab52bd04af68
+/cookbook-contributing-system-messages/5-verify-admission:
+  en: 89d64501c107e6c1
+  zh: c6c83684797168c5
+/cookbook-contributing-system-messages/further-exploration:
+  en: 181197ba168ed1f2
+  zh: d9413d22abf217fb
+/cookbook-contributing-system-messages/dev-note:
+  en: b75c8458928b72b9
+  zh: 003ba4e17b4b5269

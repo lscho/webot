@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-09-09-nontransactional-loader.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/simplification/2026-09-09-nontransactional-loader.md
+/agent-note-keep-loader-mutations-non-transactional:
+  en: 1657a504f9ace1cf
+  zh: 0a0c0ba4b506c39d
+/agent-note-keep-loader-mutations-non-transactional/problem:
+  en: d4ab65a39cf4fd7c
+  zh: 62144be9b4fd7956
+/agent-note-keep-loader-mutations-non-transactional/decision:
+  en: 62b145130a6c9639
+  zh: b49c1fbc772392df
+/agent-note-keep-loader-mutations-non-transactional/alternatives-considered:
+  en: 645db43a48b9cfc1
+  zh: d03fabd1e82dadbd
+/agent-note-keep-loader-mutations-non-transactional/consequences:
+  en: 36805a063afd6953
+  zh: 36321b73857df7ab

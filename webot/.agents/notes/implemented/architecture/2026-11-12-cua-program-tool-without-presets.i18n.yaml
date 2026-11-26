@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-11-12-cua-program-tool-without-presets.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-11-12-cua-program-tool-without-presets.md
+/agent-note-cua-program-tool-for-agents-without-a-preset:
+  en: f5b38a6c051d69bd
+  zh: ac5c9f45bbcf56d1
+/agent-note-cua-program-tool-for-agents-without-a-preset/problem:
+  en: ebd7cb462c9e5edc
+  zh: 9e2b414a7b7bba57
+/agent-note-cua-program-tool-for-agents-without-a-preset/decision:
+  en: 91779529aa6ab988
+  zh: 4a62354e61d1033d
+/agent-note-cua-program-tool-for-agents-without-a-preset/alternatives-considered:
+  en: 81d2d00fac50adb8
+  zh: 9bb0143f802360be
+/agent-note-cua-program-tool-for-agents-without-a-preset/consequences:
+  en: 689a460a3f365142
+  zh: 6f2d59dcd1da2424

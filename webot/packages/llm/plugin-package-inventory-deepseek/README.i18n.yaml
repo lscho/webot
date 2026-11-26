@@ -1,0 +1,43 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/llm/plugin-package-inventory-deepseek/README.md
+/:
+  en: e10b56fe6b85f93b
+  zh: 7e5d4b03db35a436
+/webot-plugin-package-inventory-deepseek:
+  en: cf88396d8d97249c
+  zh: 2a3fa9da0b81bb46
+/webot-plugin-package-inventory-deepseek/summary:
+  en: 8797aaba12a67dec
+  zh: d93e0c9c4f7b5ada
+/webot-plugin-package-inventory-deepseek/table-of-contents:
+  en: 13227fb47b30946f
+  zh: 97fe1dca5445d22a
+/webot-plugin-package-inventory-deepseek/configuration:
+  en: e4ecb8d415ffb7f7
+  zh: 5a8dbcc3a4e975fc
+/webot-plugin-package-inventory-deepseek/collection:
+  en: 30d1ccedae42a1da
+  zh: 3b218bb033fc98f9
+/webot-plugin-package-inventory-deepseek/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-plugin-package-inventory-deepseek/model-experience/package-inventory-metadata:
+  en: 8404d42a8da26f33
+  zh: b02b147c99b2d7eb
+/webot-plugin-package-inventory-deepseek/model-experience/package-inventory-metadata/what-the-model-sees:
+  en: d99d7030bfdc49a5
+  zh: 8d31fe1b5b94f45b
+/webot-plugin-package-inventory-deepseek/model-experience/package-inventory-metadata/token-effect:
+  en: 0f65cf393a8ea010
+  zh: ed89ff386373899d
+/webot-plugin-package-inventory-deepseek/model-experience/package-inventory-metadata/kv-cache-effect:
+  en: 6dc3e97d0281180a
+  zh: 7abe4d4b128ef32d
+/webot-plugin-package-inventory-deepseek/known-limitations-and-deferred-work:
+  en: cf2f28daf83bb4a8
+  zh: 3e18c67cea5e0ece
+/webot-plugin-package-inventory-deepseek/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: e88aeb617ffb74ea

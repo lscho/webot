@@ -1,0 +1,73 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/shell/pwsh-sandbox/README.md
+/:
+  en: d42333572a114759
+  zh: 7de2bc8a30baf573
+/webot-pwsh-sandbox:
+  en: e7a0865e068ff7ac
+  zh: 394bba6866d5c658
+/webot-pwsh-sandbox/summary:
+  en: b02208f986811115
+  zh: 7769718dcb533381
+/webot-pwsh-sandbox/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-pwsh-sandbox/use-this-package:
+  en: 07ec3c55330b64f5
+  zh: 33c75d2ef2a36c16
+/webot-pwsh-sandbox/use-this-package/when-to-choose-it:
+  en: 8a43fa466bcf6fc7
+  zh: 28d2381299d1e592
+/webot-pwsh-sandbox/use-this-package/modes-and-file-effects:
+  en: a097100674539423
+  zh: 6c25043f90650113
+/webot-pwsh-sandbox/use-this-package/minimal-configuration:
+  en: 4bdcda2d2fdb19d7
+  zh: 61c2040cc2457a71
+/webot-pwsh-sandbox/use-this-package/denials-and-escalation:
+  en: b3deb62991a7388a
+  zh: 2b500e1912f95f28
+/webot-pwsh-sandbox/use-this-package/failures-and-recovery:
+  en: 0d5b6818c3dad919
+  zh: e1d21581d66efb78
+/webot-pwsh-sandbox/understand-the-implementation:
+  en: 05e2abe4a25886fd
+  zh: 3f7f1326dc3c1d3f
+/webot-pwsh-sandbox/understand-the-implementation/design-concept:
+  en: fe2aa059856c278a
+  zh: 051afb5ee6f70681
+/webot-pwsh-sandbox/understand-the-implementation/source-map:
+  en: e7af8c5552806441
+  zh: 2ad6a90d828bbd73
+/webot-pwsh-sandbox/understand-the-implementation/main-flow:
+  en: 93f0842800cb0e52
+  zh: cfde2946230560ee
+/webot-pwsh-sandbox/understand-the-implementation/invariants:
+  en: 56b6b8d45b5fc463
+  zh: fe1a53e4ad514bc6
+/webot-pwsh-sandbox/further-exploration:
+  en: e9e60bc128a7ba72
+  zh: 1a59631c2ea32586
+/webot-pwsh-sandbox/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-pwsh-sandbox/model-experience/confinement-works-denial-surfaces-as-command-failure:
+  en: 2348d676f74cc6fc
+  zh: 845691fedce1e35c
+/webot-pwsh-sandbox/model-experience/confinement-works-denial-surfaces-as-command-failure/what-the-model-sees:
+  en: 0faadadd5c52f3d2
+  zh: 28eec841864921d2
+/webot-pwsh-sandbox/model-experience/confinement-works-denial-surfaces-as-command-failure/token-effect:
+  en: 7a9e4f861d7ede15
+  zh: da79315a26df214b
+/webot-pwsh-sandbox/model-experience/confinement-works-denial-surfaces-as-command-failure/kv-cache-effect:
+  en: 796af37d6f6add68
+  zh: 7975ff2a21c1b4f3
+/webot-pwsh-sandbox/known-limitations-and-deferred-work:
+  en: b9c3812a72ec72a4
+  zh: e3d2c25b2259e302
+/webot-pwsh-sandbox/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

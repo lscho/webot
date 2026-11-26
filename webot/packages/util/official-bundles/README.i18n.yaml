@@ -1,0 +1,46 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/util/official-bundles/README.md
+/:
+  en: db6a17db12a94b81
+  zh: 7ac2cb2d026f1930
+/webot-official-bundles:
+  en: 7600ee8b63028048
+  zh: 2e0b3c20d57569e9
+/webot-official-bundles/summary:
+  en: ce2888a984aebb3b
+  zh: 150b78af218e3169
+/webot-official-bundles/table-of-contents:
+  en: 80b31a934611cb4a
+  zh: 05f3f7f9cb2fd881
+/webot-official-bundles/use-this-package:
+  en: 1cb89d16a6de115c
+  zh: 75925ae7a16278ad
+/webot-official-bundles/use-this-package/profile-templates:
+  en: 7c9a177458e28a3f
+  zh: 090c792e5414b866
+/webot-official-bundles/use-this-package/optional-and-retired-bundles:
+  en: c74b2ef9efc38d9b
+  zh: 2d14e74ad7a25c89
+/webot-official-bundles/use-this-package/plugin-manager-lists:
+  en: 1fdf139fff714fe4
+  zh: 5eab12d95ecb173a
+/webot-official-bundles/use-this-package/on-demand-bundles:
+  en: aeffdb19a789c526
+  zh: b21bfd897b799330
+/webot-official-bundles/understand-the-implementation:
+  en: 3fb2b58db529d8be
+  zh: 46064459a23d458d
+/webot-official-bundles/understand-the-implementation/source-map:
+  en: bbd3b4f82e6349d9
+  zh: f1e056d14620519d
+/webot-official-bundles/further-exploration:
+  en: 0576edc38b1085c2
+  zh: 09fe71b4a4a1f8dd
+/webot-official-bundles/known-limitations-and-deferred-work:
+  en: 05d508bf3094cf93
+  zh: a7d11c066c3d60d5
+/webot-official-bundles/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/store/README.md
+/:
+  en: f9e6c1b15e80658f
+  zh: 9127e32b7e5351d0
+/webot-client-store:
+  en: 87884ec7f61e40ba
+  zh: 59a8a50e24e56e43
+/webot-client-store/summary:
+  en: c45a2bd9f4ed5884
+  zh: 55dc03ef714305aa
+/webot-client-store/table-of-contents:
+  en: b4683d2a53256fda
+  zh: 4e65ff63dc8c48fe
+/webot-client-store/model-experience:
+  en: 444c8fcde6e159d8
+  zh: dc855e149c636bb4
+/webot-client-store/model-experience/kv-cache-effect:
+  en: ed7581186c5b5a33
+  zh: a0efffb2631c1eec
+/webot-client-store/known-limitations-and-deferred-work:
+  en: 313598f4a7a9911e
+  zh: c183d275b1207d5b
+/webot-client-store/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: e88aeb617ffb74ea

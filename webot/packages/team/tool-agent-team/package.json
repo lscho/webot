@@ -1,0 +1,68 @@
+{
+  "name": "@webot/tool-agent-team",
+  "description": "Scoped model-facing Agent Teams tools over ctx.agentTeams",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/team/tool-agent-team"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./locale/*.json": "./locale/*.json",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/schemastery": "workspace:~"
+  },
+  "peerDependencies": {
+    "@webot/agent": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/subagent": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/agent-team": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@webot/agent": "workspace:*",
+    "@webot/agent-loop": "workspace:*",
+    "@webot/agent-loop-testkit": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/session-persistence-jsonl": "workspace:*",
+    "@webot/session-query": "workspace:*",
+    "@webot/scope": "workspace:*",
+    "@webot/subagent": "workspace:*",
+    "@webot/subagent-fork-in-process": "workspace:*",
+    "@webot/subagent-spawn-in-process": "workspace:*",
+    "@webot/tool-subagent-control": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/agent-team": "workspace:*",
+    "@webot/tool-testkit": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/llm": "workspace:*",
+    "@webot/llm-deepseek": "workspace:*"
+  }
+}

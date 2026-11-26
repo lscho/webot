@@ -1,0 +1,60 @@
+{
+  "name": "@webot/session-title-first-prompt-llm",
+  "description": "First-message LLM provider plugin for Webot session titles",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/session/session-title-first-prompt-llm"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@webot/llm": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-title": "workspace:*",
+    "@webot/session-title-llm": "workspace:*",
+    "@webot/cordis": "workspace:~"
+  },
+  "dependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/util-values": "workspace:*",
+    "@webot/schemastery": "workspace:~"
+  },
+  "devDependencies": {
+    "@webot/cordis-plugin-include": "workspace:~",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/llm": "workspace:*",
+    "@webot/llm-deepseek": "workspace:*",
+    "@webot/llm-deepseek-api-key": "workspace:*",
+    "@webot/llm-pi-ai": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-title": "workspace:*",
+    "@webot/session-title-llm": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/session-projection": "workspace:*",
+    "@webot/agent-loop": "workspace:*",
+    "@webot/deepseek-auth": "workspace:*"
+  }
+}

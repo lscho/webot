@@ -1,0 +1,67 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/guard/timeout-policy/README.md
+/:
+  en: 7020f47046dc8148
+  zh: 191dea4c788f374b
+/webot-tool-call-timeout-policy:
+  en: a4c943de8a5040c2
+  zh: a0b7978dfda8f6bb
+/webot-tool-call-timeout-policy/summary:
+  en: bebb028c3fd11482
+  zh: 85680e43ab2e1565
+/webot-tool-call-timeout-policy/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-tool-call-timeout-policy/use-this-package:
+  en: acbc0cc9760a2bd6
+  zh: 3afcdf69aefa74fc
+/webot-tool-call-timeout-policy/use-this-package/when-to-choose-it:
+  en: 2c6495054dfaf09c
+  zh: 7f2d65c3202d75f3
+/webot-tool-call-timeout-policy/use-this-package/setting-it-up:
+  en: 669825c94b0fa6d1
+  zh: d9caef92316b2911
+/webot-tool-call-timeout-policy/use-this-package/what-you-get:
+  en: 339ff1d6001f3def
+  zh: c3e378abc7c58fa4
+/webot-tool-call-timeout-policy/understand-the-implementation:
+  en: 9bdd0f9388915825
+  zh: c101ec504869d187
+/webot-tool-call-timeout-policy/understand-the-implementation/design-philosophy:
+  en: 4234986fda5a11d5
+  zh: aedff5ddb50cce44
+/webot-tool-call-timeout-policy/understand-the-implementation/how-a-deadline-is-armed-and-mapped:
+  en: 4c2f31d760d5ad4b
+  zh: 42e5c42675c32dcc
+/webot-tool-call-timeout-policy/understand-the-implementation/composing-with-other-wrappers:
+  en: 09fba7333cf511f6
+  zh: 965c60634d370287
+/webot-tool-call-timeout-policy/understand-the-implementation/source-map:
+  en: 1fa5646d5e9d18eb
+  zh: d09dfc46cbc654f4
+/webot-tool-call-timeout-policy/further-exploration:
+  en: f44d8b5ae8c31f4c
+  zh: 72ce9eede64e7c53
+/webot-tool-call-timeout-policy/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-tool-call-timeout-policy/model-experience/conditional-tool-result:
+  en: 7877631ca859b191
+  zh: fb6f2aa33f70b82c
+/webot-tool-call-timeout-policy/model-experience/conditional-tool-result/what-the-model-sees:
+  en: 1fd9832261036f56
+  zh: 245b04969f3bc26d
+/webot-tool-call-timeout-policy/model-experience/conditional-tool-result/token-effect:
+  en: 063d0485b8631d04
+  zh: 13c1a680cfa9f02b
+/webot-tool-call-timeout-policy/model-experience/conditional-tool-result/kv-cache-effect:
+  en: 2fbf2175168e8244
+  zh: f681f89596f500f5
+/webot-tool-call-timeout-policy/known-limitations-and-deferred-work:
+  en: 8b51b07b2fc6d1bc
+  zh: f65e3760a6ea5f2f
+/webot-tool-call-timeout-policy/known-limitations-and-deferred-work/dev-note:
+  en: 9fd6a64808dd69ea
+  zh: 04e015cb5fd35d19

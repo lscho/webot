@@ -1,0 +1,67 @@
+{
+  "name": "@webot/linear",
+  "description": "Linear plugin: Linear's hosted MCP server, authorized through the shared MCP manager",
+  "version": "0.2.3-alpha.2",
+  "icon": "./icon.svg",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/connector/linear"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./locale/*.json": "./locale/*.json",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "icon.svg",
+    "locale/*.json",
+    "docs",
+    "lib/index.js",
+    "cordis.patch.yml",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "webot": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "dependencies": {
+    "@webot/schemastery": "workspace:~"
+  },
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/client-ui-connector-account": "workspace:*",
+    "@webot/credentials": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/mcp-account": "workspace:*",
+    "@webot/mcp-manager": "workspace:*",
+    "@webot/mcp-resources": "workspace:*",
+    "@webot/scope": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/tool-testkit": "workspace:*"
+  }
+}

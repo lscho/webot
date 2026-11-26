@@ -1,0 +1,55 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/context/file-reference/README.md
+/:
+  en: 21c486a1839068f4
+  zh: 0333ad7c4f984794
+/webot-file-reference:
+  en: 0769a97398074680
+  zh: 05c5d75e4e0e1a92
+/webot-file-reference/summary:
+  en: e921275b3db96bcb
+  zh: 0b0bc5307c309922
+/webot-file-reference/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-file-reference/use-this-package:
+  en: e37b5d4bf0020063
+  zh: 2eb37494ea43228f
+/webot-file-reference/use-this-package/mention-grammar:
+  en: efbe0e9233f402a4
+  zh: e3ec7c6ae2335a41
+/webot-file-reference/use-this-package/getting-candidates:
+  en: 4dc2d6289f532225
+  zh: af06ce75299f23e5
+/webot-file-reference/use-this-package/pairing-with-a-provider:
+  en: 6774d818d228bc35
+  zh: 991c6989b9874820
+/webot-file-reference/understand-the-implementation:
+  en: 92049fb7a6c345c3
+  zh: 86efc4d17127f97f
+/webot-file-reference/understand-the-implementation/design-concept:
+  en: c90e85ca38499228
+  zh: 36488b53a2441858
+/webot-file-reference/understand-the-implementation/source-map:
+  en: ca79028d30496fde
+  zh: 58db2bd6a66db1f8
+/webot-file-reference/understand-the-implementation/main-flow:
+  en: fd65f309c940de96
+  zh: c1517e592d646d6c
+/webot-file-reference/further-exploration:
+  en: c3504e838c6b9402
+  zh: d76498c0d5497eac
+/webot-file-reference/model-experience:
+  en: ab69d93c10a1572c
+  zh: b63720b1e6182805
+/webot-file-reference/model-experience/kv-cache-effect:
+  en: 0aba47b2a2828b78
+  zh: 83a1af441dac3074
+/webot-file-reference/known-limitations-and-deferred-work:
+  en: cc83a00bd7d4ccc9
+  zh: 130ba16bb567db5a
+/webot-file-reference/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

@@ -1,0 +1,68 @@
+{
+  "name": "@webot/client-modules",
+  "description": "Client module system, dual-face: node half composes the __WEBOT_BOOT__ entry graph (incremental webot.client scan, bundle route, index tap, webPlugins service); browser half is the lazy-CJS module table the vendored cordis Loader consumes as its internal seam",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/client/modules"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "webot": {
+    "client": {
+      "platform": "web",
+      "inject": [],
+      "immediately": true
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/host-webserver": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/package-manifest": "workspace:*",
+    "@webot/client-store": "workspace:*",
+    "@webot/client-script-realm": "workspace:*",
+    "@webot/schemastery": "workspace:~",
+    "@webot/util-values": "workspace:*",
+    "@webot/client-config": "workspace:*",
+    "@webot/typert-protocol": "workspace:*"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~"
+  }
+}

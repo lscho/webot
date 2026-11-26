@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for 2026-09-01-v2-embedded-assistant-streams.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-01-v2-embedded-assistant-streams.md
+/agent-note-embed-assistant-streams-in-v2-attempt-settlements:
+  en: 42fe8c271a39cb72
+  zh: 9c70671bf9403df4
+/agent-note-embed-assistant-streams-in-v2-attempt-settlements/problem:
+  en: 9e95306554ecd1ca
+  zh: 40478697fbc94e33
+/agent-note-embed-assistant-streams-in-v2-attempt-settlements/decision:
+  en: 064f50c23f02c88b
+  zh: 313a69f806c9252e
+/agent-note-embed-assistant-streams-in-v2-attempt-settlements/decision/live-presentation-and-durable-replay:
+  en: 2cab60482b5801b4
+  zh: 0930f7ebc6861297
+/agent-note-embed-assistant-streams-in-v2-attempt-settlements/decision/released-v1-to-v2-migration:
+  en: 02f3c102c90df70f
+  zh: c4857b70de896e0b
+/agent-note-embed-assistant-streams-in-v2-attempt-settlements/verification:
+  en: 64b75fcbb0c3f819
+  zh: 6fe01443a7abec72
+/agent-note-embed-assistant-streams-in-v2-attempt-settlements/alternatives-considered:
+  en: 74cdc6838df6172e
+  zh: ebca79a08ff3ebe4
+/agent-note-embed-assistant-streams-in-v2-attempt-settlements/consequences:
+  en: fc745b93d5e92f50
+  zh: 4fa418c30e1968b4

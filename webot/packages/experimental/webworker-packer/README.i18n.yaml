@@ -1,0 +1,31 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/webworker-packer/README.md
+/:
+  en: 5bf871fc6ff3da7c
+  zh: eae970e01432a92a
+/webot-experimental-webworker-packer:
+  en: d5753fb4d02cda9f
+  zh: 9ba8734829e43554
+/webot-experimental-webworker-packer/summary:
+  en: 737819e51005cbda
+  zh: 3652ddd49434df5a
+/webot-experimental-webworker-packer/table-of-contents:
+  en: 4e53164159b5ce41
+  zh: 89582dc0294d0776
+/webot-experimental-webworker-packer/use-this-package:
+  en: 495c603b9488d2fe
+  zh: 5fd1ce8917773a10
+/webot-experimental-webworker-packer/model-experience:
+  en: e16b355530dadc1c
+  zh: 8488e03b253b7b33
+/webot-experimental-webworker-packer/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: 64715dc7e6d02f71
+/webot-experimental-webworker-packer/known-limitations-and-deferred-work:
+  en: 3bc7dceaf7f22b23
+  zh: b506b5dbbea54a2c
+/webot-experimental-webworker-packer/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: e88aeb617ffb74ea

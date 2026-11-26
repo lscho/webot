@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/ssh/subprocess-ssh/README.md
+/:
+  en: 3e3b8e1b999fccbb
+  zh: 996257b8c3c219a8
+/webot-subprocess-ssh:
+  en: 8279134d8b71e2f5
+  zh: 22a5a5617aa717ea
+/webot-subprocess-ssh/summary:
+  en: 4c9546245a718fd1
+  zh: b66793b4bf5294bc
+/webot-subprocess-ssh/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 725b47765ee8f30b
+/webot-subprocess-ssh/use-this-package:
+  en: df4a8cddc4c13cb6
+  zh: 3e5793a203c77449
+/webot-subprocess-ssh/understand-the-implementation:
+  en: 5cb59ccf1073d392
+  zh: 174c710955022c23
+/webot-subprocess-ssh/further-exploration:
+  en: 0c1ebac3b71c814b
+  zh: 6b33d1864a373d32
+/webot-subprocess-ssh/model-experience:
+  en: 02267d26e71b847c
+  zh: 749305233e7f63e4
+/webot-subprocess-ssh/model-experience/kv-cache-effect:
+  en: 21f304c66e5ba98b
+  zh: 18185d5b164f8216
+/webot-subprocess-ssh/known-limitations-and-deferred-work:
+  en: 0aa40f28ee1eb6e1
+  zh: da785a9b66cdbed9
+/webot-subprocess-ssh/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 8ec3e73528ddb1a6

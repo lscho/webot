@@ -1,0 +1,46 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-sidebar-documentpreview/README.md
+/:
+  en: ef50065f5ff17aa1
+  zh: ee5d2b7986739fca
+/webot-client-ui-sidebar-documentpreview:
+  en: b278c14d791d7aa5
+  zh: 8e504cb91a5754a4
+/webot-client-ui-sidebar-documentpreview/summary:
+  en: a74c16667d0baada
+  zh: 4fd709ff9f98b84f
+/webot-client-ui-sidebar-documentpreview/table-of-contents:
+  en: 0dd8c3a22e28aacf
+  zh: c27c11bf4b5cceba
+/webot-client-ui-sidebar-documentpreview/what-it-registers:
+  en: b04c64c9212973b3
+  zh: b889d562a5cae4db
+/webot-client-ui-sidebar-documentpreview/addresses:
+  en: 78d528413631ff1e
+  zh: 1bdd0c89d440e33a
+/webot-client-ui-sidebar-documentpreview/how-it-reads:
+  en: 8dc10d5a313107d8
+  zh: edaf72f78500bd01
+/webot-client-ui-sidebar-documentpreview/excel-preview:
+  en: 868a70d36eef05e7
+  zh: b61e3a4f0e105a9d
+/webot-client-ui-sidebar-documentpreview/office-preview:
+  en: 0f193754e7be7527
+  zh: bdb135de4c212e9d
+/webot-client-ui-sidebar-documentpreview/navigation:
+  en: f01665df43ddc10a
+  zh: 631e21887a65699b
+/webot-client-ui-sidebar-documentpreview/model-experience:
+  en: ca1deb99d0e44755
+  zh: f285fc56cee669ec
+/webot-client-ui-sidebar-documentpreview/model-experience/kv-cache-effect:
+  en: 7edb4c0bb5f13847
+  zh: ae5d0bbebe4aa563
+/webot-client-ui-sidebar-documentpreview/known-limitations-and-deferred-work:
+  en: 7dc61736a10693c2
+  zh: 31356b4bf65d707a
+/webot-client-ui-sidebar-documentpreview/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: e88aeb617ffb74ea

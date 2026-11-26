@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for jobs.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/subsystems/jobs.md
+/background-job-runtime:
+  en: 8b695cafcfa6c682
+  zh: 3a2737ed2a99980e
+/background-job-runtime/ids-and-status:
+  en: 83e244cdb81eed85
+  zh: 275a3a3cd9bc2d1e
+/background-job-runtime/session-lifecycle-records:
+  en: 5fb99886e0ab2718
+  zh: bdea51368c935895
+/background-job-runtime/producer-contract:
+  en: d79e83488da03371
+  zh: 388382a76d41ba21
+/background-job-runtime/the-output-ring:
+  en: ec874629899d96cf
+  zh: b8d809ba0ff23fef
+/background-job-runtime/consumer-views:
+  en: 8923d586da35964e
+  zh: 85437e407856cd5f
+/background-job-runtime/events:
+  en: 413216510fce678e
+  zh: 18efe733a0b35d0c
+/background-job-runtime/service-behavior:
+  en: d73b67a6fd9988e0
+  zh: 6e8994ae17015d8f

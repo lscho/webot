@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.2-rc.1/webot-doc-skill/guide.md
+/:
+  en: a07dbacb4e1d5d37
+  zh: dd088b3b4c936a3f
+/webot-doc-replaces-the-creator-mode-skills:
+  en: 7c8a8543f38f1087
+  zh: 7327205e987c2da0
+/webot-doc-replaces-the-creator-mode-skills/change:
+  en: b54d2f24bd41ce3d
+  zh: 055ff575f291e896
+/webot-doc-replaces-the-creator-mode-skills/migration:
+  en: b844f574c87dfbbb
+  zh: 9b2fcae1e0d96f57

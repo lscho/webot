@@ -1,0 +1,58 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/bundle/base/README.md
+/:
+  en: c83438785763aba4
+  zh: c275fa513c003d3d
+/webot-base:
+  en: e4249f63e0c5ba5e
+  zh: c9c9ce6dbe736d17
+/webot-base/summary:
+  en: f44d54684dd8d8d2
+  zh: ba5ab5d2719b31bd
+/webot-base/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-base/use-this-package:
+  en: 90fe81dd34e23a77
+  zh: 8baaefd9d7d491bf
+/webot-base/use-this-package/a-minimal-custom-profile:
+  en: dc1ba83d8eae990c
+  zh: c889282b96530824
+/webot-base/use-this-package/what-you-get:
+  en: 5055862f7829b238
+  zh: 690424eab459125b
+/webot-base/use-this-package/shell-tools-per-platform:
+  en: 2dce12f82d6ee955
+  zh: d4599eb899a3cd88
+/webot-base/use-this-package/changing-the-defaults:
+  en: 96a55abd5f7007dd
+  zh: d94f020708c38a17
+/webot-base/understand-the-implementation:
+  en: 094cfca8e26a0042
+  zh: de435e3e38420c01
+/webot-base/understand-the-implementation/composition-mechanics:
+  en: fd37bc66e39ac5e7
+  zh: 1a039afb8bf2d517
+/webot-base/understand-the-implementation/platform-gating:
+  en: 071bd7893b78ca40
+  zh: f9a4c5519be729a3
+/webot-base/understand-the-implementation/source-map:
+  en: a8efda71d444155e
+  zh: c8221593709fbb99
+/webot-base/further-exploration:
+  en: baa5e8d1a4a797f6
+  zh: 6d71b9b987f15b8b
+/webot-base/model-experience:
+  en: f6c4d2609b5f4bb6
+  zh: 869a9565a133fb01
+/webot-base/model-experience/kv-cache-effect:
+  en: e6e907c99df7cd0a
+  zh: f19f2f84a5f95177
+/webot-base/known-limitations-and-deferred-work:
+  en: 6af66a31a7be89dd
+  zh: 906380757ed4c986
+/webot-base/known-limitations-and-deferred-work/dev-note:
+  en: ca037cb236aa841a
+  zh: e06f3899be43b572

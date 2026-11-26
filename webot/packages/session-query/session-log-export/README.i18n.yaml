@@ -1,0 +1,82 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/session-query/session-log-export/README.md
+/:
+  en: 2ed4e25828621cc5
+  zh: e9aa38b58d716093
+/webot-session-log-export:
+  en: 17e46707323c6f74
+  zh: c5989807322f2f4a
+/webot-session-log-export/summary:
+  en: e83918e7f141e061
+  zh: d98ac7637aa3771b
+/webot-session-log-export/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-session-log-export/use-this-package:
+  en: 7ccf2033879da75e
+  zh: 88ed9a0393acc5d4
+/webot-session-log-export/use-this-package/copy-session-as-markdown:
+  en: a4b27e789f14a85a
+  zh: 205bd9a4cc74926d
+/webot-session-log-export/use-this-package/when-to-choose-it:
+  en: 4011f686afd24f09
+  zh: 2710b9995c80ba1f
+/webot-session-log-export/use-this-package/backend-conversion:
+  en: 252bc78a7850557a
+  zh: e695658a94c8c2bf
+/webot-session-log-export/use-this-package/composition:
+  en: 253893b5a8ec4a69
+  zh: aead0f208b42ab4f
+/webot-session-log-export/use-this-package/configuration:
+  en: 377a0d8860c46f63
+  zh: 9eb7698f813b2fa3
+/webot-session-log-export/use-this-package/command-contract:
+  en: 26329688b9a924a7
+  zh: 94e21c10fdcfc1ac
+/webot-session-log-export/use-this-package/what-to-expect:
+  en: 737aadb8946182da
+  zh: 1e4a1c16b6f8b18a
+/webot-session-log-export/use-this-package/failures:
+  en: 355facfc072eb15d
+  zh: bd7686d16d933eae
+/webot-session-log-export/understand-the-implementation:
+  en: 7cb82a6851405f95
+  zh: b8c525170d19dc6c
+/webot-session-log-export/understand-the-implementation/design-split:
+  en: a1a931677dabc1aa
+  zh: d4bd10bde23c14e9
+/webot-session-log-export/understand-the-implementation/download-flow:
+  en: 00002fe0448b1654
+  zh: 9d8f88e42d88fd15
+/webot-session-log-export/understand-the-implementation/markdown-copy-flow:
+  en: d4e02b56ffb8ee8a
+  zh: 0a329039788a13ee
+/webot-session-log-export/further-exploration:
+  en: f9c60df6fede2078
+  zh: 4bc20abf6d1b6ac5
+/webot-session-log-export/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-session-log-export/model-experience/human-export-and-copy-controls:
+  en: fc738fb50c699115
+  zh: d9184c11b904d36c
+/webot-session-log-export/model-experience/human-export-and-copy-controls/what-the-model-sees:
+  en: e7784b93213942e5
+  zh: 598c2ce6af076d2f
+/webot-session-log-export/model-experience/human-export-and-copy-controls/token-effect:
+  en: 312b2def8b2cd7d4
+  zh: 9af5e3a7cd12ce65
+/webot-session-log-export/model-experience/human-export-and-copy-controls/kv-cache-effect:
+  en: 61e7dbf79010d071
+  zh: 29294355598c0476
+/webot-session-log-export/known-limitations-and-deferred-work:
+  en: 961c206403204080
+  zh: c0cea2c965cc0b1b
+/webot-session-log-export/known-limitations-and-deferred-work/dev-note:
+  en: 4ee4d24c26c127bf
+  zh: 1facdfbfa3ccefbc
+/webot-session-log-export/known-limitations-and-deferred-work/dev-note/future-export-destinations-beyond-the-browser:
+  en: 820a5a5f2c5471cd
+  zh: 59d5852372a1f3ed

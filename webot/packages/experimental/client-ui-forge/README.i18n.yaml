@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/client-ui-forge/README.md
+/:
+  en: 27cf01b13f177106
+  zh: c4b56ad7dfe7b1c7
+/webot-experimental-client-ui-forge:
+  en: 5b3da103762b727e
+  zh: 2a376c53c952982d
+/webot-experimental-client-ui-forge/summary:
+  en: 61eeebd343f6774d
+  zh: cbe72533d0fd3d85
+/webot-experimental-client-ui-forge/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 2f8a621b991260a1
+/webot-experimental-client-ui-forge/use-this-package:
+  en: 83600e31fa4aab24
+  zh: ac8babdb4268b587
+/webot-experimental-client-ui-forge/understand-the-implementation:
+  en: d3bf84cd106f88a2
+  zh: d6b1b5afcfe043e3
+/webot-experimental-client-ui-forge/further-exploration:
+  en: d9fd56e98ccce7e5
+  zh: 721c2c070ea21575
+/webot-experimental-client-ui-forge/model-experience:
+  en: d21542c731f0cdde
+  zh: b70704b82d60f14d
+/webot-experimental-client-ui-forge/model-experience/kv-cache-effect:
+  en: c1b5bfb0e5a1801e
+  zh: 2bbe1a2845aa5d20
+/webot-experimental-client-ui-forge/known-limitations-and-deferred-work:
+  en: 798036c4c098ab20
+  zh: e5594e734d6b94d1
+/webot-experimental-client-ui-forge/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

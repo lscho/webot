@@ -1,0 +1,94 @@
+{
+  "name": "@webot/sdk-jsonrpc-server",
+  "description": "Stdio JSON-RPC server plugin for out-of-process Webot SDK clients",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/sdk/server"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/schemastery": "workspace:~"
+  },
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/attachment": "workspace:*",
+    "@webot/commands": "workspace:*",
+    "@webot/goal": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/llm-deepseek-api-key": "workspace:*",
+    "@webot/permission-presets": "workspace:*",
+    "@webot/schedule": "workspace:*",
+    "@webot/scope": "workspace:*",
+    "@webot/sdk-protocol": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/subagent": "workspace:*",
+    "@webot/user-approval": "workspace:*",
+    "@webot/user-questions": "workspace:*",
+    "@webot/util-time": "workspace:*",
+    "@webot/working-directory": "workspace:*",
+    "@webot/deepseek-auth": "workspace:*"
+  },
+  "devDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/agent-loop": "workspace:*",
+    "@webot/agent-loop-testkit": "workspace:*",
+    "@webot/attachment": "workspace:*",
+    "@webot/command-compact": "workspace:*",
+    "@webot/command-goal": "workspace:*",
+    "@webot/commands": "workspace:*",
+    "@webot/compaction-basic": "workspace:*",
+    "@webot/fs": "workspace:*",
+    "@webot/goal": "workspace:*",
+    "@webot/goal-round-driver": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/llm-deepseek-api-key": "workspace:*",
+    "@webot/permission-presets": "workspace:*",
+    "@webot/plan-mode": "workspace:*",
+    "@webot/sandbox-policy": "workspace:*",
+    "@webot/schedule": "workspace:*",
+    "@webot/scope": "workspace:*",
+    "@webot/sdk-protocol": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-persistence-jsonl": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/shell": "workspace:*",
+    "@webot/subagent": "workspace:*",
+    "@webot/token-meter": "workspace:*",
+    "@webot/tool-goal": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/user-approval": "workspace:*",
+    "@webot/user-questions": "workspace:*",
+    "@webot/util-time": "workspace:*",
+    "@webot/working-directory": "workspace:*",
+    "@webot/deepseek-auth": "workspace:*"
+  }
+}

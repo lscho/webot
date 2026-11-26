@@ -1,0 +1,89 @@
+{
+  "name": "@webot/client-ui-settings-account",
+  "description": "Manage DeepSeek login and open Platform billing pages",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/client/ui-settings-account"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./assets/*": "./lib/assets/*",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "webot": {
+    "client": {
+      "inject": [
+        "@webot/api-remotes",
+        "@webot/client-locale",
+        "@webot/client-ui-chat",
+        "@webot/client-ui-layout",
+        "@webot/client-ui-settings",
+        "@webot/client-ui-theme"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/api-remote-access": "workspace:*",
+    "@webot/api-remotes": "workspace:*",
+    "@webot/client-locale": "workspace:*",
+    "@webot/client-store": "workspace:*",
+    "@webot/client-test-runtime": "workspace:*",
+    "@webot/client-ui-chat": "workspace:*",
+    "@webot/client-ui-layout": "workspace:*",
+    "@webot/client-ui-primitives": "workspace:*",
+    "@webot/client-ui-renderer": "workspace:*",
+    "@webot/client-ui-settings": "workspace:*",
+    "@webot/client-ui-slots": "workspace:*",
+    "@webot/client-ui-theme": "workspace:*",
+    "@webot/deepseek-account": "workspace:*",
+    "@webot/settings": "workspace:*",
+    "@testing-library/react": "^16.3.3",
+    "@types/big.js": "^6.2.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "@webot/client-ui-settings-models": "workspace:*",
+    "@webot/host-webserver": "workspace:*",
+    "big.js": "^7.0.1",
+    "@webot/client-product-analytics": "workspace:*"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/assets",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "dependencies": {
+    "@webot/schemastery": "workspace:~"
+  }
+}

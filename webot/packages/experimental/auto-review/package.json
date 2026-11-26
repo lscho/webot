@@ -1,0 +1,94 @@
+{
+  "name": "@webot/experimental-auto-review",
+  "description": "Per-tool LLM authorization review for the Webot Auto permission preset",
+  "version": "0.2.3-alpha.2",
+  "icon": "./icon.svg",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/experimental/auto-review"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./locale/*.json": "./locale/*.json",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "icon.svg",
+    "locale/*.json",
+    "docs",
+    "lib/index.js",
+    "cordis.patch.yml",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@webot/agent": "workspace:*",
+    "@webot/agent-instructions": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/permission-presets": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/working-directory": "workspace:*"
+  },
+  "dependencies": {
+    "@webot/util-values": "workspace:*"
+  },
+  "devDependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/agent": "workspace:*",
+    "@webot/agent-instructions": "workspace:*",
+    "@webot/agent-loop": "workspace:*",
+    "@webot/agent-loop-testkit": "workspace:*",
+    "@webot/bash-sandbox": "workspace:*",
+    "@webot/compaction": "workspace:*",
+    "@webot/fs-local": "workspace:*",
+    "@webot/fs-observation-policy": "workspace:*",
+    "@webot/fs-sandbox": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/llm-deepseek": "workspace:*",
+    "@webot/llm-deepseek-api-key": "workspace:*",
+    "@webot/permission-presets": "workspace:*",
+    "@webot/ptc-runtime-node": "workspace:*",
+    "@webot/sandbox": "workspace:*",
+    "@webot/sandbox-policy": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/shell": "workspace:*",
+    "@webot/shell-env": "workspace:*",
+    "@webot/subagent": "workspace:*",
+    "@webot/subprocess-local": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/tool-bash": "workspace:*",
+    "@webot/tool-executor-native": "workspace:*",
+    "@webot/tool-executor-ptc": "workspace:*",
+    "@webot/tool-fs": "workspace:*",
+    "@webot/tool-subagent": "workspace:*",
+    "@webot/tool-testkit": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/user-approval": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/working-directory": "workspace:*",
+    "@webot/deepseek-auth": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "webot": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

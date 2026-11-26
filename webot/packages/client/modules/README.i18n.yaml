@@ -1,0 +1,82 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/modules/README.md
+/:
+  en: 97d39db1617684ea
+  zh: de11ba354583a044
+/webot-client-modules:
+  en: d65d1a597bed29c5
+  zh: d4dc114cf46ef39e
+/webot-client-modules/summary:
+  en: 5140ec26cf7cc06a
+  zh: 6c6c269752da26c5
+/webot-client-modules/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-client-modules/use-this-package:
+  en: d21a6d678e76940a
+  zh: 65a04e8322bc6099
+/webot-client-modules/use-this-package/declaring-a-client-plugin:
+  en: 8ffb6b416a3584c8
+  zh: 82bbdd1f5236da9d
+/webot-client-modules/use-this-package/package-assets:
+  en: bc77e9c5d74134b0
+  zh: cd99a246d43472ea
+/webot-client-modules/use-this-package/what-the-browser-loads:
+  en: 1383d68472b3c057
+  zh: 94dd7d9abbdbccf3
+/webot-client-modules/use-this-package/live-plugin-composition:
+  en: 09ed5277078f44ee
+  zh: 3643210476149b2a
+/webot-client-modules/use-this-package/synced-plugin-configuration:
+  en: 793388a6b878f405
+  zh: 4bc7b8fda9cf5e4c
+/webot-client-modules/use-this-package/host-release-changes:
+  en: 5c0aa6f1d8df8e1c
+  zh: 34005131c9bdce3b
+/webot-client-modules/use-this-package/sharing-modules:
+  en: 79fa47369140bd1d
+  zh: 8f401a5ce9010931
+/webot-client-modules/use-this-package/build-requirements:
+  en: b6a4d3b901c89efe
+  zh: 615b5f3eec41f281
+/webot-client-modules/understand-the-implementation:
+  en: 7ab11d2c2bdc6eaa
+  zh: 54c3c9091cf59711
+/webot-client-modules/understand-the-implementation/design-concept:
+  en: d5626525f5c8301e
+  zh: e08faceb473843ca
+/webot-client-modules/understand-the-implementation/lazy-cjs-model:
+  en: 5f114a69af7c4629
+  zh: 1c97c87aeda33d60
+/webot-client-modules/understand-the-implementation/main-execution-environment:
+  en: 54ad743fc787d1a9
+  zh: 172e513a82e3422f
+/webot-client-modules/understand-the-implementation/incremental-composition:
+  en: fbe5284ee7488c3f
+  zh: 5daa5bf267250913
+/webot-client-modules/understand-the-implementation/boot-manifest-injection:
+  en: 253d9f265cd83ed0
+  zh: 9d0f8df84d9d3ac9
+/webot-client-modules/understand-the-implementation/entry-ownership:
+  en: a0d8dbb15e079ec0
+  zh: 7d215cb85fa8b2c7
+/webot-client-modules/understand-the-implementation/source-map:
+  en: 7198096391f0696b
+  zh: 5cd1d7977a43d111
+/webot-client-modules/further-exploration:
+  en: 71da5784880c46da
+  zh: c4cc573504066e15
+/webot-client-modules/model-experience:
+  en: abb2fc0416e1482c
+  zh: 0e8a913d424a0c28
+/webot-client-modules/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: de54f3467ef3b9be
+/webot-client-modules/known-limitations-and-deferred-work:
+  en: 348317b749d7998f
+  zh: f4f465bb6f517474
+/webot-client-modules/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

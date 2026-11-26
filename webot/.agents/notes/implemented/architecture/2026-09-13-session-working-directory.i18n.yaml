@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-09-13-session-working-directory.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-13-session-working-directory.md
+/agent-note-session-working-directory:
+  en: 0a45ca5d8875a422
+  zh: 38cfde1d03fa3981
+/agent-note-session-working-directory/problem:
+  en: 31fba384d90ce7d2
+  zh: f8b814868f3280c3
+/agent-note-session-working-directory/decision:
+  en: 06f327aad8ab0c30
+  zh: eb7a650eb6d3f3d2
+/agent-note-session-working-directory/alternatives-considered:
+  en: f0995feb9b6bcce8
+  zh: 97417085fd17f70f
+/agent-note-session-working-directory/consequences:
+  en: 08a95443de004809
+  zh: 0176815998e1d732

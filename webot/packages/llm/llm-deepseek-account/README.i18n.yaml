@@ -1,0 +1,46 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/llm/llm-deepseek-account/README.md
+/:
+  en: fc1ff226d5dca691
+  zh: 770a99ef368c4767
+/webot-llm-deepseek-account:
+  en: 5e459a49fb316f49
+  zh: 8d199c66016b6802
+/webot-llm-deepseek-account/summary:
+  en: 7d7badd1cc98d470
+  zh: 7e14f9a5fcb18c3a
+/webot-llm-deepseek-account/table-of-contents:
+  en: 23386452a66b2fbd
+  zh: 4cf93c4bf17b3da2
+/webot-llm-deepseek-account/use-this-package:
+  en: 47a7f17950a7fa2e
+  zh: c4161d96946f9d27
+/webot-llm-deepseek-account/understand-the-implementation:
+  en: e5f7aaa2c2598df2
+  zh: 5769395c8dd8355a
+/webot-llm-deepseek-account/further-exploration:
+  en: add363fec3707da3
+  zh: c1f4e2ae74e5eef4
+/webot-llm-deepseek-account/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-llm-deepseek-account/model-experience/authenticated-model-requests:
+  en: 5cf024f0d3370159
+  zh: ed480db8f348a42f
+/webot-llm-deepseek-account/model-experience/authenticated-model-requests/what-the-model-sees:
+  en: bd62360e6e6965ab
+  zh: 519626fc34672187
+/webot-llm-deepseek-account/model-experience/authenticated-model-requests/token-effect:
+  en: b0f531baf29daf52
+  zh: c89837e35981c318
+/webot-llm-deepseek-account/model-experience/authenticated-model-requests/kv-cache-effect:
+  en: 2ecaa7bbbdd638e9
+  zh: bb067520885d877b
+/webot-llm-deepseek-account/known-limitations-and-deferred-work:
+  en: abf049d0c4c84f80
+  zh: add1d6f237ca83ef
+/webot-llm-deepseek-account/known-limitations-and-deferred-work/dev-note:
+  en: 0525041e573e96b6
+  zh: b05ed8d852498e6b

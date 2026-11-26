@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.2-rc.1/forge-pinned-diff/guide.md
+/:
+  en: ad1c3c4e42227656
+  zh: 286eac73122ddbef
+/forge-diffs-read-one-head-commit:
+  en: 1160a8efdc061b4d
+  zh: b4c59fa13fd4425f
+/forge-diffs-read-one-head-commit/change:
+  en: 6c8c304481266107
+  zh: 9c35ab4b2fce82a7
+/forge-diffs-read-one-head-commit/migration:
+  en: 147b16ca7c30624c
+  zh: ce246be22d7c378a

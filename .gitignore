@@ -1,0 +1,14 @@
+# macOS & logs
+.DS_Store
+*.log
+
+# Local runtime dependencies, compiled binaries, and debug harnesses
+.pnpm-store/
+bin/
+helper/
+probe/
+rebrand-backup-20261126/
+
+# Local release outputs
+release-artifacts/
+release-manifest/

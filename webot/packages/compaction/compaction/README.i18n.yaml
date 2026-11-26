@@ -1,0 +1,85 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/compaction/compaction/README.md
+/:
+  en: 5c47c9629036f119
+  zh: 7730d7468a38b38d
+/webot-compaction:
+  en: c0ca710b42583793
+  zh: f051650833865323
+/webot-compaction/summary:
+  en: 713e98779f32410f
+  zh: 7aa12a80bd5298c1
+/webot-compaction/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-compaction/use-this-package:
+  en: 7d1dad97626dbd2e
+  zh: 075fef4e1844ad12
+/webot-compaction/use-this-package/when-to-choose-it:
+  en: dc42ad43bb7e9082
+  zh: 05ac342f9a793a4b
+/webot-compaction/use-this-package/what-condensation-looks-like:
+  en: 0abbee3a3b929a90
+  zh: 334736dffe93488d
+/webot-compaction/use-this-package/turning-condensation-on:
+  en: c90b31262f8954cb
+  zh: d7b407a13aeaeffb
+/webot-compaction/use-this-package/implementing-a-backend:
+  en: 8f2b0797de0f2478
+  zh: 790e41f7619d1b5c
+/webot-compaction/use-this-package/recognizing-condensed-history:
+  en: 35502487f2850f05
+  zh: 333d2b86cc1d6eb0
+/webot-compaction/understand-the-implementation:
+  en: 321c3dc665ea03ff
+  zh: f0fa408cde7b0454
+/webot-compaction/understand-the-implementation/design-philosophy:
+  en: 4700dce3f2ecaf3a
+  zh: 4c071f5b36a6d173
+/webot-compaction/understand-the-implementation/service-api:
+  en: df7b39ec4b56cce0
+  zh: c5973b98794e6a0c
+/webot-compaction/understand-the-implementation/manual-failure-taxonomy:
+  en: cbd611ff56323012
+  zh: dfdf1fbcfeff205c
+/webot-compaction/understand-the-implementation/tool-pairing-boundaries:
+  en: 15dad68a04d6c86b
+  zh: 3b95acf1b7e503bf
+/webot-compaction/understand-the-implementation/the-surface-contract:
+  en: 16602ddb76452375
+  zh: 3e79fdc3d0b7fe41
+/webot-compaction/understand-the-implementation/source-map:
+  en: 076448ecc9911baf
+  zh: 1b671f96fb217d5e
+/webot-compaction/understand-the-implementation/locking-and-serialization:
+  en: 68caa51bed28bada
+  zh: 3f8261f9dcba95ed
+/webot-compaction/understand-the-implementation/events:
+  en: ea79bb1304670f52
+  zh: d515ef1269ade1a1
+/webot-compaction/further-exploration:
+  en: ee3871783583a2fd
+  zh: da1799184f9337ad
+/webot-compaction/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-compaction/model-experience/conversation-history-when-a-backend-is-invoked:
+  en: 94de97ed1e85db85
+  zh: c8e37d8050609e63
+/webot-compaction/model-experience/conversation-history-when-a-backend-is-invoked/what-the-model-sees:
+  en: a9b01787258ddeed
+  zh: ffab47444b0c0e6a
+/webot-compaction/model-experience/conversation-history-when-a-backend-is-invoked/token-effect:
+  en: be91f4a4bbb9338b
+  zh: 2b5de31d4d7caff1
+/webot-compaction/model-experience/conversation-history-when-a-backend-is-invoked/kv-cache-effect:
+  en: 40ba838a2309c44a
+  zh: c609fc1587a0d666
+/webot-compaction/known-limitations-and-deferred-work:
+  en: fc4c3c601aa8602b
+  zh: f3b83a3529ac3bd4
+/webot-compaction/known-limitations-and-deferred-work/dev-note:
+  en: 98c4b3642dafbadd
+  zh: 0733519dfdf5ca49

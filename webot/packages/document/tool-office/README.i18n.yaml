@@ -1,0 +1,46 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/document/tool-office/README.md
+/:
+  en: 2ec7e66cd18356df
+  zh: 4862555b5a4c9f51
+/webot-tool-office:
+  en: 8f08f46326e0d340
+  zh: 88865709fcdbd9d5
+/webot-tool-office/summary:
+  en: e74f50cd7e13fad9
+  zh: f234831ae934f60a
+/webot-tool-office/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-tool-office/use-this-package:
+  en: b50cb74cb7ad56f7
+  zh: 03b10a30daa85d7c
+/webot-tool-office/understand-the-implementation:
+  en: 05a32b4fde4d8c21
+  zh: f6ce05a11f5ccb6d
+/webot-tool-office/further-exploration:
+  en: ff39d006e596b04e
+  zh: 4dc4584230edf642
+/webot-tool-office/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-tool-office/model-experience/office-render-office-convert-office-recalculate:
+  en: 3bc9eb9e036e6224
+  zh: 3bc9eb9e036e6224
+/webot-tool-office/model-experience/office-render-office-convert-office-recalculate/what-the-model-sees:
+  en: 187b9047c8cdb773
+  zh: bf0e065be290f7df
+/webot-tool-office/model-experience/office-render-office-convert-office-recalculate/token-effect:
+  en: b8d5d8c33c7563d4
+  zh: 5b6cb183b690bdba
+/webot-tool-office/model-experience/office-render-office-convert-office-recalculate/kv-cache-effect:
+  en: c4e3595dab58a800
+  zh: 65f7fcf46b1e3130
+/webot-tool-office/known-limitations-and-deferred-work:
+  en: f137f887f206700e
+  zh: 0f554eedc4e52aa1
+/webot-tool-office/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: e88aeb617ffb74ea

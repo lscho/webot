@@ -1,0 +1,3 @@
+- insert:
+    - id: auto-review
+      name: '@webot/experimental-auto-review'

@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for architecture.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/architecture.md
+/webot-architecture:
+  en: 5419c66d285c50ca
+  zh: ee1a8d47d31e813d
+/webot-architecture/cordis:
+  en: 6cb0295fa33e106c
+  zh: c5b4e2331d84a8f5
+/webot-architecture/profiles-and-bundles:
+  en: fb3011fd19f92f16
+  zh: 2673d59bbc92aabd
+/webot-architecture/application-launch:
+  en: bc7ebda819d8ac43
+  zh: 6277e821e70150e0
+/webot-architecture/desktop-application:
+  en: a6672a5ba0124561
+  zh: 82d0cdb51ecaa513
+/webot-architecture/core-packages:
+  en: e0f8bd38558143b1
+  zh: b3077542b5eea98d
+/webot-architecture/events:
+  en: 93934e58b235ff9d
+  zh: aff6fe228596cc20
+/webot-architecture/turn-flow:
+  en: 13e1dd45fcf1ea6f
+  zh: cb545be7f1d1d82c
+/webot-architecture/session-log:
+  en: e5dbe7e6a325710a
+  zh: 04fe0c145330e891
+/webot-architecture/capability-seams:
+  en: 41ce9c97d620c448
+  zh: 650455c83d669255
+/webot-architecture/where-new-behavior-goes:
+  en: ae4df1ace54069fe
+  zh: e13ceec90cef8b14

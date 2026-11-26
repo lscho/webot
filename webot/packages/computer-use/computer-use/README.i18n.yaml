@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/computer-use/computer-use/README.md
+/:
+  en: 5c5d7b5f1329ac1b
+  zh: b68d332df957109f
+/webot-computer-use:
+  en: 6aa0a4851748dfc3
+  zh: aa73f95ad4e6ee46
+/webot-computer-use/summary:
+  en: b9d142960827ab2d
+  zh: 98d0eefaba998e02
+/webot-computer-use/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 405b30feaf48c087
+/webot-computer-use/use-this-package:
+  en: 6f820f8bd8879f0f
+  zh: d14b7b670d166c99
+/webot-computer-use/understand-the-implementation:
+  en: 181679887837591a
+  zh: cc2e96766ce0aa63
+/webot-computer-use/further-exploration:
+  en: 6c918b159bc134fd
+  zh: 7bb5d1473c58355b
+/webot-computer-use/model-experience:
+  en: 8780c250dfaefaaa
+  zh: 1c4b3598a131fb65
+/webot-computer-use/model-experience/kv-cache-effect:
+  en: 0cc866a67a19d08b
+  zh: e1c3bb5ee2fed596
+/webot-computer-use/known-limitations-and-deferred-work:
+  en: b172dd96956e9e64
+  zh: 9b5e4156e1a5d86a
+/webot-computer-use/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 6c5f9788c6536776

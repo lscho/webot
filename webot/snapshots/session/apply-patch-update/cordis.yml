@@ -1,0 +1,80 @@
+# Minimal live counterpart for the apply-patch snapshot composition.
+- id: llm-deepseek
+  name: '@webot/llm-deepseek-api-key'
+  config:
+    models:
+      - id: deepseek-v4-pro
+
+- id: subprocess
+  name: '@webot/subprocess-local'
+
+- id: agent-default-model
+  name: '@webot/agent-default-model'
+  config:
+    provider: deepseek-official
+    model: deepseek-v4-pro
+
+- id: session-persistence-jsonl
+  name: '@webot/session-persistence-jsonl'
+  config:
+    root: !!js webotHomePath('sessions')
+    compression: !!js 'process.env.WEBOT_SNAPSHOT === undefined ? ''zstd'' : ''none'''
+
+- id: agent-instructions
+  name: '@webot/agent-instructions'
+  disabled: true
+
+- id: system-prompt
+  name: '@webot/system-prompt'
+  config:
+    personaPrefix: You are a concise snapshot agent.
+
+- id: tool-jobs
+  name: '@webot/tool-jobs'
+  disabled: true
+
+- id: goal
+  name: '@webot/goal'
+  disabled: true
+
+- id: goal-round-driver
+  name: '@webot/goal-round-driver'
+  disabled: true
+
+- id: command-goal
+  name: '@webot/command-goal'
+  disabled: true
+
+- id: tool-goal
+  name: '@webot/tool-goal'
+  disabled: true
+
+- id: skill
+  name: '@webot/skill'
+  disabled: true
+
+- id: skill-filesystem
+  name: '@webot/skill-filesystem'
+  disabled: true
+
+- id: tool-skill
+  name: '@webot/tool-skill'
+  disabled: true
+
+- id: upstream-skills
+  name: '@webot/upstream-skills'
+  disabled: true
+
+- id: tool-fs
+
+- id: spill-local
+  name: '@webot/spill-local'
+  config:
+    root: !!js process.env.WEBOT_SNAPSHOT_SPILL_ROOT ?? './.spill'
+
+- insert:
+    - id: snapshot-spill-locators
+      name: ../../../scripts/snapshot-spill-locators.ts
+      config:
+        root: !!js process.env.WEBOT_SNAPSHOT_SPILL_ROOT
+        locatorRoot: !!js process.env.WEBOT_SNAPSHOT_SPILL_LOCATOR_ROOT

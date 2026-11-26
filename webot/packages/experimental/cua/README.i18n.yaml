@@ -1,0 +1,49 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/cua/README.md
+/:
+  en: ed2539c6d12f814a
+  zh: 55a6c9d7f0d21fb7
+/webot-cua:
+  en: 90e71d67bda7a732
+  zh: 4224602d0f20b274
+/webot-cua/summary:
+  en: 7d9662a3f14dddc4
+  zh: 526fb51ae76cb44a
+/webot-cua/table-of-contents:
+  en: 5db4d4fea25493b9
+  zh: 65ab64fc24eb0d09
+/webot-cua/use-this-package:
+  en: 6677d7ea15bb86b5
+  zh: 4430779970c06b0b
+/webot-cua/use-this-package/permission-controls:
+  en: b735a98b4216359c
+  zh: b2ba61db18cf81d5
+/webot-cua/understand-the-implementation:
+  en: b954ec4355e35b14
+  zh: c7f677bd2c2432ce
+/webot-cua/further-exploration:
+  en: f9f57c3ce6bddb39
+  zh: 0a95ea31d67e8c93
+/webot-cua/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-cua/model-experience/authorized-application-operations:
+  en: 0faf1e4d409d61aa
+  zh: 1866dd0b702f2a26
+/webot-cua/model-experience/authorized-application-operations/what-the-model-sees:
+  en: 127ba434e50315e1
+  zh: 6c097f7badc89172
+/webot-cua/model-experience/authorized-application-operations/token-effect:
+  en: b9b9827c0baf946d
+  zh: 137bf1a711bba968
+/webot-cua/model-experience/authorized-application-operations/kv-cache-effect:
+  en: 2d5df52dafa1d940
+  zh: 06e815759b9150c3
+/webot-cua/known-limitations-and-deferred-work:
+  en: 136d7e96320dfff1
+  zh: 8f898c625721f65d
+/webot-cua/known-limitations-and-deferred-work/dev-note:
+  en: 0a1253c6f7b5e8b9
+  zh: 9f56528562c7c914

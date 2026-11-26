@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling==1.32.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "webot-runtime-bin"
+version = "0.0.0.dev0"
+description = "Bundled webot CLI runtime for the Webot Python SDK"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "DeepSeek" }]
+
+[project.urls]
+Homepage = "https://github.com/webot/webot"
+Documentation = "https://github.com/webot/webot/blob/master/python/sdk-runtime/README.md"
+Issues = "https://github.com/webot/webot/issues"
+Source = "https://github.com/webot/webot"
+
+[project.scripts]
+webot = "webot_runtime:main"
+
+# Include the injected webot executable and sidecars; exclude the dev-only node closure.
+[tool.hatch.build]
+artifacts = [
+  "src/webot_runtime/runtime/webot-sdk-runtime-*",
+  "src/webot_runtime/runtime/webot-sdk-runtime-*/**",
+  "src/webot_runtime/runtime/linux-*/**",
+  "src/webot_runtime/runtime/macos-*/**",
+  "src/webot_runtime/runtime/win-*/**",
+]
+exclude = ["src/webot_runtime/runtime/node"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/webot_runtime"]
+# The release job uses Twine 6.2.0, which accepts core metadata through 2.4.
+core-metadata-version = "2.4"
+
+[tool.hatch.build.targets.wheel.hooks.custom]
+
+[tool.hatch.build.targets.sdist.hooks.custom]

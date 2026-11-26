@@ -1,0 +1,85 @@
+{
+  "name": "@webot/web-frontend",
+  "description": "Web application entry: vite build over the @webot/client-web shell library; dist/ served by apps/cli's webot web",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "apps/web"
+  },
+  "type": "module",
+  "exports": {
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!dist/preview.html",
+    "!dist/preview",
+    "src"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "watch": "vite build --watch --no-emptyOutDir",
+    "build:preview": "pnpm --filter @webot/experimental-webworker-runtime exec tsdown && pnpm --filter @webot/experimental-webworker-packer exec tsdown && vite build && webot-pack-vfs-image --out dist/preview/vfs-image.tar.gz",
+    "serve:preview": "http-server dist -a 0.0.0.0 -p 4173 -c-1",
+    "render:app-icons": "tsx scripts/render-app-icons.ts"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@webot/brand": "workspace:*",
+    "zod": "4.6.6",
+    "@tanstack/react-virtual": "3.14.10",
+    "@webot/cordis": "workspace:~",
+    "@webot/cordis-plugin-group": "workspace:~",
+    "@webot/client-modules": "workspace:*",
+    "@webot/client-store": "workspace:*",
+    "@webot/llm-mock-server": "workspace:*",
+    "@webot/client-test-runtime": "workspace:*",
+    "@webot/client-ui-deliverables": "workspace:*",
+    "@webot/client-ui-dockkit": "workspace:*",
+    "@webot/client-ui-primitives": "workspace:*",
+    "@webot/client-ui-slots": "workspace:*",
+    "@webot/client-web": "workspace:*",
+    "@webot/cmdline": "workspace:*",
+    "@webot/pwsh-local": "workspace:*",
+    "@webot/agent-team": "workspace:*",
+    "@webot/experimental-webworker-packer": "workspace:*",
+    "@webot/experimental-webworker-runtime": "workspace:*",
+    "@webot/remote-mock": "workspace:*",
+    "@webot/session-projection-cache": "workspace:*",
+    "@webot/tool-testkit": "workspace:*",
+    "@webot/util-values": "workspace:*",
+    "@types/node": "^22.20.1",
+    "@types/ws": "8.18.1",
+    "@vitejs/plugin-react": "^4.7.0",
+    "http-server": "^14.1.1",
+    "fflate": "^0.8.2",
+    "playwright": "^1.49.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "sharp": "0.35.5",
+    "typescript": "^6.0.3",
+    "vite": "^6.4.3",
+    "vitest": "^4.1.11",
+    "ws": "8.21.3",
+    "@webot/client-ui-theme": "workspace:*",
+    "@webot/launch-environment": "workspace:*",
+    "@webot/workspace-changes": "workspace:*",
+    "@webot/subprocess-local": "workspace:*",
+    "@webot/experimental-auto-review": "workspace:*",
+    "@webot/experimental-speech-to-text": "workspace:*",
+    "@webot/experimental-voice-input-bundle": "workspace:*",
+    "@webot/experimental-cot-translation-bundle": "workspace:*",
+    "@webot/experimental-worktree": "workspace:*",
+    "@webot/experimental-plugin-market-bundle": "workspace:*",
+    "@webot/experimental-forge-bundle": "workspace:*"
+  },
+  "dependencies": {
+    "@webot/message-quotes": "workspace:*"
+  }
+}

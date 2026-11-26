@@ -1,0 +1,11 @@
+- insert:
+    - id: cua-provider-registry
+      name: '@webot/computer-use'
+    - id: cua-macos
+      name: '@webot/cua-macos'
+      config:
+        agentPreset: false
+        helperPath: '/Users/lscho/www/webot/helper/Webot Computer Use Dev.app/Contents/MacOS/webot-cua-native'
+        screenshotTarget:
+          longEdge: 2560
+          maxBytes: 8388608

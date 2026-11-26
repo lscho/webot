@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/terminal-bundle/README.md
+/:
+  en: 62a9c0d52c672fc2
+  zh: ceb5f7141cd7e3b9
+/webot-experimental-terminal-bundle:
+  en: 8a30b2b6a6d04662
+  zh: 670e5c145dbc83a8
+/webot-experimental-terminal-bundle/summary:
+  en: c69cfb1e85888251
+  zh: cc5867016f56aadf
+/webot-experimental-terminal-bundle/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 988e839059414d27
+/webot-experimental-terminal-bundle/use-this-package:
+  en: 49e0332f90ed040d
+  zh: a43d153bf64cd184
+/webot-experimental-terminal-bundle/understand-the-implementation:
+  en: 6771b9b4711d58b8
+  zh: 1d65b3e63d0ae65a
+/webot-experimental-terminal-bundle/further-exploration:
+  en: 07b40bbe98972009
+  zh: 896a2461a99273c3
+/webot-experimental-terminal-bundle/model-experience:
+  en: 838ad81aebd64211
+  zh: efa1437ce0b483bf
+/webot-experimental-terminal-bundle/model-experience/kv-cache-effect:
+  en: 25f20eda0e696067
+  zh: 378c4a15a5704ba0
+/webot-experimental-terminal-bundle/known-limitations-and-deferred-work:
+  en: 3a507d9b0336a6f3
+  zh: 08d4e1bd8a781e02
+/webot-experimental-terminal-bundle/known-limitations-and-deferred-work/dev-note:
+  en: 279d01435256cd2a
+  zh: 83780964e5de2f54

@@ -1,0 +1,76 @@
+{
+  "name": "@webot/workspace-changes",
+  "description": "Per-turn workspace file changes recorded from git working-tree snapshots and whole-file captures, with per-file comparisons, for the Webot",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/deliverables/workspace-changes"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "license": "MIT",
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "dependencies": {
+    "@webot/schemastery": "workspace:~",
+    "diff": "^9.0.0"
+  },
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/fs": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/subprocess": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/working-directory": "workspace:*"
+  },
+  "devDependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/cordis-plugin-include": "workspace:~",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/agent-loop": "workspace:*",
+    "@webot/agent-loop-testkit": "workspace:*",
+    "@webot/fs": "workspace:*",
+    "@webot/fs-local": "workspace:*",
+    "@webot/fs-observation-policy": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/subprocess": "workspace:*",
+    "@webot/subprocess-local": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/tool-executor-native": "workspace:*",
+    "@webot/tool-fs": "workspace:*",
+    "@webot/tool-str-replace-editor": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/tool-testkit": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/working-directory": "workspace:*"
+  }
+}

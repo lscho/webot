@@ -1,0 +1,100 @@
+{
+  "name": "@webot/client-ui-deliverables",
+  "description": "Changed-files card with per-file comparison tabs, delivery cards, and clickable final-response file references for Web",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/client/ui-deliverables"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "webot": {
+    "client": {
+      "inject": [
+        "@webot/api-remotes",
+        "@webot/client-connection",
+        "@webot/client-locale",
+        "@webot/client-ui-chat",
+        "@webot/client-ui-conversation",
+        "@webot/client-ui-renderer",
+        "@webot/client-ui-sidebar-right",
+        "@webot/client-ui-tool",
+        "@webot/client-ui-settings",
+        "@webot/client-ui-context-menu"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/api-remotes": "workspace:*",
+    "@webot/client-connection": "workspace:*",
+    "@webot/client-locale": "workspace:*",
+    "@webot/client-store": "workspace:*",
+    "@webot/client-test-runtime": "workspace:*",
+    "@webot/client-ui-chat": "workspace:*",
+    "@webot/client-ui-conversation": "workspace:*",
+    "@webot/client-ui-dockkit": "workspace:*",
+    "@webot/client-ui-renderer": "workspace:*",
+    "@webot/client-ui-sidebar-right": "workspace:*",
+    "@webot/client-ui-slots": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "react": "^18.2.0",
+    "@webot/client-ui-primitives": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/session-query": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/client-ui-tool": "workspace:*",
+    "@webot/tool-present": "workspace:*",
+    "@webot/workspace-changes": "workspace:*",
+    "@webot/api-session-controller": "workspace:*",
+    "@webot/util-values": "workspace:*",
+    "@webot/util-workspace-path": "workspace:*",
+    "@webot/api-workspace-files": "workspace:*",
+    "@webot/fs": "workspace:*",
+    "@webot/fs-local": "workspace:*",
+    "@webot/agent": "workspace:*",
+    "@webot/sandbox-policy": "workspace:*",
+    "@webot/client-ui-settings": "workspace:*",
+    "@webot/client-ui-context-menu": "workspace:*"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "dependencies": {
+    "@webot/typert-protocol": "workspace:*"
+  }
+}

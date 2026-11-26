@@ -1,0 +1,70 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/deepseek-chat-import/README.md
+/:
+  en: 68134bddc70ca270
+  zh: 56bbe0a3794ad728
+/webot-deepseek-chat-import:
+  en: afb7bae75abd5420
+  zh: 776772a8489a4140
+/webot-deepseek-chat-import/summary:
+  en: aa9aa06cc78ecd88
+  zh: ebae7eeaac0861c9
+/webot-deepseek-chat-import/table-of-contents:
+  en: b563e4ec4727d0de
+  zh: 44c7102c1efbf197
+/webot-deepseek-chat-import/use-this-package:
+  en: 5b647816fdfac356
+  zh: 949730691f85c011
+/webot-deepseek-chat-import/use-this-package/import-a-chat-export:
+  en: b7c739f34052a302
+  zh: e39bdb3d4f41fbc7
+/webot-deepseek-chat-import/use-this-package/configuration:
+  en: beea8ad32b34feb4
+  zh: 267e1ede6fd13b7b
+/webot-deepseek-chat-import/use-this-package/import-results:
+  en: cc7e1dbbff7fcbf1
+  zh: f11aeec38ce7d23f
+/webot-deepseek-chat-import/use-this-package/failures:
+  en: 4902099a5445983d
+  zh: 32cbb073284032b9
+/webot-deepseek-chat-import/understand-the-implementation:
+  en: 42b15ac6321706aa
+  zh: e15901d8462ec7c7
+/webot-deepseek-chat-import/understand-the-implementation/modules:
+  en: 29729f79e3034582
+  zh: 15b9cb9842b7ee37
+/webot-deepseek-chat-import/understand-the-implementation/upload:
+  en: 194f185fa497f765
+  zh: 372cb34da1549d1a
+/webot-deepseek-chat-import/understand-the-implementation/event-mapping:
+  en: a5da3c790c90456c
+  zh: 3420c7d01926d39b
+/webot-deepseek-chat-import/understand-the-implementation/writes:
+  en: 9c5d86f4f1e864f5
+  zh: 9e884134234b89c8
+/webot-deepseek-chat-import/further-exploration:
+  en: 527c7a897d7805f6
+  zh: 35328be4f38fea75
+/webot-deepseek-chat-import/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-deepseek-chat-import/model-experience/imported-history:
+  en: 9cdfa5c1981e07c4
+  zh: 89aa74f317ed5862
+/webot-deepseek-chat-import/model-experience/imported-history/what-the-model-sees:
+  en: 8c7f74983502dea6
+  zh: 3ce28fe38df55485
+/webot-deepseek-chat-import/model-experience/imported-history/token-effect:
+  en: 4089ec9e1b4dff0d
+  zh: 39019590c45a13a1
+/webot-deepseek-chat-import/model-experience/imported-history/kv-cache-effect:
+  en: e1e24cae9826663a
+  zh: dfe9c44dba9edd8d
+/webot-deepseek-chat-import/known-limitations-and-deferred-work:
+  en: cd838c4d476cd6ab
+  zh: a2a297c49064fa55
+/webot-deepseek-chat-import/known-limitations-and-deferred-work/dev-note:
+  en: c48fda408d6da0e1
+  zh: 4c484c202694553c

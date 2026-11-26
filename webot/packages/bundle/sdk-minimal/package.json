@@ -1,0 +1,83 @@
+{
+  "name": "@webot/sdk-minimal",
+  "description": "The standalone minimal SDK profile bundle: JSON-RPC, one DeepSeek adapter, persistent shell, and JSONL sessions",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/bundle/sdk-minimal"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "cordis.patch.yml",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "webot": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "@webot/cordis-plugin-timer": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/agent-loop": "workspace:*",
+    "@webot/attachment-local": "workspace:*",
+    "@webot/compaction-basic": "workspace:*",
+    "@webot/compaction-image-offload": "workspace:*",
+    "@webot/deepseek-llm-api-extensions": "workspace:*",
+    "@webot/jobs-local": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/llm-deepseek-api-key": "workspace:*",
+    "@webot/llm-retry": "workspace:*",
+    "@webot/mcp-resources": "workspace:*",
+    "@webot/plugin-package-inventory-deepseek": "workspace:*",
+    "@webot/sandbox-local": "workspace:*",
+    "@webot/sandbox-policy": "workspace:*",
+    "@webot/sdk-app": "workspace:*",
+    "@webot/sdk-jsonrpc-server": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-checkpoint-policy": "workspace:*",
+    "@webot/session-log-deepseek": "workspace:*",
+    "@webot/session-persistence-jsonl": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/session-title": "workspace:*",
+    "@webot/subprocess-local": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/terminal": "workspace:*",
+    "@webot/terminal-bash": "workspace:*",
+    "@webot/token-meter": "workspace:*",
+    "@webot/tool-bash-persistent": "workspace:*",
+    "@webot/tool-executor-native": "workspace:*",
+    "@webot/tool-fs": "workspace:*",
+    "@webot/tool-pwsh-persistent": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/working-directory": "workspace:*",
+    "@webot/fs-local": "workspace:*",
+    "@webot/deepseek-auth": "workspace:*"
+  },
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@webot/cordis": "workspace:~"
+  }
+}

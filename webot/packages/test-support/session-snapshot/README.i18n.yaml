@@ -1,0 +1,61 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/test-support/session-snapshot/README.md
+/:
+  en: 35f64a68381efbd0
+  zh: dd2c508ba263d788
+/webot-session-snapshot:
+  en: 86c25b31e5754b6f
+  zh: adcc134b36a0ae22
+/webot-session-snapshot/summary:
+  en: 4da7307f21ff0150
+  zh: 4ce0482f25a53016
+/webot-session-snapshot/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-session-snapshot/use-this-package:
+  en: 594ad1f3e6f02054
+  zh: 7ca4f565976704be
+/webot-session-snapshot/use-this-package/writing-a-snapshot-suite:
+  en: 4d69be8cf6719364
+  zh: afbc9e875223a0d6
+/webot-session-snapshot/use-this-package/record-replay-and-refresh:
+  en: 2ddefb1e713469fb
+  zh: 1bc01092ffe31e58
+/webot-session-snapshot/use-this-package/pinning-request-headers-and-system-prompts:
+  en: 5c93a9b1496ccb4b
+  zh: ed692abdaddf6fd9
+/webot-session-snapshot/use-this-package/platform-and-composition-variants:
+  en: cb03a05e3d77e758
+  zh: 439fa73419205cc0
+/webot-session-snapshot/use-this-package/what-can-go-wrong:
+  en: 0fdfce4cd6d3deed
+  zh: f17c29970453712c
+/webot-session-snapshot/understand-the-implementation:
+  en: 18ff76b440fe40da
+  zh: 4dbf2eb5f9ee98a2
+/webot-session-snapshot/understand-the-implementation/design:
+  en: 8771607f15c4f4e1
+  zh: 7c2cf395f704717c
+/webot-session-snapshot/understand-the-implementation/source-map:
+  en: 1510b3b09c3bd553
+  zh: 1931fba0891f7d65
+/webot-session-snapshot/understand-the-implementation/data-flow:
+  en: a71c8ab2e78798c5
+  zh: 419cebed1c023fbf
+/webot-session-snapshot/further-exploration:
+  en: 5f48ff50d2b7b73d
+  zh: d33c8fdfb3ffa158
+/webot-session-snapshot/model-experience:
+  en: 9f12d94ab5e31ade
+  zh: 7c75a17565caca1c
+/webot-session-snapshot/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: f57cc48a1b5cbfa9
+/webot-session-snapshot/known-limitations-and-deferred-work:
+  en: d67a47a03cfc35eb
+  zh: b75c8eac0c909ed8
+/webot-session-snapshot/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

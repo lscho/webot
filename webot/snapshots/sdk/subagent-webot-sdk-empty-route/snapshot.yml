@@ -1,0 +1,9 @@
+version: 1
+scenario: subagent-webot-sdk-empty-route
+profile: sdk
+composition: sdk-webot-sdk-dynamic-route
+recording: authored
+header:
+  class: sdk-webot-sdk-dynamic-route
+  childSystemPrompts: [1]
+  childToolSchemas: [1]

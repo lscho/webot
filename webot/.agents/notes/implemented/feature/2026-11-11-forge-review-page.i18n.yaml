@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-11-11-forge-review-page.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-11-11-forge-review-page.md
+/agent-note-code-review-page:
+  en: 8a26d59024572170
+  zh: 87ac829aa3eb8623
+/agent-note-code-review-page/problem:
+  en: 312180b20751a85e
+  zh: b7b6e7ba55fd42c2
+/agent-note-code-review-page/decision:
+  en: c3c26401c3aa3248
+  zh: 82947d6ed8d0a2a5
+/agent-note-code-review-page/alternatives-considered:
+  en: 963b1be39a0e4bac
+  zh: 940b86a5e2036477
+/agent-note-code-review-page/consequences:
+  en: b1dd27911aedbd5a
+  zh: aff62afa39aec4b7

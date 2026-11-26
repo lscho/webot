@@ -1,0 +1,25 @@
+# Bilingual-pair consistency record for 2026-11-03-hoc-slot-kind.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-11-03-hoc-slot-kind.md
+/agent-note-add-the-hoc-slot-kind-so-plugins-can-wrap-owner-content-in-layers:
+  en: 139fca1981e06755
+  zh: 57e14eec4a85c7f4
+/agent-note-add-the-hoc-slot-kind-so-plugins-can-wrap-owner-content-in-layers/problem:
+  en: d16c3bfef49e16be
+  zh: 6714da1c9c984fe9
+/agent-note-add-the-hoc-slot-kind-so-plugins-can-wrap-owner-content-in-layers/decision:
+  en: fcb2c4aceddf688d
+  zh: f4c6d2f8ac966fde
+/agent-note-add-the-hoc-slot-kind-so-plugins-can-wrap-owner-content-in-layers/decision/implementation:
+  en: 02ec3c2bfad692af
+  zh: 229a3ae12eac49a6
+/agent-note-add-the-hoc-slot-kind-so-plugins-can-wrap-owner-content-in-layers/decision/first-consumer:
+  en: 1afdf4ceeef7a3b3
+  zh: be01cf39850db0ca
+/agent-note-add-the-hoc-slot-kind-so-plugins-can-wrap-owner-content-in-layers/alternatives-considered:
+  en: b4824619c502b422
+  zh: 610364f2dc8cb2b7
+/agent-note-add-the-hoc-slot-kind-so-plugins-can-wrap-owner-content-in-layers/consequences:
+  en: 4389b2a72120491c
+  zh: 3765d604c74b1d77

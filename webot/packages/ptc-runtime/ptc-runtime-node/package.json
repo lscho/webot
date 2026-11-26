@@ -1,0 +1,77 @@
+{
+  "name": "@webot/ptc-runtime-node",
+  "description": "Node PTC execution with async function, REPL, scoped REPL and VM Script evaluators and optional retained state",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/ptc-runtime/ptc-runtime-node"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json",
+    "./configuration": {
+      "types": "./lib/types/configuration.d.ts",
+      "default": "./lib/configuration.js"
+    },
+    "./process": {
+      "types": "./lib/types/process-entry.d.ts",
+      "default": "./lib/process.js"
+    },
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/configuration.js",
+    "lib/process.js",
+    "lib/persistent-process.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/ptc-runtime": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/timeout": "workspace:*",
+    "@webot/fs": "workspace:*",
+    "@webot/subprocess": "workspace:*",
+    "@webot/sandbox": "workspace:*",
+    "@webot/sandbox-policy": "workspace:*"
+  },
+  "dependencies": {
+    "@webot/util-values": "workspace:*",
+    "@webot/schemastery": "workspace:~",
+    "acorn": "^8.18.0",
+    "acorn-walk": "^8.3.5",
+    "birpc": "4.2.0"
+  },
+  "devDependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/ptc-runtime": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/timeout": "workspace:*",
+    "@webot/fs": "workspace:*",
+    "@webot/subprocess": "workspace:*",
+    "@webot/sandbox": "workspace:*",
+    "@webot/sandbox-policy": "workspace:*",
+    "@webot/fs-local": "workspace:*",
+    "@webot/subprocess-local": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/sandbox-local": "workspace:*",
+    "@webot/attachment": "workspace:*"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "name": "@webot/subagent",
+  "description": "Abstract subagent seam (ctx.subagents): named-provider registry for delegating to child agents",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/subagent/subagent"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client.d.ts",
+      "default": "./lib/types/client.js"
+    },
+    "./typert": {
+      "types": "./lib/typert.host.d.ts",
+      "default": "./lib/typert.host.js"
+    },
+    "./remote": {
+      "types": "./lib/typert.remote-client.d.ts",
+      "default": "./lib/typert.remote-client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/chunked-list": "workspace:*",
+    "@webot/util-values": "workspace:*",
+    "@webot/schemastery": "workspace:~",
+    "zod": "4.6.6"
+  },
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/agent-preset-registry": "workspace:*",
+    "@webot/attachment": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/sandbox": "workspace:*",
+    "@webot/sandbox-policy": "workspace:*",
+    "@webot/scope": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-persistence": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/session-query": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/typert-protocol": "workspace:*",
+    "@webot/user-approval": "workspace:*",
+    "@webot/util-time": "workspace:*",
+    "@webot/permission-presets": "workspace:*",
+    "@webot/workspace": "workspace:*",
+    "@webot/working-directory": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@webot/agent-preset-registry": {
+      "optional": true
+    },
+    "@webot/permission-presets": {
+      "optional": true
+    },
+    "@webot/sandbox": {
+      "optional": true
+    },
+    "@webot/sandbox-policy": {
+      "optional": true
+    },
+    "@webot/session-persistence": {
+      "optional": true
+    },
+    "@webot/session-query": {
+      "optional": true
+    },
+    "@webot/workspace": {
+      "optional": true
+    },
+    "@webot/user-approval": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/agent-preset-registry": "workspace:*",
+    "@webot/attachment": "workspace:*",
+    "@webot/error": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/sandbox": "workspace:*",
+    "@webot/sandbox-policy": "workspace:*",
+    "@webot/scope": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-persistence": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/session-query": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/tool-testkit": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/typert-protocol": "workspace:*",
+    "@webot/user-approval": "workspace:*",
+    "@webot/util-time": "workspace:*",
+    "@webot/permission-presets": "workspace:*",
+    "@webot/workspace": "workspace:*",
+    "@webot/cordis-plugin-include": "workspace:~",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/agent-loop": "workspace:*",
+    "@webot/agent-loop-testkit": "workspace:*",
+    "@webot/fs-sandbox": "workspace:*",
+    "@webot/tool-fs": "workspace:*",
+    "@webot/session-persistence-jsonl": "workspace:*",
+    "@webot/working-directory": "workspace:*"
+  }
+}

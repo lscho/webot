@@ -1,0 +1,49 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-workflow-run/README.md
+/:
+  en: fc43ddd6ec00b93f
+  zh: fedff76989599baa
+/webot-client-ui-workflow-run:
+  en: 0f03ba6631850a77
+  zh: b2bfc40d621e69d6
+/webot-client-ui-workflow-run/summary:
+  en: cbd5743d5c34afd2
+  zh: 59f2360a378147d1
+/webot-client-ui-workflow-run/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-client-ui-workflow-run/use-this-package:
+  en: 25ded483fb7d03be
+  zh: e904ba80b8c3fd58
+/webot-client-ui-workflow-run/use-this-package/navigating-the-node:
+  en: 9f223e9f1e5f84d6
+  zh: f9416f079efc7c83
+/webot-client-ui-workflow-run/use-this-package/state-and-completion:
+  en: de2dbff7df2294ed
+  zh: 97a03787caf02e2b
+/webot-client-ui-workflow-run/understand-the-implementation:
+  en: c9eefa2ad7c96ebb
+  zh: 2992366d72f9659d
+/webot-client-ui-workflow-run/understand-the-implementation/disclosure-choices:
+  en: adf86d983c51865e
+  zh: 014a4644d55be111
+/webot-client-ui-workflow-run/understand-the-implementation/composition:
+  en: 364d3c38e5f02149
+  zh: ca5dbee6ac27e141
+/webot-client-ui-workflow-run/further-exploration:
+  en: 9fdb7f49f3c3c4ba
+  zh: 2e37e09489c49a88
+/webot-client-ui-workflow-run/model-experience:
+  en: 62a75f801964a0bb
+  zh: a247663753a52ae9
+/webot-client-ui-workflow-run/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: de54f3467ef3b9be
+/webot-client-ui-workflow-run/known-limitations-and-deferred-work:
+  en: 0e4d546722adad29
+  zh: a9b0136832a6e4bf
+/webot-client-ui-workflow-run/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

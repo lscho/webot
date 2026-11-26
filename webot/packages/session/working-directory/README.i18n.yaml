@@ -1,0 +1,46 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/session/working-directory/README.md
+/:
+  en: 06d920cc3955e86b
+  zh: 585026a33ed20a0f
+/webot-working-directory:
+  en: 539a18a281cd5858
+  zh: 58f4a0a7b0caea54
+/webot-working-directory/summary:
+  en: 594fc1c3e0a4e9e3
+  zh: 21b605d98f2ca5cb
+/webot-working-directory/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 87d7d2dbd7777429
+/webot-working-directory/use-this-package:
+  en: f2d3655d551f2cdd
+  zh: e23fdf38a2dc97ad
+/webot-working-directory/understand-the-implementation:
+  en: 72f9d764f7caa22e
+  zh: 8598c11c937f2236
+/webot-working-directory/further-exploration:
+  en: b8803255b8702ce1
+  zh: 9f87854d5c900a8f
+/webot-working-directory/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-working-directory/model-experience/working-directory-context:
+  en: 6fcebaf8006123ef
+  zh: 950162891001da33
+/webot-working-directory/model-experience/working-directory-context/what-the-model-sees:
+  en: 9a9f7113edc9f15f
+  zh: 56ac4fbd55b73ef0
+/webot-working-directory/model-experience/working-directory-context/token-effect:
+  en: a02a00deaddbccea
+  zh: b3f216eb7e95f5ce
+/webot-working-directory/model-experience/working-directory-context/kv-cache-effect:
+  en: f5a095acef81df3b
+  zh: 758796edbc4337fc
+/webot-working-directory/known-limitations-and-deferred-work:
+  en: 0d4d13ea93b587ad
+  zh: b1164739e0cbcc88
+/webot-working-directory/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: a4b126f9a4eaca6f

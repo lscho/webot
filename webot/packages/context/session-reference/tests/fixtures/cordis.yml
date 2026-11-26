@@ -1,0 +1,20 @@
+- name: '@webot/session'
+- name: '@webot/system-prompt'
+- name: '@webot/tools'
+- name: '@webot/tool-executor-native'
+- name: '@webot/fs-local'
+- name: '@webot/session-projection'
+- name: '@webot/working-directory'
+- name: '@webot/tool-fs'
+- name: '@webot/session-query-sqlite'
+  config:
+    path: ':memory:'
+    openAt: never
+- name: '@webot/session-reference'
+  config:
+    maxReferenceBytes: 360
+- name: './source-session.ts'
+- name: '@webot/spill-local'
+  config:
+    root: '{{spillRoot}}'
+    cleanupPeriodDays: 0

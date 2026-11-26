@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/forge-gitlab/README.md
+/:
+  en: af200945b8d83bb4
+  zh: 2a2cb5f819e3c0f5
+/webot-forge-gitlab:
+  en: 23c9a8c640adaebe
+  zh: 9238f1ccdac13267
+/webot-forge-gitlab/summary:
+  en: 17d9d317d87b7f12
+  zh: 33c06b2b60a19044
+/webot-forge-gitlab/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 2f8a621b991260a1
+/webot-forge-gitlab/use-this-package:
+  en: 55a77e2e660bc168
+  zh: b8295c2db8353d42
+/webot-forge-gitlab/understand-the-implementation:
+  en: 30b70996dfeb92c9
+  zh: 6ef0f4b3bbe75ffa
+/webot-forge-gitlab/further-exploration:
+  en: 72dc26d6e5d68d61
+  zh: c7041681d1701f71
+/webot-forge-gitlab/model-experience:
+  en: f1433aae6dad8b86
+  zh: 749449ea74ee4130
+/webot-forge-gitlab/model-experience/kv-cache-effect:
+  en: 26b946af4b742e17
+  zh: 00b34f0721ac72f6
+/webot-forge-gitlab/known-limitations-and-deferred-work:
+  en: 97434ca5954ad014
+  zh: b1766f724762e3d1
+/webot-forge-gitlab/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

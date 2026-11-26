@@ -1,0 +1,58 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-settings/README.md
+/:
+  en: 097b776d416de64b
+  zh: f49bc827dc98abe0
+/webot-client-ui-settings:
+  en: 225be194197ba322
+  zh: 1cbdfb3e4915c619
+/webot-client-ui-settings/summary:
+  en: 1075b65d5fc8a89b
+  zh: 9da621629ee1db6f
+/webot-client-ui-settings/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-client-ui-settings/use-this-package:
+  en: 2417d8409aad6ca7
+  zh: 449eee623a2f334b
+/webot-client-ui-settings/use-this-package/configuration-forms:
+  en: 937f1ee5506991a1
+  zh: 44995322a48c9473
+/webot-client-ui-settings/use-this-package/following-served-namespaces:
+  en: f9963d1af2293fdd
+  zh: dd221380e737c1d6
+/webot-client-ui-settings/use-this-package/filling-the-settings-slots:
+  en: f25eddd68be3c711
+  zh: 46ae8e04fc6fc133
+/webot-client-ui-settings/use-this-package/observable-success-and-failures:
+  en: 9767f17ca0f02ae3
+  zh: 8e475d6d3d670702
+/webot-client-ui-settings/understand-the-implementation:
+  en: 6741f576de0585c2
+  zh: 5b621d137e52b63e
+/webot-client-ui-settings/understand-the-implementation/the-describe-mirror:
+  en: 0cd270ddcac46776
+  zh: 4e03bf1d153b3f04
+/webot-client-ui-settings/understand-the-implementation/shared-entry-writes:
+  en: 11a73ab8e9280b81
+  zh: f0e72a05959e3f32
+/webot-client-ui-settings/understand-the-implementation/schema-service:
+  en: 34872bda24dc50c6
+  zh: dcccef423906c408
+/webot-client-ui-settings/further-exploration:
+  en: b61b5c244744f78a
+  zh: 7f0b85c673a8d82d
+/webot-client-ui-settings/model-experience:
+  en: 3120df665299c634
+  zh: 1d9f365d091d0d2a
+/webot-client-ui-settings/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: de54f3467ef3b9be
+/webot-client-ui-settings/known-limitations-and-deferred-work:
+  en: f74ad1a2cc849b42
+  zh: 1320e40dcdb0b208
+/webot-client-ui-settings/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

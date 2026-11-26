@@ -1,0 +1,109 @@
+{
+  "name": "@webot/plugin-market",
+  "description": "Configured plugin market indexes for the Web Discover page and the plugin_market agent tool",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/boot/plugin-market"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./tools": {
+      "types": "./lib/types/tools.d.ts",
+      "default": "./lib/types/tools.js"
+    },
+    "./typert": {
+      "types": "./lib/typert.host.d.ts",
+      "default": "./lib/typert.host.js"
+    },
+    "./remote": {
+      "types": "./lib/typert.remote-client.d.ts",
+      "default": "./lib/typert.remote-client.js"
+    },
+    "./src/*": "./src/*",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/worker.cjs",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@webot/app-boot": "workspace:*",
+    "@webot/atomic-write": "workspace:*",
+    "@webot/brand": "workspace:*",
+    "@webot/package-manifest": "workspace:*",
+    "@webot/plugin-detail": "workspace:*",
+    "@webot/plugin-market-index": "workspace:*",
+    "@webot/timeout": "workspace:*",
+    "@webot/util-values": "workspace:*",
+    "@webot/schemastery": "workspace:~",
+    "execa": "^10.0.1",
+    "hosted-git-info": "^9.0.3",
+    "minisearch": "^7.2.0",
+    "semver": "^7.8.5",
+    "zod": "4.6.6"
+  },
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/plugin-manager": "workspace:*",
+    "@webot/settings": "workspace:*",
+    "@webot/subprocess": "workspace:*",
+    "@webot/error": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/typert-protocol": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@webot/settings": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/cosmokit": "workspace:~",
+    "@webot/app-boot": "workspace:*",
+    "@webot/client-connection": "workspace:*",
+    "@webot/config-editor": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/error": "workspace:*",
+    "@webot/plugin-manager": "workspace:*",
+    "@webot/settings": "workspace:*",
+    "@webot/subprocess": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/tool-executor-native": "workspace:*",
+    "@webot/tool-testkit": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/typert-protocol": "workspace:*",
+    "@types/hosted-git-info": "^3.0.5",
+    "@types/semver": "^7.8.0",
+    "@webot/session-projection": "workspace:*"
+  }
+}

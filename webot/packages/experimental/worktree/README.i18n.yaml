@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/worktree/README.md
+/:
+  en: 734dfee12501df90
+  zh: f927271b878df1dc
+/webot-experimental-worktree:
+  en: b8d79685d451d727
+  zh: 50e886581dc7b83e
+/webot-experimental-worktree/summary:
+  en: 2a42bb18e98089c3
+  zh: ca21002331357f8f
+/webot-experimental-worktree/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 2f8a621b991260a1
+/webot-experimental-worktree/use-this-package:
+  en: ed4b5ace59494f4b
+  zh: 2c9cecc55041df75
+/webot-experimental-worktree/understand-the-implementation:
+  en: d4221efd1784c681
+  zh: eb713be9f8e1825c
+/webot-experimental-worktree/further-exploration:
+  en: 9aecf19124fc7e19
+  zh: 200d5e903910cc6e
+/webot-experimental-worktree/model-experience:
+  en: 4a3506885138c925
+  zh: 7ac65dc18dc5c292
+/webot-experimental-worktree/model-experience/kv-cache-effect:
+  en: 6826dfaadb24f3da
+  zh: 2e2ee715247fc015
+/webot-experimental-worktree/known-limitations-and-deferred-work:
+  en: 83e2881d4a4edfa1
+  zh: 644c48f60e3278c2
+/webot-experimental-worktree/known-limitations-and-deferred-work/dev-note:
+  en: ad12746a6cc96d8a
+  zh: 66275f30a35c88e4

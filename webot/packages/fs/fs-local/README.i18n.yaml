@@ -1,0 +1,61 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/fs/fs-local/README.md
+/:
+  en: ce32f58ec51489e8
+  zh: d12c4665bd72e452
+/webot-fs-local:
+  en: 1fa17609f40a40b3
+  zh: ee5e3af2c735545a
+/webot-fs-local/summary:
+  en: a96ec4bf51ddb242
+  zh: bc50b5792f76ac23
+/webot-fs-local/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-fs-local/use-this-package:
+  en: b19815f356623696
+  zh: 1255626cd1570ef5
+/webot-fs-local/use-this-package/when-to-choose-it:
+  en: 0b9d7c621672046d
+  zh: 5a0373c9a677da30
+/webot-fs-local/use-this-package/minimal-configuration:
+  en: acf5e8e0796135d6
+  zh: 63d7cbf54e2eda7d
+/webot-fs-local/use-this-package/what-you-can-do:
+  en: d72faf705db30849
+  zh: c4e2c4d8a6545d8a
+/webot-fs-local/understand-the-implementation:
+  en: 6ffc93e09381bd3d
+  zh: 57c3192c26a080ef
+/webot-fs-local/understand-the-implementation/design-concept:
+  en: 197876fc5f05cdc3
+  zh: a6e7a9eb921d394b
+/webot-fs-local/understand-the-implementation/source-map:
+  en: e69aa171af80b6b4
+  zh: 5ebf652092c70aad
+/webot-fs-local/understand-the-implementation/write-path:
+  en: eefa5c3b69af4614
+  zh: d5ac6b2e14efe268
+/webot-fs-local/understand-the-implementation/edit-path:
+  en: 1e130ab16c931821
+  zh: b3690b8e13292027
+/webot-fs-local/understand-the-implementation/ownership-and-invariants:
+  en: f094e3ea30517cb4
+  zh: b213bb41b7a0201d
+/webot-fs-local/further-exploration:
+  en: 381c8ca1fe98bd1d
+  zh: a259429efa183f0a
+/webot-fs-local/model-experience:
+  en: ef0d38165211ed2b
+  zh: e93ec3f09acc839d
+/webot-fs-local/model-experience/kv-cache-effect:
+  en: 40294c1c31b74824
+  zh: 0857e9b4dd363e0a
+/webot-fs-local/known-limitations-and-deferred-work:
+  en: 653e3d81d6a5f82d
+  zh: 633f47afeb0da9ba
+/webot-fs-local/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

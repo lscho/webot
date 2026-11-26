@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-09-26-cua-application-consent.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-26-cua-application-consent.md
+/agent-note-application-consent-for-native-computer-use:
+  en: dcf99579b0c382d2
+  zh: 99fb76ab9124d328
+/agent-note-application-consent-for-native-computer-use/problem:
+  en: b32a7ce6483b9b48
+  zh: ec0938ad032b99d8
+/agent-note-application-consent-for-native-computer-use/decision:
+  en: c90a8de069401251
+  zh: b77061e6e3f76b4d
+/agent-note-application-consent-for-native-computer-use/alternatives-considered:
+  en: c7ef01ad0a3da89f
+  zh: 543111e45362409d
+/agent-note-application-consent-for-native-computer-use/consequences:
+  en: 4bda3366af65250a
+  zh: 7c83561b4db07284

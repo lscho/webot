@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for session-format-status.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/session-format-status.md
+/session-format-version-and-release-status:
+  en: 2ab794e7e438f5a1
+  zh: c3db9374da0df327
+/session-format-version-and-release-status/summary:
+  en: 702f6c39cc29beca
+  zh: 75cd72d886640bb5
+/session-format-version-and-release-status/table-of-contents:
+  en: 4b723de0471eae1b
+  zh: b308bf89ea47ae05
+/session-format-version-and-release-status/sources-of-truth:
+  en: 2707d2ee665b1a0e
+  zh: c15da64bec3cb251
+/session-format-version-and-release-status/finalization-record:
+  en: 158a5b607289a8a1
+  zh: d4d62e8cd833cde5
+/session-format-version-and-release-status/release-record:
+  en: 33b45be0470784d0
+  zh: eea7841c0ed5ade3
+/session-format-version-and-release-status/updating-the-record:
+  en: d38ba82a748109de
+  zh: 63b46455b79b47ba
+/session-format-version-and-release-status/dev-note:
+  en: b75c8458928b72b9
+  zh: 003ba4e17b4b5269

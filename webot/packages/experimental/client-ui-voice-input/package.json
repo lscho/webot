@@ -1,0 +1,86 @@
+{
+  "name": "@webot/experimental-client-ui-voice-input",
+  "description": "Record speech and insert editable text into the conversation draft",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/experimental/client-ui-voice-input"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    }
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "dependencies": {},
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/api-remotes": "workspace:*",
+    "@webot/api-session-controller": "workspace:*",
+    "@webot/client-locale": "workspace:*",
+    "@webot/client-ui-conversation": "workspace:*",
+    "@webot/client-ui-primitives": "workspace:*",
+    "@webot/client-ui-renderer": "workspace:*",
+    "@webot/client-ui-session": "workspace:*",
+    "@webot/client-ui-slots": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/typert-protocol": "workspace:*",
+    "@webot/experimental-api-speech-to-text": "workspace:*",
+    "@webot/experimental-speech-to-text": "workspace:*",
+    "@webot/client-test-runtime": "workspace:*",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "@testing-library/react": "^16.3.3",
+    "@webot/api-gateway": "workspace:*",
+    "@webot/client-store": "workspace:*",
+    "@webot/client-ui-plugin-manager": "workspace:*"
+  },
+  "webot": {
+    "client": {
+      "inject": [
+        "@webot/api-remotes",
+        "@webot/api-session-controller",
+        "@webot/client-locale",
+        "@webot/client-ui-conversation",
+        "@webot/client-ui-primitives",
+        "@webot/api-gateway",
+        "@webot/client-ui-plugin-manager"
+      ],
+      "platform": "web",
+      "external": [
+        "@webot/api-gateway/client"
+      ]
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  }
+}

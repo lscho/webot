@@ -1,0 +1,73 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/session/session-title/README.md
+/:
+  en: fc980ca9ef6bd49a
+  zh: 8c5f7b9dfe3046b5
+/webot-session-title:
+  en: 7865ac1be53fdba6
+  zh: 52449ba2f10d5320
+/webot-session-title/summary:
+  en: 750c43cef18e69aa
+  zh: f9bcbcc271305e42
+/webot-session-title/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-session-title/use-this-package:
+  en: ea340b8dc55a6792
+  zh: 8db3a4e92a46e8fd
+/webot-session-title/use-this-package/choosing-a-title-source:
+  en: ce4d31ea1dad6afc
+  zh: baf718edb594bfe2
+/webot-session-title/use-this-package/minimal-configuration:
+  en: b4f2517165c6b543
+  zh: bb72d664d26f0f44
+/webot-session-title/use-this-package/adding-a-provider:
+  en: d403ff2286d02574
+  zh: 13d84afac31cbc3b
+/webot-session-title/use-this-package/reading-titles:
+  en: 34148c23c20ee6f4
+  zh: b0d10677722f3f63
+/webot-session-title/use-this-package/failures-and-recovery:
+  en: 9acca330c1f36a5a
+  zh: 453fe66a6aee042a
+/webot-session-title/understand-the-implementation:
+  en: 55b154c6d77c4f5d
+  zh: 29c67a3a57b3c071
+/webot-session-title/understand-the-implementation/design-concept:
+  en: 4fb45f133de0e8a3
+  zh: 41b15f42100d816b
+/webot-session-title/understand-the-implementation/source-map:
+  en: 84f4a3ff08caf847
+  zh: 9ed3acae2bb2a8b0
+/webot-session-title/understand-the-implementation/lifecycle-and-concurrency:
+  en: 7a4aeb28bde70096
+  zh: 6803a7c3054e80a1
+/webot-session-title/understand-the-implementation/normalization:
+  en: 0fa22531683cc824
+  zh: c6379873eb809e76
+/webot-session-title/further-exploration:
+  en: 257a7a73183b1403
+  zh: 05007d090c18f0ba
+/webot-session-title/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-session-title/model-experience/session-title-state:
+  en: 9cbc63f58901ad4a
+  zh: a3b3049b2392eaf0
+/webot-session-title/model-experience/session-title-state/what-the-model-sees:
+  en: afa80385f0e94fc1
+  zh: 47728506e55e29de
+/webot-session-title/model-experience/session-title-state/token-effect:
+  en: 3b9d201fd468e785
+  zh: 14ab9ab70c39fa4f
+/webot-session-title/model-experience/session-title-state/kv-cache-effect:
+  en: 2e04436408a67949
+  zh: 076e6a50c7357cd0
+/webot-session-title/known-limitations-and-deferred-work:
+  en: 97affcb6a7089b59
+  zh: c166733b7be38d9b
+/webot-session-title/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

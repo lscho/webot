@@ -1,0 +1,61 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/hook-protocol/README.md
+/:
+  en: 7cfe3761eedff848
+  zh: 80b0bed5743d0924
+/webot-hook-protocol:
+  en: 170581e52f0a01ce
+  zh: 2b4563cd929e8e08
+/webot-hook-protocol/summary:
+  en: 6d1c272b65147bc4
+  zh: d38968528994c60c
+/webot-hook-protocol/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-hook-protocol/use-this-package:
+  en: 251bc0d36bb14a42
+  zh: 3e15d807537ad1d6
+/webot-hook-protocol/use-this-package/when-to-choose-it:
+  en: d8c2afbdf3b5fa82
+  zh: d283cb62de724a03
+/webot-hook-protocol/use-this-package/what-a-hook-can-do:
+  en: 043f54b3a5b518a7
+  zh: a4115083a9b1cef1
+/webot-hook-protocol/use-this-package/what-you-see-when-hooks-run:
+  en: ba2d6ed1db063f53
+  zh: ab1b8d72dccd2ff1
+/webot-hook-protocol/understand-the-implementation:
+  en: 08b3960150e9c5e2
+  zh: 6bb2f236d697de01
+/webot-hook-protocol/understand-the-implementation/processing-pipeline:
+  en: 8872403eb51b92a2
+  zh: 58ee4b6d5996b490
+/webot-hook-protocol/understand-the-implementation/hook-session-events:
+  en: 6a527f7b398e7dd5
+  zh: 60c976132b30facb
+/webot-hook-protocol/understand-the-implementation/design-philosophy:
+  en: 2907fc040b8493c4
+  zh: 2468d04c4b4ab0e8
+/webot-hook-protocol/understand-the-implementation/source-map:
+  en: 60f13bbc4bd35669
+  zh: a523f557a26dfade
+/webot-hook-protocol/further-exploration:
+  en: 758dea9731b03fb2
+  zh: 0efb00ef299d8ac7
+/webot-hook-protocol/model-experience:
+  en: a65cb81b0cf4fe79
+  zh: 17713b12cc5334f4
+/webot-hook-protocol/model-experience/kv-cache-effect:
+  en: e290ccc9b3c92c08
+  zh: cb3c8823f41e7afe
+/webot-hook-protocol/known-limitations-and-deferred-work:
+  en: 137a86bc06e3a924
+  zh: ca8a8013f0ecf132
+/webot-hook-protocol/known-limitations-and-deferred-work/dev-note:
+  en: ac1d08360a93382b
+  zh: 6c58749bae9a6e65
+/webot-hook-protocol/known-limitations-and-deferred-work/dev-note/future-run-level-halt:
+  en: bfb3db50de22c1d0
+  zh: 2a979359b0edbbe7

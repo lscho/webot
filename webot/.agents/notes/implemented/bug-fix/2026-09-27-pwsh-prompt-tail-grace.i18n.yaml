@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-09-27-pwsh-prompt-tail-grace.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/bug-fix/2026-09-27-pwsh-prompt-tail-grace.md
+/agent-note-a-seen-prompt-marker-keeps-its-own-tail-grace:
+  en: a6b6b694f4b8be87
+  zh: 8f2e3f5a81db3885
+/agent-note-a-seen-prompt-marker-keeps-its-own-tail-grace/problem:
+  en: 4b7d047ca08f4316
+  zh: 529293a7cbdc3da4
+/agent-note-a-seen-prompt-marker-keeps-its-own-tail-grace/decision:
+  en: 91f406e67222b4a9
+  zh: 49dbd4cd7c87f3a3
+/agent-note-a-seen-prompt-marker-keeps-its-own-tail-grace/alternatives-considered:
+  en: 21a9a19b76f42758
+  zh: 30a8f5425b59900d
+/agent-note-a-seen-prompt-marker-keeps-its-own-tail-grace/consequences:
+  en: b58904921286a1db
+  zh: a696c2954d86c04f
+/agent-note-a-seen-prompt-marker-keeps-its-own-tail-grace/testing:
+  en: c741ea002d239ae6
+  zh: d68846526e63ce51

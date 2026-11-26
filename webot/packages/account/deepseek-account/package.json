@@ -1,0 +1,79 @@
+{
+  "name": "@webot/deepseek-account",
+  "description": "Sign in to DeepSeek and manage account credentials and notifications",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/account/deepseek-account"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./client-metadata": {
+      "types": "./lib/types/client-metadata.d.ts",
+      "default": "./lib/types/client-metadata.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./typert": {
+      "types": "./lib/typert.host.d.ts",
+      "default": "./lib/typert.host.js"
+    },
+    "./remote": {
+      "types": "./lib/typert.remote-client.d.ts",
+      "default": "./lib/typert.remote-client.js"
+    }
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/brand": "workspace:*",
+    "@webot/util-values": "workspace:*",
+    "@webot/authorization": "workspace:*",
+    "@webot/credentials": "workspace:*",
+    "@webot/host-webserver": "workspace:*",
+    "@webot/typert-protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/client-connection": "workspace:*",
+    "@webot/brand": "workspace:*",
+    "@webot/util-values": "workspace:*",
+    "@webot/authorization": "workspace:*",
+    "@webot/credentials": "workspace:*",
+    "@webot/host-webserver": "workspace:*",
+    "@webot/typert-protocol": "workspace:*"
+  },
+  "dependencies": {
+    "@webot/schemastery": "workspace:~",
+    "zod": "4.6.6"
+  }
+}

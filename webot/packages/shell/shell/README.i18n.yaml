@@ -1,0 +1,67 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/shell/shell/README.md
+/:
+  en: 4a173bf52227a3b6
+  zh: 76bb85595252765c
+/webot-shell:
+  en: 64c29cc99a505bfd
+  zh: 861dba2a6ff238e3
+/webot-shell/summary:
+  en: bb40932744bc4b80
+  zh: 22e2af1327b2f835
+/webot-shell/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-shell/use-this-package:
+  en: b81fffe9eb713a49
+  zh: ac37478e7f1f7499
+/webot-shell/use-this-package/foreground-commands:
+  en: cf38f6bc0e150602
+  zh: 2ff6cfb0ce48a7b8
+/webot-shell/use-this-package/background-processes:
+  en: 277c543917453017
+  zh: d2c100e37944f151
+/webot-shell/use-this-package/deadlines-and-bounded-waits:
+  en: 719b0708bf3cf1cf
+  zh: 044f53d543960f42
+/webot-shell/use-this-package/requests-and-resolved-specs:
+  en: e112e1ea02b8156e
+  zh: d08046fc6a99dca9
+/webot-shell/use-this-package/choosing-and-composing-an-executor:
+  en: 242b00573fa472cb
+  zh: 89e99330a7cd84bb
+/webot-shell/use-this-package/the-shared-exit-status-contract:
+  en: f4125282c1deab36
+  zh: 46b8ee789ae68a9a
+/webot-shell/understand-the-implementation:
+  en: d2192b68c2faf92b
+  zh: 7678a2fd356d8587
+/webot-shell/understand-the-implementation/design-philosophy:
+  en: 30fee4d0ae70a01b
+  zh: 7ee33c730b084d8e
+/webot-shell/understand-the-implementation/source-map:
+  en: 1e9231bae2662059
+  zh: 2bac2b8e8fc08eb9
+/webot-shell/understand-the-implementation/settings-namespace:
+  en: a5b81ecee7fe9938
+  zh: 25fcf060b48e14cf
+/webot-shell/understand-the-implementation/background-lifecycle-and-ownership:
+  en: 63853c610719e1bb
+  zh: 09668e6fd34c9161
+/webot-shell/further-exploration:
+  en: 1a02301f2900a105
+  zh: 7a024105e4138e03
+/webot-shell/model-experience:
+  en: f2a0371d034acc67
+  zh: 20666c926acef4f8
+/webot-shell/model-experience/kv-cache-effect:
+  en: 40294c1c31b74824
+  zh: 788a4799b1d65a8b
+/webot-shell/known-limitations-and-deferred-work:
+  en: eba1af81ead1f3dc
+  zh: fdf6e5a4b3ddc63d
+/webot-shell/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3c8bbe93d71a3377

@@ -1,0 +1,31 @@
+# Bilingual-pair consistency record for publish.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/user/develop/basic/publish.md
+/package-and-install-a-plugin:
+  en: cca1c9a03b0f42f6
+  zh: 34bbb3e084a93fea
+/package-and-install-a-plugin/two-concepts-two-manifests:
+  en: 1802f0403e8f710f
+  zh: aa3ca66d9e8becd7
+/package-and-install-a-plugin/two-concepts-two-manifests/the-bundle-manifest:
+  en: 93a024323fa86491
+  zh: d57738d469dbdab7
+/package-and-install-a-plugin/two-concepts-two-manifests/the-profile-manifest:
+  en: 938d8914979176e3
+  zh: 778e466a3bedbd57
+/package-and-install-a-plugin/install-into-a-profile:
+  en: 28cd09b379dfb462
+  zh: 9d03c672cab29999
+/package-and-install-a-plugin/the-loading-order:
+  en: 528a4877fe3a042c
+  zh: 9a030ceb8292feb3
+/package-and-install-a-plugin/give-a-surface-bundle-its-own-command-line:
+  en: 1d8a735fbfaffc88
+  zh: fbc6f9892406edd3
+/package-and-install-a-plugin/installing-from-github-the-build-script-catch:
+  en: f7c26804f64c4c46
+  zh: 56c404b5ce28d2c2
+/package-and-install-a-plugin/next-steps:
+  en: 70d775b6dd6bd2e6
+  zh: 4302f5d8d9b3b139

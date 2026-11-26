@@ -1,0 +1,52 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-sidebar-browser/README.md
+/:
+  en: aceaa4f1e64f54b1
+  zh: 0f43a543e01f0778
+/webot-client-ui-sidebar-browser:
+  en: 4e3664aca3bfc2ab
+  zh: 9af17f4f5280d4d8
+/webot-client-ui-sidebar-browser/summary:
+  en: 6da22559ff372e95
+  zh: 8ad8f2b4ed655878
+/webot-client-ui-sidebar-browser/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: de4a2a92773d135e
+/webot-client-ui-sidebar-browser/use-this-package:
+  en: 5cc3842ea87df4b3
+  zh: 25a000ad5ba62874
+/webot-client-ui-sidebar-browser/use-this-package/when-to-choose-it:
+  en: 4feb05824e140a94
+  zh: 45825a6f0513fd0a
+/webot-client-ui-sidebar-browser/use-this-package/minimal-configuration:
+  en: f32d1880394c2651
+  zh: 098a16c4b7964e0a
+/webot-client-ui-sidebar-browser/understand-the-implementation:
+  en: 42b15ac6321706aa
+  zh: e15901d8462ec7c7
+/webot-client-ui-sidebar-browser/understand-the-implementation/protocol-policy:
+  en: 341213b27da4ebc5
+  zh: 0ca574dbe82bab7f
+/webot-client-ui-sidebar-browser/understand-the-implementation/iframe-carrier:
+  en: 6207b388da6c6d84
+  zh: 93c55c8253d27d76
+/webot-client-ui-sidebar-browser/understand-the-implementation/controller:
+  en: 6ddc24ffe34846cd
+  zh: aa81157d18f850cd
+/webot-client-ui-sidebar-browser/further-exploration:
+  en: 386efa1f7fcb3340
+  zh: bba6bf84646b4ccd
+/webot-client-ui-sidebar-browser/model-experience:
+  en: 69e711858e7d9ebc
+  zh: d84610491e69a35b
+/webot-client-ui-sidebar-browser/model-experience/kv-cache-effect:
+  en: e17a5fd3d5405745
+  zh: db957a16dddce770
+/webot-client-ui-sidebar-browser/known-limitations-and-deferred-work:
+  en: 307604babbe74f38
+  zh: 7d7a5aa4b99964d0
+/webot-client-ui-sidebar-browser/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: e88aeb617ffb74ea

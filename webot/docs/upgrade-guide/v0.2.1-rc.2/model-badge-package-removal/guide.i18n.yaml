@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.1-rc.2/model-badge-package-removal/guide.md
+/:
+  en: e3db78299cefc568
+  zh: 0c1892abef438638
+/the-ui-deepseek-model-label-1017-package-is-removed:
+  en: c7f52f457df753fa
+  zh: b205a1bd9ff9f6fc
+/the-ui-deepseek-model-label-1017-package-is-removed/change:
+  en: a0328f1370c5849d
+  zh: 75ad1f001a7080bf
+/the-ui-deepseek-model-label-1017-package-is-removed/migration:
+  en: 505281007aa30c86
+  zh: 56216d850160c3b5

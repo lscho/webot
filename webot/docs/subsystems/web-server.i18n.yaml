@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for web-server.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/subsystems/web-server.md
+/http-server:
+  en: 36ae4d203822c1e5
+  zh: db17e9340bca9b0e
+/http-server/routes:
+  en: 551654fb3676e54d
+  zh: fec58ded65ada793
+/http-server/config:
+  en: 0ceb02f048d7f009
+  zh: 8830e4bcd47adc05
+/http-server/the-service:
+  en: 8fc691e469271305
+  zh: 15a08f0118b930ef

@@ -1,0 +1,49 @@
+# Bilingual-pair consistency record for client-components.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/defensive-patterns/client-components.md
+/client-component-rules:
+  en: 31ee98629e3052c5
+  zh: 5a150f768bb8df68
+/client-component-rules/state-arrives-through-injection:
+  en: 6069b616096f600b
+  zh: 20be07a789a31d17
+/client-component-rules/props-carry-data-and-callbacks-not-react-nodes:
+  en: 57b4158767027c0c
+  zh: fe5084337b8536dd
+/client-component-rules/a-slot-registration-is-a-stable-function-component:
+  en: 784d3a4bba02f8a4
+  zh: 0ccfcc1a504b135c
+/client-component-rules/components-never-receive-a-cordis-context:
+  en: 8bb102b178615c03
+  zh: 93cb177a578a1373
+/client-component-rules/context-comes-from-the-current-scope:
+  en: 652ec94d13ee51c9
+  zh: b47c39e96c53cfac
+/client-component-rules/resource-consumers-go-through-useresource:
+  en: 8eeb58e13a0863a3
+  zh: 0ba63951147ae336
+/client-component-rules/store-usage-is-narrow-and-explicit:
+  en: 16b42906c1ec8394
+  zh: 1f640ef3cb695c86
+/client-component-rules/identity-and-initial-state-are-deliberate:
+  en: a34c30b8f7c415d4
+  zh: cbd0c0cf0c0db57c
+/client-component-rules/uselayouteffect-is-not-a-default:
+  en: f53f17846a8a89b2
+  zh: 94d205c4d85f1de9
+/client-component-rules/effects-never-push-render-derived-data-to-a-parent:
+  en: 580441bd6cce9ee9
+  zh: a5f093d8e7dec2ee
+/client-component-rules/build-and-style-follow-their-owners:
+  en: fef1ec7e5d2a59fe
+  zh: 3bddd13ce6b80d60
+/client-component-rules/selectors-match-through-a-class-or-attribute-not-not-empty-or-has:
+  en: 1c5be6b49128adcf
+  zh: 5b8d0a725b460991
+/client-component-rules/a-key-states-what-it-identifies:
+  en: 1d6f9bdc2b267fef
+  zh: cf4d579ca877c422
+/client-component-rules/each-shared-layer-keeps-its-own-isolation-level:
+  en: 3faec81a6a7c9fdd
+  zh: aa512c089b5f9afc

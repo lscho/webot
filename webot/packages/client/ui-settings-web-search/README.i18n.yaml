@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-settings-web-search/README.md
+/:
+  en: 7f50eb31c0fd195a
+  zh: 91012318c4eeaec9
+/webot-client-ui-settings-web-search:
+  en: 35c0c968b390b3cb
+  zh: 9f835c9f4c2925a1
+/webot-client-ui-settings-web-search/summary:
+  en: 23c442a512078061
+  zh: f10ddb1d6afe7a82
+/webot-client-ui-settings-web-search/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-client-ui-settings-web-search/use-this-package:
+  en: 8d24fc139f7aeb85
+  zh: e038308bb8926dfe
+/webot-client-ui-settings-web-search/understand-the-implementation:
+  en: 836d3f3032033148
+  zh: f5b5c1ee14450ab5
+/webot-client-ui-settings-web-search/further-exploration:
+  en: fe4b5d82acbc4836
+  zh: 3f3677081fb7979e
+/webot-client-ui-settings-web-search/model-experience:
+  en: 6b7c6f82ab6c8435
+  zh: 4517689c899abcbe
+/webot-client-ui-settings-web-search/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: 6e1c9a8fdde89577
+/webot-client-ui-settings-web-search/known-limitations-and-deferred-work:
+  en: a05146689646402c
+  zh: 81094a50e2225e3c
+/webot-client-ui-settings-web-search/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: e88aeb617ffb74ea

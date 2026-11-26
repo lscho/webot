@@ -1,0 +1,58 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-skill/README.md
+/:
+  en: 9118c3861170d0f5
+  zh: 649652f9fc62f082
+/webot-client-ui-skill:
+  en: 62697a9c1756777c
+  zh: 5600b6d0a2954118
+/webot-client-ui-skill/summary:
+  en: 134ca406b9bd75f1
+  zh: a327312fdc617aec
+/webot-client-ui-skill/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-client-ui-skill/use-this-package:
+  en: 2f17d0875048ef3c
+  zh: 6878ee4c75f2b2cf
+/webot-client-ui-skill/use-this-package/what-the-source-offers:
+  en: dd3104b3f436636c
+  zh: c67926de20d09d4e
+/webot-client-ui-skill/use-this-package/the-skill-tool-row:
+  en: 270bc37a226ed247
+  zh: 15a1c4c82c3a1f00
+/webot-client-ui-skill/understand-the-implementation:
+  en: df2a0ee9d2638f41
+  zh: 3b4af7e505e990ca
+/webot-client-ui-skill/understand-the-implementation/candidate-flow:
+  en: e8921ef18728794c
+  zh: dabc89ee5186d8c6
+/webot-client-ui-skill/understand-the-implementation/registration:
+  en: f710f31708a0f8de
+  zh: 86763ed99c6378b5
+/webot-client-ui-skill/further-exploration:
+  en: 56f3c1aa2bc52294
+  zh: 73b56612552759a5
+/webot-client-ui-skill/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-client-ui-skill/model-experience/user-explicit-skill-invocation:
+  en: ae1928252b0ea55c
+  zh: 6c78cb51c6805a2d
+/webot-client-ui-skill/model-experience/user-explicit-skill-invocation/what-the-model-sees:
+  en: 9fd013b5b88dc64f
+  zh: e72f1859e1787f29
+/webot-client-ui-skill/model-experience/user-explicit-skill-invocation/token-effect:
+  en: cb759321f8c62a96
+  zh: 6d479501856d9cd6
+/webot-client-ui-skill/model-experience/user-explicit-skill-invocation/kv-cache-effect:
+  en: da53c649077dad7e
+  zh: 845f77793f8e10a2
+/webot-client-ui-skill/known-limitations-and-deferred-work:
+  en: 3c5dd1c12e5a5d61
+  zh: 19e27163cb94dbc1
+/webot-client-ui-skill/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

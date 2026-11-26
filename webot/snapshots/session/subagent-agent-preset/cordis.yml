@@ -1,0 +1,51 @@
+- insert:
+    - id: subagent-model-selection-settings
+      name: '@webot/tool-subagent/model-selection-settings'
+    - id: agent-preset-registry
+      name: '@webot/agent-preset-registry'
+      config:
+        default: parent
+    - id: preset-parent
+      name: '@webot/agent-preset'
+      config:
+        id: parent
+        name: Parent
+        description: Headless parent tools.
+        plugins:
+          - id: tool-fs
+            name: '@webot/tool-fs'
+    - id: preset-reviewer
+      name: '@webot/agent-preset'
+      config:
+        id: reviewer
+        name: Reviewer
+        description: File review.
+        plugins:
+          - id: persona
+            name: '@webot/persona'
+            config:
+              prefix: You are a file reviewer. Inspect the requested files and report your findings.
+          - id: tool-fs
+            name: '@webot/tool-fs'
+          - id: tool-subagent
+            name: '@webot/tool-subagent'
+            config:
+              provider: spawn
+              toolName: reviewer_delegate
+              allowedAgentPresets: [reviewer]
+    - id: parent-agent-preset
+      name: '../../../packages/test-support/session-snapshot/tests/fixtures/parent-agent-preset.ts'
+      config:
+        presets: [parent, reviewer, parent, reviewer, parent]
+
+- id: tool-subagent
+  name: '@webot/tool-subagent'
+  inject: [agentPresets]
+  config:
+    provider: spawn
+    toolName: subagent
+    maxDepth: 1
+    allowedAgentPresets: [reviewer]
+
+- id: tool-fs
+  disabled: true

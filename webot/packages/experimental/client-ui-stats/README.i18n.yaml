@@ -1,0 +1,43 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/client-ui-stats/README.md
+/:
+  en: db1b5b42664d338d
+  zh: 6985139d86d1b08f
+/webot-experimental-client-ui-stats:
+  en: abcd846808660918
+  zh: 64d2cf9391787168
+/webot-experimental-client-ui-stats/summary:
+  en: cd8563fb8d8a9a3f
+  zh: a5fd771cabccedd7
+/webot-experimental-client-ui-stats/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-experimental-client-ui-stats/use-this-package:
+  en: 0fde622d41dedcbf
+  zh: a5d6e96e732f81ce
+/webot-experimental-client-ui-stats/use-this-package/when-to-choose-it:
+  en: d929540faa215261
+  zh: 04df88ccdf29d4c7
+/webot-experimental-client-ui-stats/use-this-package/minimal-configuration:
+  en: e001601f2f9779b1
+  zh: 077d3703b8c82774
+/webot-experimental-client-ui-stats/understand-the-implementation:
+  en: 7e560f4017eed7a8
+  zh: ea7d8b4c0f938dab
+/webot-experimental-client-ui-stats/further-exploration:
+  en: eebc43782bcd8744
+  zh: c4aebfbc669bff34
+/webot-experimental-client-ui-stats/model-experience:
+  en: 9cc467886fff1f2d
+  zh: 4b10d95f64769bad
+/webot-experimental-client-ui-stats/model-experience/kv-cache-effect:
+  en: 7605bb868f93b4a8
+  zh: 184ca10ce6680499
+/webot-experimental-client-ui-stats/known-limitations-and-deferred-work:
+  en: baab6b32156fd1c4
+  zh: 208a9ee643ec26de
+/webot-experimental-client-ui-stats/known-limitations-and-deferred-work/dev-note:
+  en: be71755a1b548846
+  zh: 2ccfe64df548b271

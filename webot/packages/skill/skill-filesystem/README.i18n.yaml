@@ -1,0 +1,67 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/skill/skill-filesystem/README.md
+/:
+  en: ef9fab89ad1a57aa
+  zh: 6d434e8a3dae16ca
+/webot-skill-filesystem:
+  en: 964ed89229d722fc
+  zh: e5bffb43f177d726
+/webot-skill-filesystem/summary:
+  en: 8a073ba844a299fb
+  zh: 25cf52878e9cf45e
+/webot-skill-filesystem/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-skill-filesystem/use-this-package:
+  en: 2fcfbaea3c62a766
+  zh: 27c917ba822329e5
+/webot-skill-filesystem/use-this-package/when-to-choose-it:
+  en: 012a123601c7d8f2
+  zh: 0e13f5e0d2e4ea7a
+/webot-skill-filesystem/use-this-package/skill-format:
+  en: 78ac4e731c6a24c1
+  zh: e8c33db4aa0cc527
+/webot-skill-filesystem/use-this-package/roots-and-priority:
+  en: c43a5735a0c461bc
+  zh: ac084fdb82c35e63
+/webot-skill-filesystem/use-this-package/mount-and-configure:
+  en: beac0a1077e5b226
+  zh: b5e5b2d38809d7cf
+/webot-skill-filesystem/use-this-package/change-detection:
+  en: 77acbd43e89b6043
+  zh: 8169bbbc55f3f114
+/webot-skill-filesystem/use-this-package/observable-success-and-failures:
+  en: f3b8e0cd2a2ae524
+  zh: 048645ea79ec1c78
+/webot-skill-filesystem/understand-the-implementation:
+  en: a95eb63f5a570c79
+  zh: cd964a36cf8a3715
+/webot-skill-filesystem/understand-the-implementation/design-concept:
+  en: 8529fb4c1989d5fc
+  zh: 115372aaa959dc6c
+/webot-skill-filesystem/understand-the-implementation/source-map:
+  en: f9d3b4bdedb897a6
+  zh: 962f7638d30741fd
+/webot-skill-filesystem/understand-the-implementation/discovery-flow:
+  en: 7e26750408a63587
+  zh: 9eed631a7bdf00ae
+/webot-skill-filesystem/understand-the-implementation/watching-and-invalidation:
+  en: e1f03485692f61a0
+  zh: 7c3ce24eacc3a047
+/webot-skill-filesystem/further-exploration:
+  en: 4ce1be65e5488e41
+  zh: 7bb7139edd3e0105
+/webot-skill-filesystem/model-experience:
+  en: e414088aee83ad0d
+  zh: ab9d8a07e8b944c0
+/webot-skill-filesystem/model-experience/kv-cache-effect:
+  en: 14ddbda337682082
+  zh: 2e4dc3c26b45f62c
+/webot-skill-filesystem/known-limitations-and-deferred-work:
+  en: 0d5a15f8442b1342
+  zh: b07748ab499971f8
+/webot-skill-filesystem/known-limitations-and-deferred-work/dev-note:
+  en: 53584bc8292df1f9
+  zh: 921253cd64aa7511

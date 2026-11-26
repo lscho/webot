@@ -1,0 +1,83 @@
+{
+  "name": "@webot/spill-policy",
+  "description": "Token-budgeted tool-result retention with recoverable text and image paths",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/spill/spill-policy"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./notice": {
+      "types": "./lib/types/notice.d.ts",
+      "default": "./lib/types/notice.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@webot/llm": "workspace:*",
+    "@webot/output-retention": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/spill": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/attachment": "workspace:*",
+    "@webot/fs": "workspace:*",
+    "@webot/token-meter": "workspace:*"
+  },
+  "dependencies": {
+    "@webot/schemastery": "workspace:~"
+  },
+  "devDependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/agent": "workspace:*",
+    "@webot/ptc-runtime-node": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/output-retention": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/spill": "workspace:*",
+    "@webot/tool-testkit": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/fs-local": "workspace:*",
+    "@webot/subprocess-local": "workspace:*",
+    "@webot/sandbox-local": "workspace:*",
+    "@webot/sandbox-policy": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/attachment": "workspace:*",
+    "@webot/fs": "workspace:*",
+    "@webot/token-meter": "workspace:*",
+    "@webot/mcp-client": "workspace:*",
+    "@webot/spill-local": "workspace:*",
+    "@webot/llm-deepseek": "workspace:*",
+    "@webot/ptc-runtime": "workspace:*",
+    "@webot/attachment-local": "workspace:*",
+    "@webot/tool-executor-native": "workspace:*",
+    "@webot/tool-executor-ptc": "workspace:*",
+    "@webot/tool-fs": "workspace:*",
+    "sharp": "0.35.5",
+    "@webot/agent-loop-testkit": "workspace:*"
+  }
+}

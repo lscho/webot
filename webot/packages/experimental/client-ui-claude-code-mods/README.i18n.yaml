@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/client-ui-claude-code-mods/README.md
+/:
+  en: 88916b7aac3cfa9e
+  zh: 8ce800daa10eb8f4
+/webot-experimental-client-ui-claude-code-mods:
+  en: 11649eb8734dba54
+  zh: f72127b3633dc455
+/webot-experimental-client-ui-claude-code-mods/summary:
+  en: 9fe0cbb8347db125
+  zh: 3b8dcd94398dbf20
+/webot-experimental-client-ui-claude-code-mods/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-experimental-client-ui-claude-code-mods/use-this-package:
+  en: ca73e7e3ee8f081b
+  zh: 9e288df88595a98c
+/webot-experimental-client-ui-claude-code-mods/understand-the-implementation:
+  en: 84e553fad0acc4e7
+  zh: 59e022f910b106ab
+/webot-experimental-client-ui-claude-code-mods/further-exploration:
+  en: 91836e5c80721c03
+  zh: 2e6c0107ba87e8d6
+/webot-experimental-client-ui-claude-code-mods/model-experience:
+  en: 628c0f0f837e8f43
+  zh: 63546356a4d74fda
+/webot-experimental-client-ui-claude-code-mods/model-experience/kv-cache-effect:
+  en: 60835eca1cee4e0e
+  zh: 045010345127cfbb
+/webot-experimental-client-ui-claude-code-mods/known-limitations-and-deferred-work:
+  en: 93eb37dfcac156eb
+  zh: 5043f1be81e1039a
+/webot-experimental-client-ui-claude-code-mods/known-limitations-and-deferred-work/dev-note:
+  en: 0225ba087c5266f3
+  zh: 0400e21a2683a23c

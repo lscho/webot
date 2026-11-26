@@ -1,0 +1,79 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write apps/desktop/README.md
+/:
+  en: 0d36989eb614345d
+  zh: a0a1a18c07621393
+/webot-desktop:
+  en: aa0af399bae985e6
+  zh: 1a39ebb349b8353c
+/webot-desktop/summary:
+  en: 7bc8bf30de693222
+  zh: e85993d8852b6cab
+/webot-desktop/table-of-contents:
+  en: 54c6d5748dda1ace
+  zh: 51c4f4f026fea7cc
+/webot-desktop/application-overview:
+  en: 40dea4cb65ce8dd0
+  zh: 06c42a22895c6d2c
+/webot-desktop/terminal-command:
+  en: 728761de569b93fa
+  zh: 9e4d3b009bb3f08d
+/webot-desktop/closing-the-window-and-quitting:
+  en: b0f253caf902e877
+  zh: 32e05c6a9a902e0e
+/webot-desktop/key-technical-decisions:
+  en: 334d59e388c76f39
+  zh: 42aaf305b8ad123f
+/webot-desktop/key-technical-decisions/bundled-workspace-dependencies:
+  en: a72e5aaa34081900
+  zh: 5d72fec34949bc04
+/webot-desktop/bundled-command-runtime:
+  en: 7a84660851f23ed3
+  zh: 739e7e0425d146e4
+/webot-desktop/installation-ownership:
+  en: 356583ee8c99965c
+  zh: c41b9f5c23f971d0
+/webot-desktop/installation-ownership/runtime-and-plugin-activation:
+  en: ad5dd0b0414c6d10
+  zh: 7faf9fe41c94caf6
+/webot-desktop/installation-ownership/host-environment:
+  en: 707704589db9648d
+  zh: 987498f3e89c3912
+/webot-desktop/develop:
+  en: 17e70b6d69b7c828
+  zh: 402c7ef0e28fcd22
+/webot-desktop/develop/startup-onboarding:
+  en: 00329a42c3a5dff3
+  zh: 135c4510c4de71f0
+/webot-desktop/develop/welcome-window-appearance:
+  en: b3a7d2718c296d76
+  zh: a45c7e4a74ffa184
+/webot-desktop/package:
+  en: 8a614b54233aa86d
+  zh: d4e8db548b33220f
+/webot-desktop/windows-installer-interface:
+  en: 41a3eca4350ee3c4
+  zh: 3b6b52bc94737027
+/webot-desktop/updates:
+  en: d88dbdabe18995da
+  zh: ab6e5c04425509e6
+/webot-desktop/updates/local-desktop-settings:
+  en: 7ab482b294b78409
+  zh: 92bbb4412844e8a0
+/webot-desktop/updates/mandatory-update-policy:
+  en: 9770e46dfce94222
+  zh: b4b4e117b6a82d8d
+/webot-desktop/updates/local-updater-qualification:
+  en: c9165b4885c47572
+  zh: 7c6358b2841a9705
+/webot-desktop/low-level-development-overrides:
+  en: 58d81513c5eca207
+  zh: ad9eeb9a1f235863
+/webot-desktop/known-limitations:
+  en: 53f97884da0eeb96
+  zh: b7e28f68b60e628c
+/webot-desktop/dev-note:
+  en: aa78d61b87365a8c
+  zh: c5789deb9f711ef5

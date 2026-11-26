@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.2-rc.1/ptc-scoped-repl-default/guide.md
+/:
+  en: cff145a993d30f0a
+  zh: 784a2ce78146a563
+/retained-node-ptc-runs-the-scoped-repl-by-default:
+  en: 03669440a6ffb7fc
+  zh: 974646e9a8085929
+/retained-node-ptc-runs-the-scoped-repl-by-default/change:
+  en: 5e9726b166dbc359
+  zh: 24361a45785dd24b
+/retained-node-ptc-runs-the-scoped-repl-by-default/migration:
+  en: dc245fdcc616fe11
+  zh: 5bf1ee2d57da14d5

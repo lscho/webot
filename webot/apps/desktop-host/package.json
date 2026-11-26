@@ -1,0 +1,44 @@
+{
+  "name": "@webot/desktop-host",
+  "description": "Private Node-mode host process for the Electron desktop application",
+  "version": "0.2.3-alpha.2",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "files": [
+    "lib/index.js",
+    "lib/cli.js"
+  ],
+  "dependencies": {
+    "koffi": "3.1.1",
+    "@webot/cordis": "workspace:~",
+    "@webot/cli": "workspace:*",
+    "@webot/agent": "workspace:*",
+    "@webot/app-boot": "workspace:*",
+    "@webot/client-connection": "workspace:*",
+    "@webot/host-webserver": "workspace:*",
+    "@webot/host-authentication-desktop": "workspace:*",
+    "@webot/jobs": "workspace:*",
+    "@webot/schedule": "workspace:*",
+    "@webot/deepseek-account": "workspace:*",
+    "@webot/workspace": "workspace:*",
+    "@webot/plugin-manager": "workspace:*"
+  },
+  "devDependencies": {
+    "ws": "^8.21.3",
+    "@types/ws": "^8.18.1",
+    "@webot/api-gateway": "workspace:*",
+    "@webot/api-remote-access": "workspace:*",
+    "@webot/typert-registry": "workspace:*",
+    "@webot/fs": "workspace:*",
+    "@webot/fs-local": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-persistence": "workspace:*",
+    "@webot/sandbox-policy": "workspace:*",
+    "@webot/util-workspace-path": "workspace:*",
+    "@webot/brand": "workspace:*",
+    "@webot/tool-executor-native": "workspace:*",
+    "@webot/api-workspace-files": "workspace:*"
+  }
+}

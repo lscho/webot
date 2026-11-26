@@ -1,0 +1,58 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/lsp/lsp-stdio/README.md
+/:
+  en: c9eac4288ae5293a
+  zh: fb718ad3c2da3e49
+/webot-lsp-stdio:
+  en: 3046223961aceb9f
+  zh: d0ffcc924100906f
+/webot-lsp-stdio/summary:
+  en: 45d194f3438a96f6
+  zh: ff275d22e3ceb91a
+/webot-lsp-stdio/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-lsp-stdio/use-this-package:
+  en: 62839d769c90e994
+  zh: 6b8ce84ce20973ad
+/webot-lsp-stdio/use-this-package/minimal-configuration:
+  en: fd5aad3e467f509d
+  zh: 18d71a80ff86dd6d
+/webot-lsp-stdio/use-this-package/what-a-query-does:
+  en: 41363baf8fdba020
+  zh: d1a6193b1aa813ba
+/webot-lsp-stdio/use-this-package/observable-success-and-failures:
+  en: 9eb8bcc51f3fb079
+  zh: d8b995fd0913c797
+/webot-lsp-stdio/use-this-package/security-boundary:
+  en: f1f7fef771bcaa6d
+  zh: f11dcf771a6fecfc
+/webot-lsp-stdio/understand-the-implementation:
+  en: 8a5efa64f5b12f88
+  zh: 451548c05c045c22
+/webot-lsp-stdio/understand-the-implementation/design-philosophy:
+  en: 7e5e63f993a287f2
+  zh: a5a01b22551e5d46
+/webot-lsp-stdio/understand-the-implementation/source-map:
+  en: 601baa446f830c66
+  zh: 8aaebaaae7081c82
+/webot-lsp-stdio/understand-the-implementation/protocol-behavior:
+  en: 0f9bac88ad9448b8
+  zh: f5d3a2e61a596003
+/webot-lsp-stdio/further-exploration:
+  en: 2ba5c66d67dde417
+  zh: 6563b7580d1d94dd
+/webot-lsp-stdio/model-experience:
+  en: e96244c89fed4919
+  zh: ddfa4f47bd7966cf
+/webot-lsp-stdio/model-experience/kv-cache-effect:
+  en: 96a3a9b667fcbae5
+  zh: c6c1d4d3c0eeb848
+/webot-lsp-stdio/known-limitations-and-deferred-work:
+  en: dc4fc5797b3b2d38
+  zh: f04e4159ce280218
+/webot-lsp-stdio/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

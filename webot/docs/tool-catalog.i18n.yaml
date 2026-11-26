@@ -1,0 +1,358 @@
+# Bilingual-pair consistency record for tool-catalog.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/tool-catalog.md
+/:
+  en: 0be8ffbf23193557
+  zh: ce2c69aa86875171
+/tool-schema-catalog:
+  en: ba6b56622fc5e9f3
+  zh: 1d9fb88f603c4b44
+/tool-schema-catalog/tool-package-map:
+  en: d649e34bbcbd8696
+  zh: 9c76bdcae915756c
+/tool-schema-catalog/webot-tool-session-control:
+  en: 8b70ec4c1a3b86c8
+  zh: 8b70ec4c1a3b86c8
+/tool-schema-catalog/webot-tool-session-control/session-send-message:
+  en: b631241230773c6b
+  zh: d6d5b26cbae13074
+/tool-schema-catalog/webot-plugin-manager:
+  en: 52b90c334502d80a
+  zh: 52b90c334502d80a
+/tool-schema-catalog/webot-plugin-manager/plugin-manager:
+  en: b9d62fdba9c1e700
+  zh: a3e87e8aeadf36a0
+/tool-schema-catalog/webot-plugin-market:
+  en: db83fd4559392724
+  zh: db83fd4559392724
+/tool-schema-catalog/webot-plugin-market/plugin-market:
+  en: 629fb5d6936f7c51
+  zh: deaab27d83b2e3df
+/tool-schema-catalog/webot-mcp-resources:
+  en: 45f928c84dfe810c
+  zh: 45f928c84dfe810c
+/tool-schema-catalog/webot-mcp-resources/list-mcp-resource-templates:
+  en: 96275ece9d040944
+  zh: 1fa9744642601ece
+/tool-schema-catalog/webot-mcp-resources/list-mcp-resources:
+  en: bf4236607199d61e
+  zh: 82f4f749dcabc89f
+/tool-schema-catalog/webot-mcp-resources/read-mcp-resource:
+  en: dea803e40770d1ab
+  zh: ed9c7886056264f5
+/tool-schema-catalog/webot-experimental-browser-use-stagehand-native:
+  en: f1a80c904cca9424
+  zh: f1a80c904cca9424
+/tool-schema-catalog/webot-experimental-browser-use-stagehand-native/stagehand-act:
+  en: c4b27bf62c534dcc
+  zh: 70c53824ed57ac23
+/tool-schema-catalog/webot-experimental-browser-use-stagehand-native/stagehand-extract:
+  en: ec7462ab99848155
+  zh: 632fe0249040708e
+/tool-schema-catalog/webot-experimental-browser-use-stagehand-native/stagehand-navigate:
+  en: ef97f063a037a006
+  zh: 27727ccc908e007f
+/tool-schema-catalog/webot-experimental-browser-use-stagehand-native/stagehand-observe:
+  en: 2068f1baa0a59e1b
+  zh: 5743c7b33e2c5ccb
+/tool-schema-catalog/webot-experimental-browser-use-stagehand-native/stagehand-screenshot:
+  en: 4910ab327694ee97
+  zh: 17e79e4366cb636d
+/tool-schema-catalog/webot-experimental-browser-use-stagehand-native/stagehand-tabs:
+  en: 2917191ea4c32b68
+  zh: a3b42336b458ef24
+/tool-schema-catalog/webot-tool-ask-user:
+  en: e8d6cfb8d96b63b9
+  zh: e8d6cfb8d96b63b9
+/tool-schema-catalog/webot-tool-ask-user/ask-user-question:
+  en: 4d1ed13f85f1ed7f
+  zh: 3346e25d66c09a05
+/tool-schema-catalog/webot-tool-executor-ptc:
+  en: 10ed4e6a79b3d3f5
+  zh: 10ed4e6a79b3d3f5
+/tool-schema-catalog/webot-tool-executor-ptc/run-code:
+  en: 567f01fdf9d6c031
+  zh: 3350fef57df7e17a
+/tool-schema-catalog/webot-plan-mode:
+  en: 60c6c648bbb3c868
+  zh: 60c6c648bbb3c868
+/tool-schema-catalog/webot-plan-mode/exit-plan-mode:
+  en: 560481dc23a1392a
+  zh: 2c6b2fd42d18a491
+/tool-schema-catalog/webot-tool-bash:
+  en: e5ccc28f5fc05ddf
+  zh: e5ccc28f5fc05ddf
+/tool-schema-catalog/webot-tool-bash/bash:
+  en: f327430093ca460a
+  zh: 6935c4122c190824
+/tool-schema-catalog/webot-tool-office:
+  en: 91d57d4114af8fe0
+  zh: 91d57d4114af8fe0
+/tool-schema-catalog/webot-tool-office/office-convert:
+  en: e63dea0f631fbb15
+  zh: c564452c0ae91632
+/tool-schema-catalog/webot-tool-office/office-recalculate:
+  en: 27a0ac973b1b9387
+  zh: 29b4dd44a3a6b1ef
+/tool-schema-catalog/webot-tool-office/office-render:
+  en: 7cdbdaf0b594db97
+  zh: 8d482e761fbf7ce8
+/tool-schema-catalog/webot-tool-present:
+  en: bacb65d54ebd5392
+  zh: bacb65d54ebd5392
+/tool-schema-catalog/webot-tool-present/present:
+  en: a76d855da15eb4b5
+  zh: 3a5f6b8d8545b8ed
+/tool-schema-catalog/webot-tool-pwsh:
+  en: e48bb1b3f2ca7aa8
+  zh: e48bb1b3f2ca7aa8
+/tool-schema-catalog/webot-tool-pwsh/pwsh:
+  en: e4a3cf1896b1bbdb
+  zh: 8c610e367081cb51
+/tool-schema-catalog/webot-tool-cordis:
+  en: efa7f4344517df74
+  zh: efa7f4344517df74
+/tool-schema-catalog/webot-tool-cordis/cordis-inspect:
+  en: 4318bc92f2c4255e
+  zh: a28c1a04c5774ac3
+/tool-schema-catalog/webot-tool-bash-persistent:
+  en: 5a929e272578b169
+  zh: 5a929e272578b169
+/tool-schema-catalog/webot-tool-bash-persistent/bash:
+  en: 9e8330f4ff855db1
+  zh: 4d5c668a25394c93
+/tool-schema-catalog/webot-tool-pwsh-persistent:
+  en: 86a80849cc57ea5c
+  zh: 86a80849cc57ea5c
+/tool-schema-catalog/webot-tool-pwsh-persistent/pwsh:
+  en: cac933d1f6f84298
+  zh: 38be199de6152ff9
+/tool-schema-catalog/webot-tool-str-replace-editor:
+  en: 86f711ffb0eb50f8
+  zh: 86f711ffb0eb50f8
+/tool-schema-catalog/webot-tool-str-replace-editor/str-replace-editor:
+  en: 8c3544f3e4c574ed
+  zh: 5db2460f1a7d185e
+/tool-schema-catalog/webot-tool-fs:
+  en: 4e0f3ac4a9b6c9db
+  zh: 4e0f3ac4a9b6c9db
+/tool-schema-catalog/webot-tool-fs/apply-patch:
+  en: 50b4939c9a1d96ac
+  zh: e733cc1156e2853c
+/tool-schema-catalog/webot-tool-fs/edit:
+  en: 5b6a252adde51af6
+  zh: 7aa172a5d8b9cbd2
+/tool-schema-catalog/webot-tool-fs/read:
+  en: 94bfc5b03c63baef
+  zh: 339338a0e74696c3
+/tool-schema-catalog/webot-tool-fs/read-image:
+  en: f6f7a1140066ce04
+  zh: d528e01a0939795a
+/tool-schema-catalog/webot-tool-fs/write:
+  en: a616a8ad1b21b094
+  zh: 303313c3bc94214c
+/tool-schema-catalog/webot-tool-fs-search:
+  en: 1492a07f5edcadde
+  zh: 1492a07f5edcadde
+/tool-schema-catalog/webot-tool-fs-search/glob:
+  en: 3ba734ba7852cdd5
+  zh: c6ce31ff2c195520
+/tool-schema-catalog/webot-tool-fs-search/grep:
+  en: 50aba848cc8573ae
+  zh: 50e6f3966a037fd5
+/tool-schema-catalog/webot-tool-terminal:
+  en: e2263f9ddae1749e
+  zh: e2263f9ddae1749e
+/tool-schema-catalog/webot-tool-terminal/terminal-close:
+  en: 4da73ab1c95aadc6
+  zh: 998471bc4f5af00a
+/tool-schema-catalog/webot-tool-terminal/terminal-list:
+  en: 4cde2b1d38f93e04
+  zh: 2c93f43d54ec9da2
+/tool-schema-catalog/webot-tool-terminal/terminal-open:
+  en: 7051c20587ae426d
+  zh: 39a6aad70d643fbc
+/tool-schema-catalog/webot-tool-terminal/terminal-read:
+  en: 833b47cca9b00b9d
+  zh: 24b3db5b48f0446a
+/tool-schema-catalog/webot-tool-terminal/terminal-send:
+  en: 60a8805611533884
+  zh: 50e4ac6e7f7b9b0a
+/tool-schema-catalog/webot-tool-terminal/terminal-signal:
+  en: 663b9def1c1596cf
+  zh: 0189344849b3e8e1
+/tool-schema-catalog/webot-terminal-panel:
+  en: 6dd902cbd31dcbc9
+  zh: 6dd902cbd31dcbc9
+/tool-schema-catalog/webot-terminal-panel/user-terminal-list:
+  en: cf8134d5a4b5205e
+  zh: 4c435304529c4fcd
+/tool-schema-catalog/webot-terminal-panel/user-terminal-read:
+  en: 57f572a66f75b892
+  zh: db7bad35017ba75d
+/tool-schema-catalog/webot-tool-goal:
+  en: 08d71892e3504671
+  zh: 08d71892e3504671
+/tool-schema-catalog/webot-tool-goal/create-goal:
+  en: 9ae877cdf8a641a3
+  zh: f83c3c09e80e4190
+/tool-schema-catalog/webot-tool-goal/get-goal:
+  en: 0b517f13dfde11fe
+  zh: b7ee7482e8ecde56
+/tool-schema-catalog/webot-tool-goal/update-goal:
+  en: f9484bbf1bcb00a6
+  zh: d8f839ff80551c6c
+/tool-schema-catalog/webot-tool-schedule:
+  en: e96ee0e6498483de
+  zh: e96ee0e6498483de
+/tool-schema-catalog/webot-tool-schedule/schedule-create:
+  en: 7237e492f01fb8fb
+  zh: 2fd2bea81919baf6
+/tool-schema-catalog/webot-tool-schedule/schedule-edit:
+  en: 08db239b9e1c3e8f
+  zh: c3860a8f20a01965
+/tool-schema-catalog/webot-tool-schedule/schedule-list:
+  en: e2c657d431fd02a8
+  zh: 7651bf05938eff69
+/tool-schema-catalog/webot-tool-schedule/schedule-view:
+  en: 00f1f71acab5a9d8
+  zh: 2c87c8f32c326239
+/tool-schema-catalog/webot-tool-lsp:
+  en: 086e1f8b0e072125
+  zh: 086e1f8b0e072125
+/tool-schema-catalog/webot-tool-lsp/lsp:
+  en: bd5d802d0eb31651
+  zh: 2a84b91a5dc177ef
+/tool-schema-catalog/webot-tool-ralph:
+  en: 60dae58b4686dc2d
+  zh: 60dae58b4686dc2d
+/tool-schema-catalog/webot-tool-ralph/ralph:
+  en: 1fa7abbf98e1e0bb
+  zh: 0f0cfde67e89e24e
+/tool-schema-catalog/webot-tool-skill:
+  en: 576512f786be9fd2
+  zh: 576512f786be9fd2
+/tool-schema-catalog/webot-tool-skill/skill:
+  en: 7f3dce42ae31fc62
+  zh: c594bf0460a12a8e
+/tool-schema-catalog/webot-tool-session-list:
+  en: 0bbe740b7268589e
+  zh: 0bbe740b7268589e
+/tool-schema-catalog/webot-tool-session-list/list-session:
+  en: 8a04c79a2d8ef256
+  zh: 06e93b69aa95c6e9
+/tool-schema-catalog/webot-tool-session-list/list-workspace:
+  en: f8c2754dbd9c44b4
+  zh: 77082eb16a209313
+/tool-schema-catalog/webot-tool-session-query:
+  en: f4298286c0619a9d
+  zh: f4298286c0619a9d
+/tool-schema-catalog/webot-tool-session-query/session-event-read:
+  en: 285bab0bd6b50949
+  zh: 9c839e05237a7226
+/tool-schema-catalog/webot-tool-session-query/session-event-search:
+  en: 5cd9f05b83f5797e
+  zh: dc6880566b0c5138
+/tool-schema-catalog/webot-tool-session-query/session-event-trace:
+  en: de64e837459d7313
+  zh: 60bfcb3691ab862c
+/tool-schema-catalog/webot-tool-session-query/session-search:
+  en: c7bc2ee2892bf0e9
+  zh: 1cd6a5d6f7494ca1
+/tool-schema-catalog/webot-tool-session-query/session-trace:
+  en: 8258ad07de128c37
+  zh: b571e94f0673b9b8
+/tool-schema-catalog/webot-experimental-tool-subagent-oar:
+  en: c16ca4cba476c78d
+  zh: c16ca4cba476c78d
+/tool-schema-catalog/webot-experimental-tool-subagent-oar/subagent-oar:
+  en: f058fcdec8e8e947
+  zh: 37dac28d5313c238
+/tool-schema-catalog/webot-tool-subagent:
+  en: faea5f419a4e5640
+  zh: faea5f419a4e5640
+/tool-schema-catalog/webot-tool-subagent/list-subagent-models:
+  en: 1fa8a23ffccd029f
+  zh: 5d1b9d618976d580
+/tool-schema-catalog/webot-tool-subagent/subagent:
+  en: 88d5ef472d3077f5
+  zh: 394260831ba5471d
+/tool-schema-catalog/webot-tool-subagent-control:
+  en: 164b9702ca94d5c6
+  zh: 164b9702ca94d5c6
+/tool-schema-catalog/webot-tool-subagent-control/interrupt-agent:
+  en: a622b15cc2598d51
+  zh: ece4b2af6a11c49c
+/tool-schema-catalog/webot-tool-subagent-control/list-agents:
+  en: c2a47635c43913a4
+  zh: 39880ac5f8dbf032
+/tool-schema-catalog/webot-tool-subagent-control/send-message:
+  en: b53326fedeab850d
+  zh: ecb75b6ce31da009
+/tool-schema-catalog/webot-tool-subagent-control/wait-agent:
+  en: f0bfef2619feac9b
+  zh: eae2bed37f3c9515
+/tool-schema-catalog/webot-tool-jobs:
+  en: f394f6809b4b8d80
+  zh: f394f6809b4b8d80
+/tool-schema-catalog/webot-tool-jobs/job-kill:
+  en: 14294cc1988ae768
+  zh: 80a9152bdc02723f
+/tool-schema-catalog/webot-tool-jobs/job-list:
+  en: 0c37fb1fed979d72
+  zh: 5ea9d07f5a4a8a6c
+/tool-schema-catalog/webot-tool-jobs/job-output:
+  en: bafac0d006cd557f
+  zh: 30b9a82a4a8b2aa7
+/tool-schema-catalog/webot-tool-agent-team:
+  en: d36f592d8e30e7f7
+  zh: d36f592d8e30e7f7
+/tool-schema-catalog/webot-tool-agent-team/team-task-create:
+  en: ac9ed819b705b4b8
+  zh: 306477d2d457369a
+/tool-schema-catalog/webot-tool-agent-team/team-task-get:
+  en: bca1abf330638c19
+  zh: 903bfa977f75c046
+/tool-schema-catalog/webot-tool-agent-team/team-task-list:
+  en: 8001eda7e9ff6a25
+  zh: 2414761029f21404
+/tool-schema-catalog/webot-tool-agent-team/team-task-update:
+  en: 1dc3a634d97a8000
+  zh: faa595da78be679c
+/tool-schema-catalog/webot-tool-todo:
+  en: 136d69f63cd9a430
+  zh: 136d69f63cd9a430
+/tool-schema-catalog/webot-tool-todo/todo-write:
+  en: bd29305a29577602
+  zh: 706e79b55bdf2ef5
+/tool-schema-catalog/webot-experimental-tool-worktree:
+  en: 1bb92037ed0b5e55
+  zh: 1bb92037ed0b5e55
+/tool-schema-catalog/webot-experimental-tool-worktree/enter-worktree:
+  en: fb9a393b6fe3523f
+  zh: 02de205e99537ef2
+/tool-schema-catalog/webot-experimental-tool-worktree/exit-worktree:
+  en: 79a8f518b07a0cee
+  zh: 32a480ad7b82a817
+/tool-schema-catalog/webot-tool-workflow:
+  en: 4759e773824d6262
+  zh: 4759e773824d6262
+/tool-schema-catalog/webot-tool-workflow/workflow:
+  en: 282df8306a6bc87f
+  zh: 5f2d4cfe31cb47d1
+/tool-schema-catalog/webot-tool-workspace-dependencies:
+  en: f14160f0dc87b02f
+  zh: f14160f0dc87b02f
+/tool-schema-catalog/webot-tool-workspace-dependencies/load-workspace-dependencies:
+  en: 9b90d4f79e5b9558
+  zh: 09b9f16707f1bcc7
+/tool-schema-catalog/webot-tool-web:
+  en: 3f19a0aa41b8ac07
+  zh: 3f19a0aa41b8ac07
+/tool-schema-catalog/webot-tool-web/web-fetch:
+  en: 8673f203aea9bdf2
+  zh: 4e17783ffdf34c83
+/tool-schema-catalog/webot-tool-web/web-search:
+  en: cc1ad38bf0006710
+  zh: 324eacb827a09e93

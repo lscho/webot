@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-09-15-shipped-optional-bundles.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/process/2026-09-15-shipped-optional-bundles.md
+/agent-note-ship-optional-bundles-with-the-installation:
+  en: 9a2495fb026651f4
+  zh: 9d868748929859e0
+/agent-note-ship-optional-bundles-with-the-installation/problem:
+  en: 0ae22e7786bb789d
+  zh: a79fb72d316cc953
+/agent-note-ship-optional-bundles-with-the-installation/decision:
+  en: e4ecfa61b6f71d8c
+  zh: a33d16e5843cf097
+/agent-note-ship-optional-bundles-with-the-installation/alternatives-considered:
+  en: e7e8d888e00cac19
+  zh: c8e87262716810c4
+/agent-note-ship-optional-bundles-with-the-installation/consequences:
+  en: 4a9d3a049a605150
+  zh: 67b50bbc9f7f4bb0

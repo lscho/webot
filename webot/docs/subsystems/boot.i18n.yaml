@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for boot.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/subsystems/boot.md
+/profile-management:
+  en: e6d7b9f12f9c74e5
+  zh: f7ace8d3272aaa0b
+/profile-management/management-records:
+  en: bbe19410462b4891
+  zh: 5e80307a2a03d393
+/profile-management/market-records:
+  en: ac977b37110194d6
+  zh: 2eaa64b218b77daf
+/profile-management/profile-reconciliation:
+  en: 42a093314af774d4
+  zh: 7c1784a3af02b31c

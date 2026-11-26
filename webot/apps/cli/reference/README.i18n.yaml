@@ -1,0 +1,31 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write apps/cli/reference/README.md
+/webot-cli-behavior-reference:
+  en: 4a22ac1dfa534286
+  zh: 84c32941b21768dc
+/webot-cli-behavior-reference/profile-boot:
+  en: a2925f3e79824208
+  zh: a589404faaa0e0fd
+/webot-cli-behavior-reference/profile-boot/app-arguments:
+  en: 8855e8b0f5574745
+  zh: db087ba786bfd8c3
+/webot-cli-behavior-reference/profile-boot/config-schema-dump:
+  en: 835419e790beb74b
+  zh: d85b8788f81d6c74
+/webot-cli-behavior-reference/startup-diagnostics:
+  en: d00d7138a80cbcbd
+  zh: 1b59effe3c4a58b2
+/webot-cli-behavior-reference/plugin-management:
+  en: e16846d27b13d31d
+  zh: 175daed914dfd45c
+/webot-cli-behavior-reference/web-profile:
+  en: 46a8d727b14f51db
+  zh: 550bd3fec548ba47
+/webot-cli-behavior-reference/shared-deployment-behavior:
+  en: fb1085155509bd2f
+  zh: 073ff6832e36efc8
+/webot-cli-behavior-reference/source-execution:
+  en: b3c431fef46c1472
+  zh: 585c9aa20a52261a

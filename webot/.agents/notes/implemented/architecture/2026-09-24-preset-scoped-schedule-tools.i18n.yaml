@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-09-24-preset-scoped-schedule-tools.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-24-preset-scoped-schedule-tools.md
+/agent-note-preset-scoped-schedule-tools:
+  en: 75faba15438af366
+  zh: b966d8357914f01f
+/agent-note-preset-scoped-schedule-tools/problem:
+  en: 27b4d1d25cd1c178
+  zh: 3ddc4d9a09b6182d
+/agent-note-preset-scoped-schedule-tools/decision:
+  en: 069c738b39f188fb
+  zh: bbed481c1f2daf81
+/agent-note-preset-scoped-schedule-tools/alternatives-considered:
+  en: 5cfe619038339caa
+  zh: c2d2651d304d867c
+/agent-note-preset-scoped-schedule-tools/consequences:
+  en: b94f05d4a085388e
+  zh: cfde97ba744f19f1
+/agent-note-preset-scoped-schedule-tools/testing:
+  en: 05080859ac790524
+  zh: 4b220c10da961608

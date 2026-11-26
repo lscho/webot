@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-09-21-experimental-capabilities-as-optional-bundles.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-21-experimental-capabilities-as-optional-bundles.md
+/agent-note-ship-experimental-capabilities-as-optional-bundles:
+  en: 3f5cd14b9fe5b638
+  zh: 20530c67ee69fdec
+/agent-note-ship-experimental-capabilities-as-optional-bundles/problem:
+  en: 2ba6c43b20a3d347
+  zh: 5647179ddaa38ad9
+/agent-note-ship-experimental-capabilities-as-optional-bundles/decision:
+  en: c96ad9d95b4b0773
+  zh: 0fd06bf7dd05b3c5
+/agent-note-ship-experimental-capabilities-as-optional-bundles/alternatives-considered:
+  en: d6f40bf02df37ab7
+  zh: e5b85ce9d41e8754
+/agent-note-ship-experimental-capabilities-as-optional-bundles/consequences:
+  en: 327879e3f42d0e04
+  zh: f4b169d70aa34177

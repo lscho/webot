@@ -1,0 +1,40 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/session/README.md
+/:
+  en: d25a10c0307d906a
+  zh: 90e5c30c3cef1f01
+/session-durable-session-data-plane:
+  en: a64336dd312588c8
+  zh: 03c81bc33cc674ae
+/session-durable-session-data-plane/summary:
+  en: 6d7d0b1cb13c92fe
+  zh: 8593a23dd4ce3ef2
+/session-durable-session-data-plane/table-of-contents:
+  en: 1eb35b015a6c423f
+  zh: a8a3dceee2c9e943
+/session-durable-session-data-plane/packages:
+  en: da3210529eedca2c
+  zh: 0a0b0aaa56a1ad18
+/session-durable-session-data-plane/packages/persistence:
+  en: 746b5ec94a9da146
+  zh: cd47573fbf1319aa
+/session-durable-session-data-plane/packages/projection:
+  en: 84bf290878b342ec
+  zh: 1794b8989858e84e
+/session-durable-session-data-plane/packages/messaging:
+  en: 96cb7579937154d5
+  zh: 259db5d17689344a
+/session-durable-session-data-plane/packages/titles:
+  en: c3a36fe2d494d9b3
+  zh: a968851669e10fad
+/session-durable-session-data-plane/packages/telemetry:
+  en: 45980dfe473028d8
+  zh: 317895e1546fb8eb
+/session-durable-session-data-plane/related-documentation:
+  en: b3d90547538504c4
+  zh: 931e22dc49c34188
+/session-durable-session-data-plane/dev-note:
+  en: b75c8458928b72b9
+  zh: 003ba4e17b4b5269

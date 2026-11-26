@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for claude-code-mods.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/subsystems/claude-code-mods.md
+/claude-code-mods-compatibility:
+  en: f89eddfda65b5bd7
+  zh: f98682184e8b1a70
+/claude-code-mods-compatibility/packaging-and-loading:
+  en: e9c814771baf0622
+  zh: 2432bef054cffcc7
+/claude-code-mods-compatibility/events:
+  en: d0d575585010aa81
+  zh: ab5c6edf0a593fd5
+/claude-code-mods-compatibility/the-chain:
+  en: 111c186536345342
+  zh: 8ddc81c78c05a840
+/claude-code-mods-compatibility/members:
+  en: 11c3d07e9deea30a
+  zh: 3a47a1114869d845
+/claude-code-mods-compatibility/drawing:
+  en: 1bd1a60970fcf426
+  zh: 8f6a8e069f742fb7
+/claude-code-mods-compatibility/testing:
+  en: c3711ed9696be494
+  zh: c23da1080f534ad9
+/claude-code-mods-compatibility/the-example-mods:
+  en: b3ef5ea831c5c48f
+  zh: fa64186430e7c772

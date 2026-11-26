@@ -1,0 +1,40 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-dockkit/README.md
+/:
+  en: 473510e024f42eaf
+  zh: 3fd516932697b308
+/webot-client-ui-dockkit:
+  en: b0aaa36d15726585
+  zh: 716bd6a12a98a36f
+/webot-client-ui-dockkit/summary:
+  en: 3ee4584a73215ef4
+  zh: 051170a6d0993fa5
+/webot-client-ui-dockkit/table-of-contents:
+  en: 42038fdc402b9c2a
+  zh: 99890f8f908624ce
+/webot-client-ui-dockkit/the-two-layers:
+  en: 718f52cfce426009
+  zh: e8282e2e3713d242
+/webot-client-ui-dockkit/embedding-it:
+  en: 5e025290e8881fa8
+  zh: 2bc9c3ff83914241
+/webot-client-ui-dockkit/interaction-rules-worth-keeping:
+  en: a34ab619b8c1d740
+  zh: b645bb7600e640db
+/webot-client-ui-dockkit/build-shape:
+  en: 6e7626d2d7ae912c
+  zh: 9567cc8097db2ea8
+/webot-client-ui-dockkit/model-experience:
+  en: cdebb91645623401
+  zh: fe262db316714fa8
+/webot-client-ui-dockkit/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: f57cc48a1b5cbfa9
+/webot-client-ui-dockkit/known-limitations-and-deferred-work:
+  en: eb44edbaf45e1b62
+  zh: 3fcfb01054ceacc7
+/webot-client-ui-dockkit/known-limitations-and-deferred-work/dev-note:
+  en: b5c212fe41bc2772
+  zh: 4d4aede354441dc8

@@ -1,0 +1,27 @@
+- insert:
+    - id: preset-delegate-a
+      name: '@webot/agent-preset'
+      config:
+        id: delegate-a
+        plugins:
+          - name: '@webot/tool-subagent'
+            config:
+              provider: spawn
+              allowedAgentPresets: [standard, ptc, minimal]
+          - name: '@webot/tool-subagent'
+            config:
+              provider: fork
+              toolName: subagent_fork
+    - id: preset-delegate-b
+      name: '@webot/agent-preset'
+      config:
+        id: delegate-b
+        plugins:
+          - name: '@webot/tool-subagent'
+            config:
+              provider: spawn
+              allowedAgentPresets: [standard, ptc, minimal]
+          - name: '@webot/tool-subagent'
+            config:
+              provider: fork
+              toolName: subagent_fork

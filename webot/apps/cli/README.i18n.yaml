@@ -1,0 +1,25 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write apps/cli/README.md
+/webot-cli:
+  en: 81301fb6c9f4ac68
+  zh: d424e44a7ab1a18f
+/webot-cli/entry-modes:
+  en: 9122872d31920f0c
+  zh: 02bef7bca32cd834
+/webot-cli/app-arguments:
+  en: 7725e6ebb56b24e9
+  zh: 65cf65e8137f206f
+/webot-cli/profiles:
+  en: ba35f6dbdf5b4345
+  zh: 7859f19fdf865c77
+/webot-cli/optional-overlays:
+  en: 0870fdfe05f07db8
+  zh: 031177f6f7ecd28d
+/webot-cli/installed-payload:
+  en: c19f3d56f611f173
+  zh: 5002a7a318414960
+/webot-cli/development:
+  en: c12d7f15390f0068
+  zh: ca23493efe7a1d46

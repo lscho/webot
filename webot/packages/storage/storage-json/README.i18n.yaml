@@ -1,0 +1,64 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/storage/storage-json/README.md
+/:
+  en: 322dcc67eb62e0eb
+  zh: 456d6b3d2514c508
+/webot-storage-json:
+  en: c57cf5b07a61ffc7
+  zh: 7c18c7fb63eb0ea9
+/webot-storage-json/summary:
+  en: 49b3a63b166f5be5
+  zh: 2c7053365d8f7be8
+/webot-storage-json/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-storage-json/use-this-package:
+  en: 87ddc847b7024cac
+  zh: 6e97d0f216587d5b
+/webot-storage-json/use-this-package/when-to-choose-it:
+  en: 40e60fa139e0d6f6
+  zh: 0c4ce58c26ee4bf7
+/webot-storage-json/use-this-package/configuration:
+  en: a28ce1e87b4c80c4
+  zh: 66fd94533cc06645
+/webot-storage-json/use-this-package/observable-behavior:
+  en: 35bb280bf44f6bbd
+  zh: 4bbc357ed2d295e9
+/webot-storage-json/understand-the-implementation:
+  en: b7d222309b3e5438
+  zh: 807c7314ee341d94
+/webot-storage-json/understand-the-implementation/design-concept:
+  en: 975a4b005d9f8d0d
+  zh: 71127701477ae358
+/webot-storage-json/understand-the-implementation/file-formats:
+  en: b3de0a697db4f916
+  zh: 56b26f7823392bd5
+/webot-storage-json/understand-the-implementation/source-map:
+  en: 77af81b16be4613e
+  zh: 29cb5047fa82d12a
+/webot-storage-json/further-exploration:
+  en: 27ef5b244e62d89b
+  zh: 01039a1d43d3b5fb
+/webot-storage-json/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-storage-json/model-experience/stored-domain-records:
+  en: c5d5ffaf6b114f3e
+  zh: 97db23b0b14ff1c0
+/webot-storage-json/model-experience/stored-domain-records/what-the-model-sees:
+  en: d0798e9e30583b55
+  zh: 968f7f595b4bf1ff
+/webot-storage-json/model-experience/stored-domain-records/token-effect:
+  en: 592ed887c69e5c46
+  zh: cb9be9de6e38db55
+/webot-storage-json/model-experience/stored-domain-records/kv-cache-effect:
+  en: c13c59d13a5f1651
+  zh: 5aab838ae3ff5324
+/webot-storage-json/known-limitations-and-deferred-work:
+  en: 073ca8d8c9bb8123
+  zh: 088ca8438f11ce6c
+/webot-storage-json/known-limitations-and-deferred-work/dev-note:
+  en: dd40dd4cb9109aea
+  zh: 3fd79d2242eccadb

@@ -1,0 +1,28 @@
+# Webot trims webot product surfaces that do not belong in a WeChat control agent.
+
+# Personalized recommendations: the card below an answer, both recommendation
+# kinds that feed it, and the Settings switch rendered by its client half.
+- id: action-cards
+  disabled: true
+- id: client-ui-action-cards
+  disabled: true
+- id: creation-recommendations
+  disabled: true
+- id: client-ui-creation-recommendations
+  disabled: true
+- id: plugin-recommendations
+  disabled: true
+- id: client-ui-plugin-recommendations
+  disabled: true
+
+# Uploading Session Log content with official DeepSeek API requests, plus its
+# General Settings switch. Webot uses the local Magpie gateway and keeps all
+# session data on this machine.
+- id: session-log-deepseek
+  disabled: true
+- id: ui-settings-session-log
+  disabled: true
+
+- insert:
+    - id: webot-demo
+      name: '/Users/lscho/www/webot/webot/scratch-webot/src/plugin.ts'

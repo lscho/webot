@@ -1,0 +1,52 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-tool/README.md
+/:
+  en: f68495ab89d9a68e
+  zh: 0b1b877698c945ef
+/webot-client-ui-tool:
+  en: d3c8584af7e89318
+  zh: 96e3742a414e6dc1
+/webot-client-ui-tool/summary:
+  en: 0a383272538e6380
+  zh: 716a8dcfd6b3dd68
+/webot-client-ui-tool/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-client-ui-tool/use-this-package:
+  en: 8fc95f29f86ae3c5
+  zh: d00f1c7ea2f07420
+/webot-client-ui-tool/use-this-package/registering-a-business-tool-view:
+  en: 3dd6bd71dfc5527d
+  zh: 9fe3c2135014bb7b
+/webot-client-ui-tool/use-this-package/built-in-views:
+  en: 43167738b89ad5f9
+  zh: abe0b9245957bd92
+/webot-client-ui-tool/understand-the-implementation:
+  en: e5529d3c0f8e0c08
+  zh: 2356087b23f6ea1a
+/webot-client-ui-tool/understand-the-implementation/rendering-contract:
+  en: c6d81ac9bada8083
+  zh: 12375333ad663efa
+/webot-client-ui-tool/understand-the-implementation/cards:
+  en: 06c6689bf34fce32
+  zh: 889f30ffb7963ae2
+/webot-client-ui-tool/understand-the-implementation/declared-optional-capabilities:
+  en: c1926deb4e5f3734
+  zh: c5845f465b94a459
+/webot-client-ui-tool/further-exploration:
+  en: 129a3790af2712ff
+  zh: c10100bc21fe3c62
+/webot-client-ui-tool/model-experience:
+  en: 1e5e72dd269855d5
+  zh: 81a4756d460e3af9
+/webot-client-ui-tool/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: de54f3467ef3b9be
+/webot-client-ui-tool/known-limitations-and-deferred-work:
+  en: 49f7008105e804df
+  zh: e773f101126b01b4
+/webot-client-ui-tool/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

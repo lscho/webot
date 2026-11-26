@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-09-30-session-list-host-fairness.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/bug-fix/2026-09-30-session-list-host-fairness.md
+/agent-note-time-sliced-session-list-work:
+  en: 0c7eac4c4232e892
+  zh: 53c6d2d42b758d05
+/agent-note-time-sliced-session-list-work/problem:
+  en: 5ee132d1d44f463b
+  zh: 45589b49771d49e1
+/agent-note-time-sliced-session-list-work/decision:
+  en: b4ec66728bcb9b31
+  zh: 519055519e44ef54
+/agent-note-time-sliced-session-list-work/measurement-and-calibration:
+  en: b6a6b6764d12d037
+  zh: 4e967c5c6bbaea94
+/agent-note-time-sliced-session-list-work/alternatives-considered:
+  en: a2f441a550c0ed7e
+  zh: 05e8bfd584217103
+/agent-note-time-sliced-session-list-work/consequences:
+  en: 5fd10d559a120ae6
+  zh: a56f45b77ce1f4e6

@@ -1,0 +1,109 @@
+{
+  "name": "@webot/session-reference",
+  "description": "Cross-session snapshot references and durable untrusted model context (ctx.sessionReferenceResolver)",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/context/session-reference"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./typert": {
+      "types": "./lib/typert.host.d.ts",
+      "default": "./lib/typert.host.js"
+    },
+    "./remote": {
+      "types": "./lib/typert.remote-client.d.ts",
+      "default": "./lib/typert.remote-client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/util-text-search": "workspace:*",
+    "@webot/util-values": "workspace:*",
+    "@webot/schemastery": "workspace:~",
+    "zod": "4.6.6"
+  },
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/compaction": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/output-retention": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/session-projection-cache": "workspace:*",
+    "@webot/session-query": "workspace:*",
+    "@webot/session-title": "workspace:*",
+    "@webot/spill": "workspace:*",
+    "@webot/subagent": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/typert-protocol": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@webot/spill": {
+      "optional": true
+    },
+    "@webot/session-projection-cache": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/cordis-plugin-include": "workspace:~",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/compaction": "workspace:*",
+    "@webot/fs-local": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/output-retention": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/session-projection-cache": "workspace:*",
+    "@webot/session-query": "workspace:*",
+    "@webot/session-query-sqlite": "workspace:*",
+    "@webot/session-title": "workspace:*",
+    "@webot/spill": "workspace:*",
+    "@webot/subagent": "workspace:*",
+    "@webot/spill-local": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/tool-executor-native": "workspace:*",
+    "@webot/tool-fs": "workspace:*",
+    "@webot/tool-testkit": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/typert-protocol": "workspace:*",
+    "@webot/working-directory": "workspace:*"
+  }
+}

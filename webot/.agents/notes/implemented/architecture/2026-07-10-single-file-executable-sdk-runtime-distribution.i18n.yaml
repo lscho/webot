@@ -1,0 +1,43 @@
+# Bilingual-pair consistency record for 2026-07-10-single-file-executable-sdk-runtime-distribution.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-07-10-single-file-executable-sdk-runtime-distribution.md
+/agent-note-single-file-executable-sdk-runtime-distribution-single-exe:
+  en: 49b79a5b6779af73
+  zh: acaaa2ef2bd91548
+/agent-note-single-file-executable-sdk-runtime-distribution-single-exe/problem:
+  en: 112178b76e5209f6
+  zh: 68726254ae530566
+/agent-note-single-file-executable-sdk-runtime-distribution-single-exe/decision:
+  en: a15c7c13f167e5ac
+  zh: 63bcc2ef60c2f344
+/agent-note-single-file-executable-sdk-runtime-distribution-single-exe/decision/packaging-route-yao-pkg-pkg-s-sea-mode:
+  en: da2d0e038a0cab9d
+  zh: 495c770640264c1d
+/agent-note-single-file-executable-sdk-runtime-distribution-single-exe/decision/the-serving-interface-is-a-plugin-inside-the-dsh-application:
+  en: caa903a91b37d5c1
+  zh: b311d51e66cb7e41
+/agent-note-single-file-executable-sdk-runtime-distribution-single-exe/decision/plugin-resolution-the-vfs-holds-a-real-package-tree-the-closure-manifest-is-the-deploy-root:
+  en: eadace16cf36c256
+  zh: 8953bfa02c31d72f
+/agent-note-single-file-executable-sdk-runtime-distribution-single-exe/decision/build-pipeline-and-artifacts:
+  en: 70737b0a4c8e3fc0
+  zh: 56054ada98b87790
+/agent-note-single-file-executable-sdk-runtime-distribution-single-exe/decision/python-sdk-distribution-two-carriers-exe-for-production-node-for-development:
+  en: 774ce47ddf2cbd1f
+  zh: 8c332eaf52b0b53a
+/agent-note-single-file-executable-sdk-runtime-distribution-single-exe/decision/naming-lineage:
+  en: 31a5aecb8bf828bb
+  zh: 2dffb6fd2e0f8194
+/agent-note-single-file-executable-sdk-runtime-distribution-single-exe/packaged-workflow-and-code-execution:
+  en: 6307ca3b5252ff5e
+  zh: 3184cfe08da97a3d
+/agent-note-single-file-executable-sdk-runtime-distribution-single-exe/testing:
+  en: bde72cbd22b818c1
+  zh: f84e6707887a3564
+/agent-note-single-file-executable-sdk-runtime-distribution-single-exe/alternatives-considered:
+  en: 50d965ca81a401ba
+  zh: 0c6296245b97b9ac
+/agent-note-single-file-executable-sdk-runtime-distribution-single-exe/consequences:
+  en: 601a72b3a7a91fe4
+  zh: 5baaa866e789923e

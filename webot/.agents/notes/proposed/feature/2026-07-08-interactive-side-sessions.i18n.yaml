@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-07-08-interactive-side-sessions.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/proposed/feature/2026-07-08-interactive-side-sessions.md
+/agent-note-interactive-side-sessions-and-merge-back:
+  en: 9a5c32d373a15656
+  zh: f5678197e92279c9
+/agent-note-interactive-side-sessions-and-merge-back/problem:
+  en: 2263e0276c39923c
+  zh: 3dff547e4fe80864
+/agent-note-interactive-side-sessions-and-merge-back/proposal:
+  en: a06a3009a14d0c6c
+  zh: e5526bd97746319f
+/agent-note-interactive-side-sessions-and-merge-back/alternatives-considered:
+  en: de50cab213a61b91
+  zh: 85b912193092dfe2
+/agent-note-interactive-side-sessions-and-merge-back/acceptance-criteria:
+  en: 3dbfd9c97279519f
+  zh: 719f54d2c0a68e0a
+/agent-note-interactive-side-sessions-and-merge-back/risks:
+  en: 4005131ebd7a1de6
+  zh: 4195d2e1ab61497c

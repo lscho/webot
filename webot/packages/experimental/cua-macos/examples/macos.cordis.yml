@@ -1,0 +1,9 @@
+- insert:
+    - id: cua-provider-registry
+      name: '../../../computer-use/computer-use/src/index.ts'
+    - id: cua-macos
+      name: '../src/index.ts'
+      config:
+        agentPreset: false
+        # WEBOT_CUA_HELPER must name Webot Computer Use.app/Contents/MacOS/webot-cua-native.
+        helperPath: !!js process.env.WEBOT_CUA_HELPER

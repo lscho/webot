@@ -1,0 +1,67 @@
+{
+  "name": "@webot/ssh-helper-runtime",
+  "description": "Private executable carrier for the POSIX SSH helper and managed workers",
+  "version": "0.2.3-alpha.2",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/app-boot": "workspace:*",
+    "@webot/fs-ssh": "workspace:*",
+    "@webot/subprocess-ssh": "workspace:*",
+    "@webot/sandbox-ssh": "workspace:*"
+  },
+  "dependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/cosmokit": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/brand": "workspace:*",
+    "@webot/fs": "workspace:*",
+    "@webot/fs-local": "workspace:*",
+    "@webot/fs-sandbox": "workspace:*",
+    "@webot/http-proxy": "workspace:*",
+    "@webot/lazy-require": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/ptc-runtime": "workspace:*",
+    "@webot/ptc-runtime-node": "workspace:*",
+    "@webot/sandbox": "workspace:*",
+    "@webot/sandbox-local": "workspace:*",
+    "@webot/sandbox-policy": "workspace:*",
+    "@webot/sandbox-windows-acl": "workspace:*",
+    "@webot/scope": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/skill": "workspace:*",
+    "@webot/ssh": "workspace:*",
+    "@webot/subprocess": "workspace:*",
+    "@webot/subprocess-local": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/timeout": "workspace:*",
+    "@webot/typert-protocol": "workspace:*",
+    "@webot/util-crypto": "workspace:*",
+    "@webot/util-values": "workspace:*",
+    "@webot/win32-process": "workspace:*",
+    "@webot/node-addon-system": "workspace:~",
+    "@webot/schemastery": "workspace:~"
+  }
+}

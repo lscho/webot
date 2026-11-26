@@ -1,0 +1,46 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/extensions/tool-cordis/README.md
+/:
+  en: 784a82be07311e99
+  zh: 85d917ecc6386ec9
+/webot-tool-cordis:
+  en: 25a1d91bf5d698b6
+  zh: a7743d7840ab90e1
+/webot-tool-cordis/summary:
+  en: a4b0f81d92c4fb57
+  zh: 2b548fd55ac6f1bf
+/webot-tool-cordis/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 3a2f21ff0dc3420d
+/webot-tool-cordis/use-this-package:
+  en: d58e10144a87a0d6
+  zh: 214bbdb603ed82d6
+/webot-tool-cordis/understand-the-implementation:
+  en: c4d39015cdf9a6b6
+  zh: 9ca8a882bdea7529
+/webot-tool-cordis/further-exploration:
+  en: 4b8fce59421a02bf
+  zh: 86c3350fdb2a9f46
+/webot-tool-cordis/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-tool-cordis/model-experience/runtime-inspection:
+  en: 72ffb7cae674c31a
+  zh: 85674f298a78592a
+/webot-tool-cordis/model-experience/runtime-inspection/what-the-model-sees:
+  en: 7379a01a6c6fb919
+  zh: d3894a683037eaf3
+/webot-tool-cordis/model-experience/runtime-inspection/token-effect:
+  en: b393ba67aaa0a600
+  zh: 89a899e2401e9a34
+/webot-tool-cordis/model-experience/runtime-inspection/kv-cache-effect:
+  en: f57a20cd4e76d13c
+  zh: 7b673116422bee87
+/webot-tool-cordis/known-limitations-and-deferred-work:
+  en: d8775c56c984a44b
+  zh: f597f90392b617f4
+/webot-tool-cordis/known-limitations-and-deferred-work/dev-note:
+  en: 0a1253c6f7b5e8b9
+  zh: 9f56528562c7c914

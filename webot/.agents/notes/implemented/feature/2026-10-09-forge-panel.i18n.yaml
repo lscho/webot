@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-10-09-forge-panel.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-10-09-forge-panel.md
+/agent-note-change-request-panel-and-worktree-sessions:
+  en: 23a82cbf597d3d96
+  zh: 39888bdb9e2f31aa
+/agent-note-change-request-panel-and-worktree-sessions/problem:
+  en: a348e211d762672b
+  zh: 41ee317b322411ef
+/agent-note-change-request-panel-and-worktree-sessions/decision:
+  en: 311f2bb8317351dd
+  zh: 75a96cccbb83483c
+/agent-note-change-request-panel-and-worktree-sessions/deferred:
+  en: 3e82f0309a8e0c94
+  zh: 2c6ba6ab2dde7780
+/agent-note-change-request-panel-and-worktree-sessions/alternatives-considered:
+  en: e471e16b6b6450ca
+  zh: 5fbc9242edc8d112
+/agent-note-change-request-panel-and-worktree-sessions/consequences:
+  en: 0b785a2204963c4f
+  zh: be4bd8db40b801a1

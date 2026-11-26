@@ -1,0 +1,52 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/liveshare/README.md
+/:
+  en: 7b6dbb9b0e40dd23
+  zh: b399f3a18ba81592
+/webot-experimental-liveshare:
+  en: e1b0f67ba3ed89df
+  zh: 96e64872414435f2
+/webot-experimental-liveshare/summary:
+  en: 0cf942038d2f482e
+  zh: 2316c999d983bfdf
+/webot-experimental-liveshare/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 405b30feaf48c087
+/webot-experimental-liveshare/use-this-package:
+  en: bbff250eba0f1b89
+  zh: 0a618f05cc88ee2b
+/webot-experimental-liveshare/use-this-package/profile-and-build-requirements:
+  en: 2b1e518f8d9f896e
+  zh: d10bd99de9732608
+/webot-experimental-liveshare/use-this-package/default-visibility-and-enabling:
+  en: 5f6e92714cb8b11f
+  zh: f7410f0be45d72a7
+/webot-experimental-liveshare/use-this-package/owner-configuration:
+  en: 020d812d7bc1906a
+  zh: 675dbc8e22ddfa30
+/webot-experimental-liveshare/use-this-package/sign-in-and-manage-shares:
+  en: e1bad148f61e1e12
+  zh: 0197ba5379c21cb2
+/webot-experimental-liveshare/use-this-package/session-tiers:
+  en: 7376897f75fe61ab
+  zh: 3a89928ab5b0eeee
+/webot-experimental-liveshare/understand-the-implementation:
+  en: ef4326a4d8725021
+  zh: 4812dd584d22f596
+/webot-experimental-liveshare/further-exploration:
+  en: ee8b9f3c2436ef63
+  zh: f5c561b7c20a44a9
+/webot-experimental-liveshare/model-experience:
+  en: 3b248c02220df02d
+  zh: 9d752fb049a04e83
+/webot-experimental-liveshare/model-experience/kv-cache-effect:
+  en: 22a9da7d4b23a015
+  zh: 5700901ba5f655c8
+/webot-experimental-liveshare/known-limitations-and-deferred-work:
+  en: b4c127300aa79649
+  zh: 3234117c83f07465
+/webot-experimental-liveshare/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 8ec3e73528ddb1a6

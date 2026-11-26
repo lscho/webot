@@ -1,0 +1,52 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/tool-subagent-oar/README.md
+/:
+  en: 85780a9fcc4720e5
+  zh: ff5b2d870cf3b73f
+/webot-experimental-tool-subagent-oar:
+  en: fe2c048c8d7203db
+  zh: 301f8efacf8d3181
+/webot-experimental-tool-subagent-oar/summary:
+  en: eeb535e580132e01
+  zh: 918fc55ce2be9581
+/webot-experimental-tool-subagent-oar/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 8d1e20b826450ffe
+/webot-experimental-tool-subagent-oar/use-this-package:
+  en: 5ef9de0c5d2a8673
+  zh: 89d7e7bdd10b0b2f
+/webot-experimental-tool-subagent-oar/use-this-package/when-to-choose-it:
+  en: ef65cc9af5034cac
+  zh: 6d95d1d7a0ec504a
+/webot-experimental-tool-subagent-oar/use-this-package/minimal-configuration:
+  en: 7021e989fb2bb122
+  zh: 3bfbd65c83899b78
+/webot-experimental-tool-subagent-oar/understand-the-implementation:
+  en: 41555a0244acb746
+  zh: 3e7fd7ba1a9c6964
+/webot-experimental-tool-subagent-oar/further-exploration:
+  en: dea32d9ee4c16210
+  zh: 8305996458f7aed8
+/webot-experimental-tool-subagent-oar/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-experimental-tool-subagent-oar/model-experience/external-delegation-tool:
+  en: 8febbb031aa0452d
+  zh: da3f9011631652da
+/webot-experimental-tool-subagent-oar/model-experience/external-delegation-tool/what-the-model-sees:
+  en: 649148c694937786
+  zh: 29663747362122fd
+/webot-experimental-tool-subagent-oar/model-experience/external-delegation-tool/token-effect:
+  en: 33d073eb994d2969
+  zh: 320f4a82aa665a46
+/webot-experimental-tool-subagent-oar/model-experience/external-delegation-tool/kv-cache-effect:
+  en: 7c1ac0b007b2f0ce
+  zh: 2332a07c6f8bcbdc
+/webot-experimental-tool-subagent-oar/known-limitations-and-deferred-work:
+  en: 5157ca8c4aa1a865
+  zh: 47ad253d87a02838
+/webot-experimental-tool-subagent-oar/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 8ec3e73528ddb1a6

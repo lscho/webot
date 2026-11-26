@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for 2026-09-11-posix-ssh-runtime.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-11-posix-ssh-runtime.md
+/agent-note-posix-ssh-execution-providers:
+  en: b295ffd2fd0c84d5
+  zh: e195e961714f39c8
+/agent-note-posix-ssh-execution-providers/problem:
+  en: 1d0e9c3240a2a35b
+  zh: d909694651045672
+/agent-note-posix-ssh-execution-providers/decision:
+  en: bc22949098fc3028
+  zh: 76618180bc0bac56
+/agent-note-posix-ssh-execution-providers/decision/helper-deployment:
+  en: 9b5ace355f4995e6
+  zh: 9777c1b80d50afb6
+/agent-note-posix-ssh-execution-providers/alternatives-considered:
+  en: 4efffb3edba91689
+  zh: 40100a70e5f55a42
+/agent-note-posix-ssh-execution-providers/consequences:
+  en: f29359ab89feb084
+  zh: db7505b8d4a5351a
+/agent-note-posix-ssh-execution-providers/verification:
+  en: ee72e88fd40d6769
+  zh: 56f0e0c8f3365973
+/agent-note-posix-ssh-execution-providers/deferred-work:
+  en: 9f4cad2c8fbce25e
+  zh: 6e8ddd4a262bb71d

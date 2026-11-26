@@ -1,0 +1,67 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/storage/storage/README.md
+/:
+  en: 8f04de41fc5df74d
+  zh: 966708180702ef43
+/webot-storage:
+  en: 741497e82a064429
+  zh: 078b1553b2123ed2
+/webot-storage/summary:
+  en: 532f07407b4c1e17
+  zh: 3c5efcf1489ce37f
+/webot-storage/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-storage/use-this-package:
+  en: 1328892ee0bc22ed
+  zh: a49eab5e48a7e70b
+/webot-storage/use-this-package/when-to-use-it:
+  en: 6e4ea48645af5d26
+  zh: cfe3e192216030d1
+/webot-storage/use-this-package/a-minimal-composition:
+  en: ad2b11a24f718702
+  zh: 4d76fdfff4cd4032
+/webot-storage/use-this-package/what-you-get:
+  en: 240ae33969a3b666
+  zh: e9efb4a5d9a599e2
+/webot-storage/use-this-package/failures-and-recovery:
+  en: 2dc9819089b932ce
+  zh: be1c02219472044b
+/webot-storage/understand-the-implementation:
+  en: c0990f4e7806a4c4
+  zh: 5250e7b6a80653a4
+/webot-storage/understand-the-implementation/design-concept:
+  en: bbdc4833afb85dad
+  zh: 7494de01d5a4aecf
+/webot-storage/understand-the-implementation/the-backend-contract:
+  en: 9f3503c92682310f
+  zh: b6cd27619c43420a
+/webot-storage/understand-the-implementation/source-map:
+  en: 506e29aac47a1913
+  zh: b71dcbf4080e2c49
+/webot-storage/further-exploration:
+  en: e60c5552cf308b84
+  zh: 1af236553d1a84ab
+/webot-storage/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-storage/model-experience/backend-and-form-registrations:
+  en: 28a0394f484bf87b
+  zh: 9a08192ffdbb8ac3
+/webot-storage/model-experience/backend-and-form-registrations/what-the-model-sees:
+  en: fda1261c4b916ad3
+  zh: f8f4974cbf427621
+/webot-storage/model-experience/backend-and-form-registrations/token-effect:
+  en: 5b83ac7ce1ea1346
+  zh: 04b7d01da48ec90d
+/webot-storage/model-experience/backend-and-form-registrations/kv-cache-effect:
+  en: 5126a2c239cb5913
+  zh: 0869bc380ea1dc1a
+/webot-storage/known-limitations-and-deferred-work:
+  en: c68856e4f9703328
+  zh: 9e40a624122d99f0
+/webot-storage/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

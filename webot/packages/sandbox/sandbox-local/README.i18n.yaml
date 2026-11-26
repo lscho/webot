@@ -1,0 +1,64 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/sandbox/sandbox-local/README.md
+/:
+  en: f172767891b86bf4
+  zh: e66e1cc8c96cc259
+/webot-sandbox-local:
+  en: 9f646273d88684fd
+  zh: 7dc125bb414d61e3
+/webot-sandbox-local/summary:
+  en: 86701c2e0c7a50b3
+  zh: 8f8b761e20adc2bf
+/webot-sandbox-local/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-sandbox-local/use-this-package:
+  en: 3759ad594d0a27fb
+  zh: 722010d952b9f87f
+/webot-sandbox-local/use-this-package/when-to-choose-it:
+  en: 722ad601000b13c7
+  zh: d2723f3743fe160b
+/webot-sandbox-local/use-this-package/minimal-configuration:
+  en: 1eeff3d5b87f05d2
+  zh: 8ca8729552c06b2a
+/webot-sandbox-local/use-this-package/confined-execution-and-enforcement:
+  en: 7282c9ec77fd6f01
+  zh: 10e385a9489105e3
+/webot-sandbox-local/use-this-package/failures-and-recovery:
+  en: 3859a87c6122a1bf
+  zh: 55d7be15527f0347
+/webot-sandbox-local/understand-the-implementation:
+  en: 15db6ec303151ccc
+  zh: 91f62c1f64192f92
+/webot-sandbox-local/understand-the-implementation/runner-selection:
+  en: f0c44248c2ca6acc
+  zh: 554e9f706671d222
+/webot-sandbox-local/understand-the-implementation/platform-profiles:
+  en: b51cdbaea07eb1d3
+  zh: 66c74f2aef83b4e5
+/webot-sandbox-local/understand-the-implementation/denial-and-runner-failure-dialects:
+  en: 62adfc9229c656cc
+  zh: 11b1534b6d61e5de
+/webot-sandbox-local/understand-the-implementation/source-map:
+  en: 215bb6bac514b8b4
+  zh: 41e7777eea10a480
+/webot-sandbox-local/further-exploration:
+  en: aa7f7bacd0966ad7
+  zh: 861732baef71b411
+/webot-sandbox-local/model-experience:
+  en: d475935b7e259767
+  zh: 3a664e3697fd2e9e
+/webot-sandbox-local/model-experience/kv-cache-effect:
+  en: e290ccc9b3c92c08
+  zh: 469589ac12cdadab
+/webot-sandbox-local/known-limitations-and-deferred-work:
+  en: 949634e64081f3cc
+  zh: 85345737a7db86b8
+/webot-sandbox-local/known-limitations-and-deferred-work/dev-note:
+  en: cc273320f6a1beaf
+  zh: 5c57a312ddc50651
+/webot-sandbox-local/known-limitations-and-deferred-work/dev-note/future-environment-coherent-groups:
+  en: 30806aba33067e06
+  zh: 5c417e89d32a8eac

@@ -1,0 +1,39 @@
+# Minimal tool-pwsh composition: real app boot path, real pwsh executor, real
+# foreground + background tool calls; driven by the package's loader.spec.ts.
+- id: system-prompt
+  name: '@webot/system-prompt'
+
+- id: fs
+  name: '@webot/fs-local'
+
+- id: session-projections
+  name: '@webot/session-projection'
+
+- id: working-directory
+  name: '@webot/working-directory'
+
+- id: tools
+  name: '@webot/tools'
+
+- id: tool-executor-native
+  name: '@webot/tool-executor-native'
+
+- id: subprocess
+  name: '@webot/subprocess-local'
+
+- id: bash
+  name: '@webot/pwsh-local'
+  config:
+    graceMs: 200
+
+- id: shell-env
+  name: '@webot/shell-env'
+
+- id: tasks
+  name: '@webot/jobs-local'
+
+- id: tool-jobs
+  name: '@webot/tool-jobs'
+
+- id: tool-pwsh
+  name: '@webot/tool-pwsh'

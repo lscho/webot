@@ -1,0 +1,93 @@
+{
+  "name": "@webot/llm-deepseek",
+  "description": "DeepSeek Messages adapter",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/llm/llm-deepseek"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/anonymous-user-id": "workspace:*",
+    "@webot/atomic-write": "workspace:*",
+    "@webot/attachment": "workspace:*",
+    "@webot/deepseek-llm-api-extensions": "workspace:*",
+    "@webot/fs": "workspace:*",
+    "@webot/home-paths": "workspace:*",
+    "@webot/launch-environment": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/timeout": "workspace:*",
+    "@webot/cordis-plugin-loader": "workspace:~"
+  },
+  "dependencies": {
+    "@webot/cosmokit": "workspace:~",
+    "@webot/brand": "workspace:*",
+    "@webot/util-values": "workspace:*",
+    "@webot/schemastery": "workspace:~",
+    "eventsource-parser": "^3.1.0",
+    "semver": "^7.8.5"
+  },
+  "devDependencies": {
+    "@webot/llm-deepseek-api-key": "workspace:*",
+    "@webot/llm-deepseek-account": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/anonymous-user-id": "workspace:*",
+    "@webot/atomic-write": "workspace:*",
+    "@webot/attachment": "workspace:*",
+    "@webot/attachment-local": "workspace:*",
+    "@webot/authorization": "workspace:*",
+    "@webot/credentials": "workspace:*",
+    "@webot/deepseek-llm-api-extensions": "workspace:*",
+    "@webot/fs": "workspace:*",
+    "@webot/home-paths": "workspace:*",
+    "@webot/launch-environment": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/plugin-package-inventory-deepseek": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-log-deepseek": "workspace:*",
+    "@webot/timeout": "workspace:*",
+    "@webot/http-proxy": "workspace:*",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/cordis-plugin-include": "workspace:~",
+    "@webot/agent-loop": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/tool-executor-native": "workspace:*",
+    "@webot/tool-testkit": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/credentials-local": "workspace:*",
+    "@webot/settings": "workspace:*",
+    "@webot/deepseek-account": "workspace:*",
+    "@types/semver": "^7.8.0",
+    "@webot/deepseek-auth": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@webot/cordis-plugin-loader": {
+      "optional": true
+    }
+  }
+}

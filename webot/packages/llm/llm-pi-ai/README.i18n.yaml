@@ -1,0 +1,100 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/llm/llm-pi-ai/README.md
+/:
+  en: 8a6ec0a589e6fd18
+  zh: e85fc352c9cba373
+/webot-llm-pi-ai:
+  en: 0c3f46710ef57bb2
+  zh: c1173e43dd63d2e0
+/webot-llm-pi-ai/summary:
+  en: 1c5b7343047749b8
+  zh: 033c5a6f68749a67
+/webot-llm-pi-ai/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-llm-pi-ai/use-this-package:
+  en: 8c59edecd57beccc
+  zh: b867c34177c283d4
+/webot-llm-pi-ai/use-this-package/when-to-choose-it:
+  en: 03036f99d3b22aae
+  zh: 1c85b63d34edcfcc
+/webot-llm-pi-ai/use-this-package/configure-provider-routes:
+  en: 9e55302a6105ce77
+  zh: 9dcdf0ac319c9db5
+/webot-llm-pi-ai/use-this-package/sign-in-to-a-provider:
+  en: c36f66438638ae08
+  zh: 066a2fc4cb97c86f
+/webot-llm-pi-ai/use-this-package/resolve-the-model-catalog:
+  en: 376f83206858b601
+  zh: 38bb6993609c96a6
+/webot-llm-pi-ai/use-this-package/run-with-reasoning-and-wire-compatibility:
+  en: b58b917e7f250aee
+  zh: aff599081bac08c3
+/webot-llm-pi-ai/use-this-package/change-configuration-at-runtime:
+  en: 92f554e1718614ca
+  zh: f17ed3ad3e5d28e2
+/webot-llm-pi-ai/use-this-package/discover-models-from-endpoints:
+  en: ac930f29006456cf
+  zh: 8d37c47f02761452
+/webot-llm-pi-ai/use-this-package/failures-and-recovery:
+  en: 3c1edbc63de24a1a
+  zh: 01592718c3a2c79f
+/webot-llm-pi-ai/understand-the-implementation:
+  en: 1598ac8a8bb9b6bf
+  zh: fdd089c5ae7722cd
+/webot-llm-pi-ai/understand-the-implementation/design-philosophy:
+  en: 51463a69b90651db
+  zh: 97857611c89abf4e
+/webot-llm-pi-ai/understand-the-implementation/request-headers:
+  en: 615ca9834bf6544f
+  zh: 2d70b548f99000d1
+/webot-llm-pi-ai/understand-the-implementation/source-map:
+  en: 01520c709ee2202c
+  zh: de919d3f2ff61046
+/webot-llm-pi-ai/understand-the-implementation/registration-and-directory:
+  en: 0c6df3e8b6a75372
+  zh: 476666a6f209542c
+/webot-llm-pi-ai/understand-the-implementation/generated-provider-metadata:
+  en: 477d277e9ac35c8f
+  zh: 96870ca333fb6510
+/webot-llm-pi-ai/understand-the-implementation/replay-and-vocabulary:
+  en: e68f92d78150d341
+  zh: 45850c739a7329d3
+/webot-llm-pi-ai/further-exploration:
+  en: 28a7ee566973d27f
+  zh: 9eaf78cf7b03165d
+/webot-llm-pi-ai/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-llm-pi-ai/model-experience/provider-request-through-pi-ai:
+  en: e7348db3f7115960
+  zh: 5fd5fb09d7d09982
+/webot-llm-pi-ai/model-experience/provider-request-through-pi-ai/what-the-model-sees:
+  en: 4e19fe70aaab4889
+  zh: 9e396ed2b7801013
+/webot-llm-pi-ai/model-experience/provider-request-through-pi-ai/token-effect:
+  en: 820221e8ae37aa61
+  zh: 7e6ff4db10067fc0
+/webot-llm-pi-ai/model-experience/provider-request-through-pi-ai/kv-cache-effect:
+  en: c0fd11162e393727
+  zh: c4ebcdf7049ae677
+/webot-llm-pi-ai/model-experience/provider-response:
+  en: 802d7ff60a1d03ff
+  zh: c41c56e28f3e8680
+/webot-llm-pi-ai/model-experience/provider-response/what-the-model-sees:
+  en: 94ca496012c92fa9
+  zh: 9539b08924b5022d
+/webot-llm-pi-ai/model-experience/provider-response/token-effect:
+  en: f002b21d0f4c3df0
+  zh: 388c8ed4676ed1af
+/webot-llm-pi-ai/model-experience/provider-response/kv-cache-effect:
+  en: b6bd570c0159ba08
+  zh: 7d2d91eea6a8d830
+/webot-llm-pi-ai/known-limitations-and-deferred-work:
+  en: 770f25ea71a7f031
+  zh: f1125edde9ea4592
+/webot-llm-pi-ai/known-limitations-and-deferred-work/dev-note:
+  en: 3678dd0f6642c2a5
+  zh: 75cbdd064cc64282

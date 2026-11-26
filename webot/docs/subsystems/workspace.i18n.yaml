@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for workspace.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/subsystems/workspace.md
+/workspaces:
+  en: cc368c7940c1ed94
+  zh: dfb45fe19294883d
+/workspaces/identity:
+  en: 029f17a8c9b1e103
+  zh: 2e55fa26da0fba87
+/workspaces/the-workspace-entity:
+  en: ce5b65fb4d0b0c7b
+  zh: aa332a17810d583a
+/workspaces/the-registry-ctx-workspaceregistry:
+  en: a8883d0acb715cbd
+  zh: 68a86f7173036d74
+/workspaces/default-workspace-initialization:
+  en: a2534fbfb736b4c2
+  zh: 15dffe481c790125
+/workspaces/session-pinning:
+  en: 3f5ab940adbfab1e
+  zh: f759cd34e3b06ca1
+/workspaces/archive-admission:
+  en: 0a10c7fb637391c0
+  zh: c50dd97d263ab408
+/workspaces/consumers:
+  en: 5d05f36a164bde66
+  zh: 3fb96a40ee371969

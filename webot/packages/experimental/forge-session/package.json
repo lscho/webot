@@ -1,0 +1,97 @@
+{
+  "name": "@webot/experimental-forge-session",
+  "description": "Binds change requests to the Session that created, pushed, or tracked them",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts"
+    },
+    "./locale/*.json": "./locale/*.json",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/experimental/forge-session"
+  },
+  "dependencies": {
+    "@webot/timeout": "workspace:*",
+    "@webot/util-values": "workspace:*",
+    "@webot/schemastery": "workspace:~",
+    "shell-quote": "^1.12.0",
+    "zod": "4.6.6"
+  },
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/llm": "workspace:*",
+    "@webot/experimental-forge": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/shell": "workspace:*",
+    "@webot/shell-env": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/sandbox-policy": "workspace:*"
+  },
+  "devDependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/cordis-plugin-include": "workspace:~",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/agent": "workspace:*",
+    "@webot/agent-loop": "workspace:*",
+    "@webot/bash-local": "workspace:*",
+    "@webot/experimental-forge": "workspace:*",
+    "@webot/experimental-forge-github": "workspace:*",
+    "@webot/forge-gitlab": "workspace:*",
+    "@webot/fs-local": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/session-projection": "workspace:*",
+    "@webot/shell-env": "workspace:*",
+    "@webot/subprocess-local": "workspace:*",
+    "@webot/system-prompt": "workspace:*",
+    "@webot/tool-bash": "workspace:*",
+    "@webot/tool-executor-native": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/working-directory": "workspace:*",
+    "@webot/shell": "workspace:*",
+    "@webot/sandbox-policy": "workspace:*",
+    "@webot/tool-executor-ptc": "workspace:*",
+    "@webot/ptc-runtime-node": "workspace:*",
+    "@webot/sandbox-local": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@webot/shell": {
+      "optional": true
+    },
+    "@webot/shell-env": {
+      "optional": true
+    },
+    "@webot/tools": {
+      "optional": true
+    },
+    "@webot/sandbox-policy": {
+      "optional": true
+    }
+  }
+}

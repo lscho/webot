@@ -1,0 +1,46 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/remote-connection/README.md
+/:
+  en: da9b40b15dbf1306
+  zh: 67fcfed98a961f88
+/webot-client-remote-connection:
+  en: faba910ba8f94611
+  zh: 5a1fd122db2f11ae
+/webot-client-remote-connection/summary:
+  en: 6f43444b88f0b1ac
+  zh: 46cf92c078350c5e
+/webot-client-remote-connection/table-of-contents:
+  en: cb4114e511d9a1bb
+  zh: e114ec11dac86de9
+/webot-client-remote-connection/use-this-package:
+  en: 189e6ba7799c9f42
+  zh: 9b4142e74ae2799d
+/webot-client-remote-connection/authentication-and-failures:
+  en: f7536575431d8e1e
+  zh: d39b1907e78abaa6
+/webot-client-remote-connection/pairing-requests:
+  en: 8bdda7db05d1edde
+  zh: 270b031fd974dfc7
+/webot-client-remote-connection/add-settings-options:
+  en: 09cb4d0c453e394c
+  zh: f6a438da3e471ffa
+/webot-client-remote-connection/replace-the-settings-panel:
+  en: bd587e062413f32d
+  zh: 8f6249e76d682904
+/webot-client-remote-connection/further-exploration:
+  en: 17bcca2336948e4f
+  zh: f0eb850e4822e0ba
+/webot-client-remote-connection/model-experience:
+  en: 2c60f5547f835f44
+  zh: 47ade6e0a0b55b15
+/webot-client-remote-connection/model-experience/kv-cache-effect:
+  en: 4f912e6f343086de
+  zh: e5435b3281ad1820
+/webot-client-remote-connection/known-limitations-and-deferred-work:
+  en: 4d3a1aa37bd7b9b5
+  zh: 3de7b0d55b80afea
+/webot-client-remote-connection/known-limitations-and-deferred-work/dev-note:
+  en: b836f01bd0bceb4a
+  zh: 25e979141fbe5501

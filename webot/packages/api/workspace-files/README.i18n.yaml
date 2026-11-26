@@ -1,0 +1,70 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/api/workspace-files/README.md
+/:
+  en: 47d66aa37cb2ffab
+  zh: 1568b049534ffa55
+/webot-api-workspace-files:
+  en: 936234e21494c7bc
+  zh: 847831a265607f86
+/webot-api-workspace-files/summary:
+  en: 1c5fd2461a374199
+  zh: 914bb3f5c6d3d523
+/webot-api-workspace-files/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/webot-api-workspace-files/use-this-package:
+  en: e650d893a692d1e3
+  zh: 838c97e9f6fb786a
+/webot-api-workspace-files/use-this-package/addressing-and-paths:
+  en: b9565cfa7a1da451
+  zh: fc4078a58322fc7f
+/webot-api-workspace-files/use-this-package/pages:
+  en: 9cd68b8be3390c80
+  zh: 26049ce447f00452
+/webot-api-workspace-files/use-this-package/binary-reads:
+  en: 93ca9e832fbfd632
+  zh: 69412adba259c6f8
+/webot-api-workspace-files/use-this-package/file-read-and-directory-checks:
+  en: c53c72a4fab3d957
+  zh: e20b359c6ea5caa5
+/webot-api-workspace-files/use-this-package/search:
+  en: f5d2244caef36e4b
+  zh: d6df79a18f4caf36
+/webot-api-workspace-files/use-this-package/the-change-feed:
+  en: 8bd2d820a512d461
+  zh: 0614ddd842ae7526
+/webot-api-workspace-files/use-this-package/configuration:
+  en: 47e7df338c7b0e9c
+  zh: b2e02d12f4872707
+/webot-api-workspace-files/use-this-package/failures:
+  en: c53d597c8f255e69
+  zh: 1e00318f9a34f3bb
+/webot-api-workspace-files/use-this-package/client-file-resources:
+  en: 7ad83e094d65ad1c
+  zh: 7221b2d320603403
+/webot-api-workspace-files/understand-the-implementation:
+  en: 42b15ac6321706aa
+  zh: ce1d25bffb6948cd
+/webot-api-workspace-files/understand-the-implementation/design-concept:
+  en: b4a0124b26db9dda
+  zh: de46ef79afc294fa
+/webot-api-workspace-files/understand-the-implementation/source-map:
+  en: c18e235fbd03e6be
+  zh: da1c4d03bf34657d
+/webot-api-workspace-files/further-exploration:
+  en: 1ce6ae46e820a52b
+  zh: 6a4310ba898148a5
+/webot-api-workspace-files/model-experience:
+  en: 37b4264c8301323f
+  zh: 74ea89b3383ff7da
+/webot-api-workspace-files/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: 03126f3b1aac5859
+/webot-api-workspace-files/known-limitations-and-deferred-work:
+  en: 827fe00bc7372105
+  zh: f35540e903874a97
+/webot-api-workspace-files/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: e88aeb617ffb74ea

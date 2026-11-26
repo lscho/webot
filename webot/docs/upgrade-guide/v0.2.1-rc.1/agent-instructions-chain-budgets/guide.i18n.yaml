@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.1-rc.1/agent-instructions-chain-budgets/guide.md
+/:
+  en: e3d52dee685eb2cb
+  zh: 8d45382521e533e9
+/size-maxbytes-of-webot-agent-instructions-per-instruction-chain:
+  en: 50dc20c354063195
+  zh: 035481ce2de114fe
+/size-maxbytes-of-webot-agent-instructions-per-instruction-chain/change:
+  en: 1c2eb7c4a66d109f
+  zh: 43d004e14e389193
+/size-maxbytes-of-webot-agent-instructions-per-instruction-chain/migration:
+  en: f3dc46fdbb4c4f76
+  zh: 286f7bd5eaaeab2b

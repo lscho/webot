@@ -1,0 +1,55 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-chat/README.md
+/:
+  en: d88f75fc0178ba53
+  zh: 52bc7ae9551ab1cf
+/webot-client-ui-chat:
+  en: eb880d422b1c0cb4
+  zh: 5141a43fbd52e912
+/webot-client-ui-chat/summary:
+  en: 4f2d50107db6c4f8
+  zh: ea7ccfcce8f1849e
+/webot-client-ui-chat/table-of-contents:
+  en: 5ee429751fcbeb4f
+  zh: 981a37018b6cae3a
+/webot-client-ui-chat/reference-previews:
+  en: d912ccc09948ca45
+  zh: 470c56977dff77e7
+/webot-client-ui-chat/hidden-chat-rows:
+  en: 8ca277dc7fed699f
+  zh: 167478dba50f3904
+/webot-client-ui-chat/command-and-failure-rows:
+  en: c9a5f9e8d6f999f1
+  zh: 38808fa4f2214f47
+/webot-client-ui-chat/inherited-history-divider:
+  en: a191f90e9a64f6fe
+  zh: 8e91b8660f9baa18
+/webot-client-ui-chat/turn-token-usage:
+  en: 280ebdc62bb4f92d
+  zh: 6a1ef7fcdee6769c
+/webot-client-ui-chat/completed-turn-footer:
+  en: 382821ca3ffa60dd
+  zh: 9840ffa07c13082a
+/webot-client-ui-chat/turn-process-folding:
+  en: 8951a91c539d487d
+  zh: 7196985dcba419a8
+/webot-client-ui-chat/grouped-rendering:
+  en: 974fe36f28f11966
+  zh: 22ad5993c7cac6a2
+/webot-client-ui-chat/scroll-ownership:
+  en: a76c504cadbc65fb
+  zh: d9cb72d646b0e874
+/webot-client-ui-chat/model-experience:
+  en: c17b4dd43a61c569
+  zh: f7414309810c3a08
+/webot-client-ui-chat/model-experience/kv-cache-effect:
+  en: 15a7151ff9268f15
+  zh: 6eae68c718be579b
+/webot-client-ui-chat/known-limitations-and-deferred-work:
+  en: ab547c059f8cc8fc
+  zh: fae876c25e7a5798
+/webot-client-ui-chat/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: e88aeb617ffb74ea

@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write python/sdk/examples/README.md
+/python-sdk-example:
+  en: f09ea291a5176086
+  zh: 6a5766c55eb4a894
+/python-sdk-example/run-the-minimal-agent:
+  en: 1a4b155197aad351
+  zh: 517b3bc650068591
+/python-sdk-example/compact-a-full-sdk-session:
+  en: 20b23b851cc41c3b
+  zh: a9ff51d2bd4a6f9f
+/python-sdk-example/change-session-permissions:
+  en: 4f354c43b0caf3c0
+  zh: 32c3ac65091333ed
+/python-sdk-example/review-a-plan:
+  en: 7a6d2d7929724240
+  zh: 8a938c71a827f09b
+/python-sdk-example/run-a-goal:
+  en: 59f62e70dc508bd6
+  zh: bb10e2db241a2e92
+/python-sdk-example/manage-full-profile-plugins-with-approvals:
+  en: c5f63ff9f3c27e38
+  zh: 7bf6685c42a07b74
+/python-sdk-example/add-plugins:
+  en: 8061c696bf139909
+  zh: 888fb37f0bfb041c

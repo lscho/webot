@@ -1,0 +1,46 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/cua-bundle/README.md
+/:
+  en: 0df5d6f2b9e2ac15
+  zh: d0a9bd1f4e172d25
+/webot-cua-bundle:
+  en: e47904bb7e2c3c95
+  zh: ca1d0a5703ae53e8
+/webot-cua-bundle/summary:
+  en: b20f1fbe8bc54ba0
+  zh: 0338dd542b4708c6
+/webot-cua-bundle/table-of-contents:
+  en: b563e4ec4727d0de
+  zh: d0228da978238e05
+/webot-cua-bundle/use-this-package:
+  en: 9db4a362b54e32fb
+  zh: 4d26263b75dfe127
+/webot-cua-bundle/understand-the-implementation:
+  en: fe3fa41d43db5737
+  zh: 4bfee44bb4f81dd7
+/webot-cua-bundle/further-exploration:
+  en: db2d9f8cf9c48565
+  zh: 02271fdabbef1e15
+/webot-cua-bundle/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/webot-cua-bundle/model-experience/computer-use-across-presets:
+  en: b59f3023a8494477
+  zh: 72f91459a6b94e0a
+/webot-cua-bundle/model-experience/computer-use-across-presets/what-the-model-sees:
+  en: ec5ef6abec3f4406
+  zh: 49e03ea7a57af980
+/webot-cua-bundle/model-experience/computer-use-across-presets/token-effect:
+  en: dd5821cb31405880
+  zh: d3b529cee8233dbf
+/webot-cua-bundle/model-experience/computer-use-across-presets/kv-cache-effect:
+  en: f818723a618d1917
+  zh: 362d5d51d05e56b1
+/webot-cua-bundle/known-limitations-and-deferred-work:
+  en: 19f3c6b70d2336e8
+  zh: b45798e1b9d484f5
+/webot-cua-bundle/known-limitations-and-deferred-work/dev-note:
+  en: 0a1253c6f7b5e8b9
+  zh: ce96645b3e75874e

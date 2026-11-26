@@ -1,0 +1,25 @@
+# Bilingual-pair consistency record for adding-a-remote-api.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/cookbook/adding-a-remote-api.md
+/cookbook-adding-a-remote-api:
+  en: fd912d80162c29ea
+  zh: beeecf7b36e10de6
+/cookbook-adding-a-remote-api/1-declare-the-api:
+  en: 59e2a48bf15a8789
+  zh: 4c5e469e718a7da1
+/cookbook-adding-a-remote-api/2-declare-the-failures:
+  en: 6a05d46f27584da4
+  zh: bf8f02c2d834714b
+/cookbook-adding-a-remote-api/3-register-it-on-the-package:
+  en: 7071bac5faed931e
+  zh: 1355147e7cce4bfe
+/cookbook-adding-a-remote-api/4-consume-it-on-the-client:
+  en: e731407eac4052b8
+  zh: 7524dadfc4383db4
+/cookbook-adding-a-remote-api/5-test-it:
+  en: af00227fc3a2e0c0
+  zh: dcbb5e1c0ed5c42a
+/cookbook-adding-a-remote-api/verify:
+  en: 956f723e95257830
+  zh: ac1f63cde42eefdd

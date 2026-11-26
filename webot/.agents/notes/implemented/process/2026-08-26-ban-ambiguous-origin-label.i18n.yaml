@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-08-26-ban-ambiguous-origin-label.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/process/2026-08-26-ban-ambiguous-origin-label.md
+/agent-note-ban-an-ambiguous-origin-label:
+  en: 43e8d753172a9311
+  zh: fc7027b2f1d29190
+/agent-note-ban-an-ambiguous-origin-label/problem:
+  en: 1b3ff74fd7669a39
+  zh: f38776a677da81f8
+/agent-note-ban-an-ambiguous-origin-label/decision:
+  en: 47f84b36071fb2b4
+  zh: 35014732b727cfeb
+/agent-note-ban-an-ambiguous-origin-label/alternatives-considered:
+  en: 50421d71ea80fef9
+  zh: 512625bd4dac0734
+/agent-note-ban-an-ambiguous-origin-label/consequences:
+  en: 51a4f9c099f993f1
+  zh: 655bcf2eda1835ff

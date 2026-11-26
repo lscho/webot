@@ -1,0 +1,49 @@
+# Bilingual-pair consistency record for 2026-11-05-stable-api-policy.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/proposed/process/2026-11-05-stable-api-policy.md
+/agent-note-stable-api-policy:
+  en: 4626c0d5d060a1ad
+  zh: b30ad885a69c7d68
+/agent-note-stable-api-policy/problem:
+  en: de976dba474b28ab
+  zh: 5576192105301d74
+/agent-note-stable-api-policy/proposal:
+  en: 3791c3f2a6aebc09
+  zh: 8f295a726d32e731
+/agent-note-stable-api-policy/proposal/stability-levels:
+  en: 30b67c535389f040
+  zh: 69ef2748d9f4b22d
+/agent-note-stable-api-policy/proposal/unit-one-capability-seam:
+  en: 211eec8fd4939353
+  zh: e1f99ca980af8759
+/agent-note-stable-api-policy/proposal/what-stable-covers:
+  en: 0a637e21cfbabeb3
+  zh: 76078282bf686e17
+/agent-note-stable-api-policy/proposal/api-report-and-ci:
+  en: 36f3745a7c76fb20
+  zh: 8f9656483ec12674
+/agent-note-stable-api-policy/proposal/plugin-author-warnings:
+  en: e9bdb925a73e14e4
+  zh: e04aa39a43407070
+/agent-note-stable-api-policy/proposal/plugin-requirements:
+  en: cce626a0c5dff76f
+  zh: d85d04d33ddcff48
+/agent-note-stable-api-policy/proposal/compatibility-layer:
+  en: 40445e93d1bb8561
+  zh: 05a845c5093f4abd
+/agent-note-stable-api-policy/proposal/rollout:
+  en: 59ab7cf166d3bd46
+  zh: 07360c68e235a825
+/agent-note-stable-api-policy/proposal/open-questions:
+  en: b33cf00ac8a10a94
+  zh: e0a041a07879d2d5
+/agent-note-stable-api-policy/alternatives-considered:
+  en: 0214178d05433395
+  zh: aa8c345d2391a309
+/agent-note-stable-api-policy/acceptance-criteria:
+  en: a858ac77edabe3d3
+  zh: 63f0872b73eef7f3
+/agent-note-stable-api-policy/risks:
+  en: 16693acc4f57df3a
+  zh: 96b056ba83bf3c38

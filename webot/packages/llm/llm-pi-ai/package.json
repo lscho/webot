@@ -1,0 +1,76 @@
+{
+  "name": "@webot/llm-pi-ai",
+  "description": "pi-ai-backed DeepSeek adapter for the Webot LLM seam (design-verification twin of webot-llm-deepseek)",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/llm/llm-pi-ai"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/attachment": "workspace:*",
+    "@webot/authorization": "workspace:*",
+    "@webot/credentials": "workspace:*",
+    "@webot/fs": "workspace:*",
+    "@webot/launch-environment": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/timeout": "workspace:*"
+  },
+  "dependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/util-values": "workspace:*",
+    "@webot/schemastery": "workspace:~",
+    "@earendil-works/pi-ai": "^1.3.0"
+  },
+  "devDependencies": {
+    "@webot/cordis": "workspace:~",
+    "@webot/cordis-plugin-loader": "workspace:~",
+    "@webot/agent-loop-testkit": "workspace:*",
+    "@webot/attachment": "workspace:*",
+    "@webot/authorization": "workspace:*",
+    "@webot/credentials": "workspace:*",
+    "@webot/fs": "workspace:*",
+    "@webot/http-proxy": "workspace:*",
+    "@webot/launch-environment": "workspace:*",
+    "@webot/llm": "workspace:*",
+    "@webot/llm-deepseek": "workspace:*",
+    "@webot/llm-deepseek-api-key": "workspace:*",
+    "@webot/session": "workspace:*",
+    "@webot/settings": "workspace:*",
+    "@webot/timeout": "workspace:*",
+    "@webot/tool-testkit": "workspace:*",
+    "@webot/tools": "workspace:*",
+    "@webot/deepseek-auth": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@webot/cordis-plugin-loader": {
+      "optional": true
+    }
+  }
+}

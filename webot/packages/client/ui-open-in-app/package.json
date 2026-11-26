@@ -1,0 +1,98 @@
+{
+  "name": "@webot/client-ui-open-in-app",
+  "description": "Session application submenus and native opening controls for directories and previewed files",
+  "version": "0.2.3-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webot/webot.git",
+    "directory": "packages/client/ui-open-in-app"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "webot": {
+    "client": {
+      "inject": [
+        "@webot/api-gateway",
+        "@webot/api-remotes",
+        "@webot/api-session-controller",
+        "@webot/client-locale",
+        "@webot/client-shortcuts",
+        "@webot/client-ui-conversation",
+        "@webot/client-ui-layout",
+        "@webot/client-ui-renderer",
+        "@webot/client-ui-session",
+        "@webot/client-ui-sidebar-documentpreview",
+        "@webot/client-ui-context-menu",
+        "@webot/client-ui-sidebar-right",
+        "@webot/api-workspace-files",
+        "@webot/client-ui-workspace"
+      ],
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "@webot/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@webot/brand": "workspace:*",
+    "@webot/cordis": "workspace:~",
+    "@webot/api-gateway": "workspace:*",
+    "@webot/api-remotes": "workspace:*",
+    "@webot/api-session-controller": "workspace:*",
+    "@webot/client-locale": "workspace:*",
+    "@webot/client-store": "workspace:*",
+    "@webot/client-test-runtime": "workspace:*",
+    "@webot/client-ui-conversation": "workspace:*",
+    "@webot/client-ui-layout": "workspace:*",
+    "@webot/client-ui-primitives": "workspace:*",
+    "@webot/client-ui-renderer": "workspace:*",
+    "@webot/client-ui-session": "workspace:*",
+    "@webot/client-ui-sidebar-documentpreview": "workspace:*",
+    "@webot/client-ui-sidebar-files": "workspace:*",
+    "@webot/client-ui-slots": "workspace:*",
+    "@webot/host-open-in-app": "workspace:*",
+    "@webot/session": "workspace:*",
+    "react": "^18.2.0",
+    "@webot/client-ui-deliverables": "workspace:*",
+    "@webot/native-command": "workspace:*",
+    "@webot/client-shortcuts": "workspace:*",
+    "@webot/client-ui-context-menu": "workspace:*",
+    "@webot/client-ui-file-actions": "workspace:*",
+    "@webot/util-workspace-path": "workspace:*",
+    "@webot/client-ui-sidebar-right": "workspace:*",
+    "@webot/api-workspace-files": "workspace:*",
+    "@webot/client-ui-sidebar-browser": "workspace:*",
+    "@webot/client-ui-workspace": "workspace:*"
+  }
+}

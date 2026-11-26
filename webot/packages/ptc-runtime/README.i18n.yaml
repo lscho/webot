@@ -1,0 +1,25 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/ptc-runtime/README.md
+/:
+  en: 1bb0d1f590789f43
+  zh: 2297f7fb333c7212
+/ptc-runtime-ptc-execution-capability-family:
+  en: 5fce9fcfa4bd0047
+  zh: 6ccafc86dadb4d76
+/ptc-runtime-ptc-execution-capability-family/summary:
+  en: 5259e0b7e5f658d6
+  zh: fe878b0a364581a5
+/ptc-runtime-ptc-execution-capability-family/table-of-contents:
+  en: 1eb35b015a6c423f
+  zh: a8a3dceee2c9e943
+/ptc-runtime-ptc-execution-capability-family/packages:
+  en: f0aa02751244fcbe
+  zh: d6d542dfc1ec4ab7
+/ptc-runtime-ptc-execution-capability-family/related-documentation:
+  en: 04e6374507d38698
+  zh: 7e4efa01e38b3706
+/ptc-runtime-ptc-execution-capability-family/dev-note:
+  en: 5de1d6304e00c58f
+  zh: 8d8225361cfa29e5

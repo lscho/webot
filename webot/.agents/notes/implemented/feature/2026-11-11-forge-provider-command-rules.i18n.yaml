@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-11-11-forge-provider-command-rules.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-11-11-forge-provider-command-rules.md
+/agent-note-forge-provider-command-rules:
+  en: 18ec90f80a9fe6f0
+  zh: 0187fdc765352437
+/agent-note-forge-provider-command-rules/problem:
+  en: d39b005405fd0dd2
+  zh: 296e6a2683e7c7b6
+/agent-note-forge-provider-command-rules/decision:
+  en: 17e84e777b0d7380
+  zh: 2cc4720c9437a839
+/agent-note-forge-provider-command-rules/alternatives-considered:
+  en: a5bdd96f8e814246
+  zh: 29a4f0026cd9abaf
+/agent-note-forge-provider-command-rules/consequences:
+  en: ba1740ffacf4e5fb
+  zh: 2e3ff9b16e399960

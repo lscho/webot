@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-09-11-persistence-type-history.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/process/2026-09-11-persistence-type-history.md
+/agent-note-in-tree-persistence-type-history:
+  en: 985b290c02f7ba32
+  zh: 29b450cc8cb502e6
+/agent-note-in-tree-persistence-type-history/problem:
+  en: c8e926bfc65d7195
+  zh: e0e007960b68fe80
+/agent-note-in-tree-persistence-type-history/decision:
+  en: 5dac17be787f50f7
+  zh: 45a00f7f3a02b204
+/agent-note-in-tree-persistence-type-history/decision/finalized-checkpoints:
+  en: c4bc6eb7441a2338
+  zh: 29b587fa8ccaeaac
+/agent-note-in-tree-persistence-type-history/alternatives-considered:
+  en: a581d63455788d48
+  zh: 0a3781d2f827e35d
+/agent-note-in-tree-persistence-type-history/consequences:
+  en: c081dc6787e20ba2
+  zh: c6f8ea2193591f96

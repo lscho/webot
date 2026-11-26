@@ -1,0 +1,15 @@
+- insert:
+    - id: worktree
+      name: '@webot/experimental-worktree'
+    - id: tool-worktree
+      name: '@webot/experimental-tool-worktree'
+    - id: forge
+      name: '@webot/experimental-forge'
+    - id: forge-github
+      name: '@webot/experimental-forge-github'
+    - id: forge-gitlab
+      name: '@webot/forge-gitlab'
+    - id: forge-session
+      name: '@webot/experimental-forge-session'
+    - id: forge-panel
+      name: '@webot/experimental-client-ui-forge'
