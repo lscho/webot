@@ -8,21 +8,17 @@ Webot 桌面应用位于 `webot/apps/desktop/`，使用 Electron 与 `electron-b
 
 ### 触发方式
 
-1. **手动触发（`workflow_dispatch`）**：
-   - `version`：可选构建版本号（留空时读取 `webot/package.json` 的 `version`）。
-   - `skip_notarization`：跳过 Apple 公证，仅做 Developer ID 签名（调试用，Tag 发布禁止启用）。
-   - `unsigned`：无 Apple 凭据下执行未签名构建（调试用，Tag 发布禁止启用）。
-2. **Tag 触发（`push` `v*`）**：
-   - 自动以签名 + Apple 公证模式执行完整打包，并在打包完成后自动通过 `release` 任务创建或更新对应 GitHub Release，附件包含 `.dmg`、`.zip` 与 `.zip.blockmap`。
+* **仅在推送 `v*` 标签时触发（`push.tags: ["v*"]`）**：
+  * 自动以签名 + Apple 公证模式执行完整打包，并在打包完成后自动通过 `release` 任务创建或更新对应 GitHub Release，附件包含 `.dmg`、`.zip` 与 `.zip.blockmap`。
 
 ### 关键执行步骤
 
-1. 读取或推导 `build_version`，并校验 Tag 发布不得启用 `unsigned` 或 `skip_notarization`。
+1. 从标签名 `GITHUB_REF_NAME` 去掉前缀 `v` 解析 `build_version`，并通过 `$GITHUB_ENV` 设置 `ELECTRON_BUILDER_CACHE`。
 2. 设置 `pnpm@11.28.5` 与 Node `24`，在 `webot/` 目录执行 `pnpm install --frozen-lockfile`。
-3. 如启用签名：从 GitHub Secrets / Variables 解码 `.p12` 证书和 `.p8` API Key 到 `$RUNNER_TEMP`，动态生成 gitignored 临时配置文件 `webot/apps/desktop/.env.macos`（并在末尾 `if: always()` 步骤强制清理所有临时凭据文件）。
-4. 运行预检命令：`pnpm run package:desktop:mac:arm64 -- --check ...`。
-5. 当启用完整签名与公证且 `@webot/cli` 依赖 `@webot/cua-bundle` 时，先执行 `scripts/cua-helper/package.ts` 与 `stage.ts`，生成并公证内嵌的 `Webot Computer Use.app`。
-6. 执行 `pnpm run package:desktop:mac:arm64` 产出安装包，并将 `.dmg`、`.zip`、`.zip.blockmap` 上传为 Workflow Artifact（`webot-macos-arm64`）。
+3. 从 GitHub Secrets / Variables 解码 `.p12` 证书和 `.p8` API Key 到 `$RUNNER_TEMP`，动态生成 gitignored 临时配置文件 `webot/apps/desktop/.env.macos`（并在末尾 `if: always()` 步骤强制清理所有临时凭据文件）。
+4. 运行预检命令：`pnpm run package:desktop:mac:arm64 -- --check --build-version "$BUILD_VERSION"`。
+5. 当 `@webot/cli` 依赖 `@webot/cua-bundle` 时，先执行 `scripts/cua-helper/package.ts` 与 `stage.ts`，生成并公证内嵌的 `Webot Computer Use.app`。
+6. 执行 `pnpm run package:desktop:mac:arm64 -- --build-version "$BUILD_VERSION"` 产出安装包，并将 `.dmg`、`.zip`、`.zip.blockmap` 上传为 Workflow Artifact（`webot-macos-arm64`）。
 
 ## 2. GitHub Secrets 与 Variables 配置
 
@@ -46,7 +42,7 @@ Webot 桌面应用位于 `webot/apps/desktop/`，使用 Electron 与 `electron-b
 | `APPLE_TEAM_ID` | 可选；当签名名称末尾未包含 `(TEAMID1234)` 时用于显式指定 10 位大写字母数字 Team ID |
 | `WEBOT_DESKTOP_APP_ID` | 可选；应用 Bundle ID，默认 `com.lscho.webot` |
 
-> 在尚未配置 Apple 凭据时，可通过手动触发 `Build macOS Desktop` 并勾选 `unsigned: true` 验证依赖安装、运行时装配与未签名捆绑流程。
+> 未配置 Apple 凭据前，可在本地通过 `package-target.ts mac-arm64 --check --unsigned` 或 `--unsigned` 做无签名调试构建；正式 Tag 发布流水线始终要求完成签名与 Apple 公证。
 
 ## 3. 独立无更新服务器模式（GitHub Release 分发）
 
