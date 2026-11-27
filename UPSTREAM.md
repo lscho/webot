@@ -1,73 +1,35 @@
-# Webot upstream baseline
+# 仓库历史与独立演进说明
 
-Webot vendors DeepSeek Harness as a locked application base.
+> **重要声明**：Webot 已正式脱离原 `deepseek-harness`（`dsh`）独立演进。**后续不再合并上游分支、不再跟踪上游提交**，仓库内的 `webot/packages/`、`webot/apps/`、`webot/scratch-webot/`、`native/` 与根目录配置均为 Webot 自有源码，可直接重构演进。
 
-- Repository: `https://github.com/deepseek-ai/deepseek-harness`
-- Baseline tag: `dsh-v0.2.3-alpha.2`
-- Baseline commit: `4b399c39a6d1479cd84ca591b4d7c88e24d38a96`
-- Baseline date: 2026-11-22
-- License: MIT (see `webot/LICENSE`)
+## 历史起点记录（归档）
 
-## Version policy
+Webot 最初基于以下历史快照分叉并将内部包作用域统一迁移为 `@webot/*`：
 
-- Do not merge upstream branches.
-- Take security-only cherry-picks for Electron, Chromium, Node, and critical dependencies on a quarterly review.
-- Record every cherry-pick here with its upstream commit and reason.
-- Keep Webot changes in `webot/scratch-webot` and the rebrand overlay where possible; patch upstream files only when the plugin surface cannot express the change.
+- 历史起点 Tag / Commit：`dsh-v0.2.3-alpha.2`（`fb0a5e9cd28fc25fa45020ed692623c1bb589a0c`）
+- 包命名迁移：CLI / 包 / 环境变量 / 状态目录从 `dsh` 改为 `webot`（`~/.webot`），与原 `dsh` 环境完全隔离。
 
-## Toolchain
+## Webot 核心自有能力与工程结构
 
-- Node `24.22.3` at `/opt/homebrew/opt/node@24/bin` (the repository requires `^24.22.3 || >=26.13.1`).
-- pnpm `11.28.5`.
-- Swift from Apple Command Line Tools for the OCR helper and the Webot Computer Use helper.
+在原快照基础上，Webot 确立并持续演进了以下通用桌面应用控制能力：
 
-## Runtime pieces
+1. **项目即目标应用模型**：
+   - [webot/packages/workspace/workspace](webot/packages/workspace/workspace/src/types.ts)：扩展 `WorkspaceRecord` 支持可选 `targetApp` 绑定字段。
+   - [webot/packages/api/workspace-controller](webot/packages/api/workspace-controller/src/index.ts)：新增 macOS 运行及已安装应用枚举（`listAvailableApps`）与受管应用项目目录创建（`createForApp`，写入 `.webot/app.json` 与 `AGENTS.md`）。
+   - [webot/packages/client/ui-workspace](webot/packages/client/ui-workspace/src/client/AppPickerModal.tsx)：新建「选择要控制的应用」选择器 UI、应用图标展示与本地文件夹回退。
+2. **通用控制运行时与安全护栏**：
+   - [webot/scratch-webot/src/plugin.ts](webot/scratch-webot/src/plugin.ts)：`webot-app-control` 插件按会话绑定 `targetApp` 系统提示词与 `tools.guard`（`WEBOT_PROJECT_APP_MISMATCH`），并提供 `webot_confirm_action`、`webot_ocr_file`、`webot_permissions`、`webot_status`。
+   - [webot/scratch-webot/src/tasks.ts](webot/scratch-webot/src/tasks.ts)：按项目 `.webot/tasks.json` 持久化自然语言自动化任务。
+   - [webot/scratch-webot/cua.patch.yml](webot/scratch-webot/cua.patch.yml)：开启 `agentPreset: ptc` 以支持编程式 `cua_run_code` 控制。
+3. **macOS 原生辅助与独立交付**：
+   - [native/ocr/](native/ocr/main.swift)：Apple Vision OCR CLI，不依赖外网模型即可提取截图坐标与文本。
+   - [.github/workflows/build-desktop.yml](.github/workflows/build-desktop.yml) 与 `webot/apps/desktop/scripts/`：macOS arm64 Electron 打包、无自动更新服务器的独立 DMG/ZIP 交付方案。
 
-- `bin/webot-ocr`: local Vision OCR CLI built from `native/ocr/main.swift`; no TCC permission required.
-- `Webot Computer Use Dev.app`: the source-built macOS helper. It owns Accessibility and Screen Recording;
-  Webot does not add another permission-bearing helper.
-  - Built from `webot/packages/experimental/cua-macos/native` with
-    `xcrun python3 build_app.py --variant dev`, then copied to `helper/`.
-  - Re-signed with the local identity
-    `Apple Development: li shuaichao (9QYWKUKYT9)` so TCC binds to a certificate-based designated
-    requirement instead of the per-build ad-hoc cdhash. Rebuilds must re-sign with the same identity.
-  - `scratch-webot/cua.patch.yml` points `helperPath` at this app.
+## 工具链与离线构建提示
 
-## Dependency notes
-
-- `packages/client/ui-sidebar-files` depends on `xlsx@https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz`.
-  The CDN is unreachable from this network. The original tarball was retrieved from the Wayback Machine
-  capture `20241220081900`, verified against the lockfile sha512
-  `oLDq3jw7AcLqKWH2AhCpVTZl8mf6X2YReP+Neh0SJUzV/BdZYjth94tG5toiMB1PPrYtxOCfaoUCkvtuH+3AJA==`,
-  and registered in the pnpm store under the tarball URL key. Reinstalling on another machine needs the same
-  tarball or a network path to the CDN.
-
-## Local modifications outside `scratch-webot`
-
-These upstream files are edited because the plugin surface cannot express the change. Re-apply them if the
-baseline is ever re-vendored.
-
-- `webot/packages/client/ui-settings-models`: the versioned preview-notice onboarding step was removed together
-  with its component, store, acknowledgement constants, locales, tests, and README copy. The official-DeepSeek
-  credential step remains registered under `settings.onboarding`.
-- `webot/packages/client/ui-conversation`: the `预览版` / `Preview` badge beside the blank-session hero
-  headline was removed with its copy, CSS, and the skeleton assertion.
-- The upstream browser e2e scenarios under `webot/apps/web/tests` and the replay fixtures under
-  `webot/snapshots/` that
-  drive the welcome-notice step are not maintained in this fork; they still assume the removed step.
-- `run.sh` sets `WEBOT_HOME=$HOME/.webot` and `WEBOT_AGENTS_HOME=$HOME/.webot/agents` (plus
-  `WEBOT_TASKS=$HOME/.webot/tasks.json`), so Webot's configuration never mixes with `~/.dsh` or
-  `~/.agents`.
-- The rebrand keeps upstream `dsh-` spelling in identifiers that committed Session generations or finalized
-  persistence records fingerprint: the `dsh-persistence-schema-vN` and
-  `dsh-persistence-finalization-record-v1` hash domains, and the durable event/plugin kind
-  `dsh-session-title-llm`. Renaming any of them invalidates released schemas or existing Session logs; a
-  future Session-format version may migrate the kind.
-- `webot/scratch-webot/cordis.patch.yml` disables the upstream personalized-recommendation entries
-  (`action-cards`, `creation-recommendations`, `plugin-recommendations`, and their client halves) and the
-  official-model session-log upload entries (`session-log-deepseek`, `ui-settings-session-log`). No upstream
-  source is edited for these removals.
-
-## Cherry-picks
-
-None.
+| 依赖 / 工具 | 当前版本 / 来源 | 注意事项 |
+|---|---|---|
+| Node.js | `24.22.3`（`/opt/homebrew/opt/node@24`） | 低于 Node 24 的环境运行单测或打包脚本可能出现兼容性问题 |
+| pnpm | `11.28.5` | 执行构建与门禁脚本时需 `cd webot` |
+| `xlsx` 依赖 | `0.20.3`（`https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz`） | 内置在 `webot/pnpm-lock.yaml` 中，离线重装需确保能访问该地址或缓存复用 `node_modules` |
+| Dev Helper 签名 | 本地 `Apple Development` 证书 | 重编 `helper/Webot Computer Use Dev.app` 时须保持同一证书身份签名，否则需在系统设置重新勾选 TCC 权限 |

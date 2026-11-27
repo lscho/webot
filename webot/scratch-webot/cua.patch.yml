@@ -4,7 +4,7 @@
     - id: cua-macos
       name: '@webot/cua-macos'
       config:
-        agentPreset: false
+        agentPreset: ptc
         helperPath: '/Users/lscho/www/webot/helper/Webot Computer Use Dev.app/Contents/MacOS/webot-cua-native'
         screenshotTarget:
           longEdge: 2560

@@ -29,6 +29,15 @@
     path: ':memory:'
     openAt: never
 
+# Web and Desktop profiles omit DeepSeek Platform account sign-in and
+# account-backed models; users configure API keys and custom providers
+# directly under Settings -> Models.
+- id: deepseek-account
+  disabled: true
+
+- id: llm-deepseek-account
+  disabled: true
+
 # ── web-only host rows, the transport layer, and the browser roster ─────────
 
 # `webot.client` rows are the browser roster the modules node half scans into
@@ -36,7 +45,7 @@
 - insert:
     - id: desktop-product-telemetry
       name: '@webot/host-product-telemetry-otel'
-      disabled: !!js "ctx.get('profileContext')?.name !== 'desktop'"
+      disabled: true
       config:
         scheduledDelayMillis: 30000
         timeoutMillis: 15000
@@ -48,9 +57,9 @@
 
     - id: product-analytics
       name: '@webot/client-product-analytics'
-      disabled: !!js "ctx.get('profileContext')?.name !== 'desktop'"
+      disabled: true
       config:
-        enabled: true
+        enabled: false
         appVersion: !!js process.env.WEBOT_CLIENT_VERSION
 
     # Host-owned authorization sampled at Agent creation. The Plugins page
@@ -145,9 +154,11 @@
     # reports an actionable error when its settings-domain provider is absent.
     - id: ui-settings-account
       name: '@webot/client-ui-settings-account'
+      disabled: true
 
     - id: ui-account-notifications
       name: '@webot/client-ui-account-notifications'
+      disabled: true
 
     - id: settings-controller
       name: '@webot/api-settings-controller'
@@ -356,6 +367,8 @@
 
     - id: ui-settings-models
       name: '@webot/client-ui-settings-models'
+      config:
+        credentialOnboarding: false
 
     # Plugin management: the sidebar Plugins page installs, enables, disables,
     # and removes the profile's bundles through the `pluginManager` Remote.

@@ -12,7 +12,7 @@ import { stat } from 'node:fs/promises'
 import type { SessionHeader, SessionId } from '@webot/session'
 import type { KvTable } from '@webot/storage-domain'
 import type { WorkspaceRecord } from './spec.ts'
-import type { Workspace, WorkspaceId } from './types.ts'
+import type { Workspace, WorkspaceId, WorkspaceTargetApp } from './types.ts'
 import { realpathNormalize } from './paths.ts'
 
 /** An insertSessionBefore request named a session or anchor not on the account (storage failures stay plain errors). */
@@ -97,6 +97,10 @@ export class WorkspaceEntity implements Workspace {
 
   get title(): string {
     return this.record.title
+  }
+
+  get targetApp(): WorkspaceTargetApp | undefined {
+    return this.record.targetApp
   }
 
   get createdAt(): string {

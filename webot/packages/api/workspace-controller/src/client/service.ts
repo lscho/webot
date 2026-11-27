@@ -4,7 +4,12 @@ import { Service, type Context } from '@webot/cordis'
 import type { SessionId } from '@webot/session/types'
 import type { RemoteFailure } from '@webot/typert-protocol'
 import type { WorkspaceId } from '@webot/workspace/types'
-import type { WorkspaceView } from '../types.ts'
+import type {
+  AvailableControlApp,
+  WorkspaceCreateForAppRequest,
+  WorkspaceCreateRequest,
+  WorkspaceView,
+} from '../types.ts'
 import type { ClientWorkspaceModel, WorkspaceSnapshot } from './model.ts'
 
 /** Structured create failure for callers that distinguish Host business errors. */
@@ -52,7 +57,17 @@ export interface IWorkspaces {
    * @param input - Host create payload.
    * @returns the created or idempotently resolved Workspace.
    */
-  create(input: { path: string }): Promise<WorkspaceView>
+  create(input: WorkspaceCreateRequest): Promise<WorkspaceView>
+  /**
+   * Enumerate running and installed desktop applications available as control targets.
+   * @param signal - caller lifetime.
+   */
+  listAvailableApps(signal?: AbortSignal): Promise<readonly AvailableControlApp[]>
+  /**
+   * Provision a managed project workspace bound to a target application.
+   * @param input - target application metadata and optional project title.
+   */
+  createForApp(input: WorkspaceCreateForAppRequest): Promise<WorkspaceView>
   /**
    * Initialize or reuse the default Workspace.
    * @param signal - caller lifetime.
@@ -127,8 +142,20 @@ export class WorkspaceController extends Service implements IWorkspaces {
     this.list = model
   }
 
-  async create(input: { path: string }): Promise<WorkspaceView> {
+  async create(input: WorkspaceCreateRequest): Promise<WorkspaceView> {
     const result = await this.model.create(input)
+    if (!result.ok) throw new WorkspaceCreateError(result.error)
+    return result.value.workspace
+  }
+
+  async listAvailableApps(signal?: AbortSignal): Promise<readonly AvailableControlApp[]> {
+    const result = await this.model.listAvailableApps(signal)
+    if (!result.ok) throw commandError('list available apps', result.error)
+    return result.value.apps
+  }
+
+  async createForApp(input: WorkspaceCreateForAppRequest): Promise<WorkspaceView> {
+    const result = await this.model.createForApp(input)
     if (!result.ok) throw new WorkspaceCreateError(result.error)
     return result.value.workspace
   }

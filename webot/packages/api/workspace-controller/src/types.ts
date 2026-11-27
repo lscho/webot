@@ -6,13 +6,25 @@
  */
 
 import type { SessionId } from '@webot/session/types'
-import type { SessionActivity, WorkspaceId } from '@webot/workspace/types'
+import type { SessionActivity, WorkspaceId, WorkspaceTargetApp } from '@webot/workspace/types'
 
-export type { WorkspaceId } from '@webot/workspace/types'
+export type { WorkspaceId, WorkspaceTargetApp } from '@webot/workspace/types'
 export type {
   SessionActivity, SessionActivityItem, SessionActivityKind, SessionActivityKindMap,
 } from '@webot/workspace/types'
 export type { DirectoryEntry, DirectoryListing } from '@webot/host-directory-picker/types'
+
+/** Running or installed desktop application selectable as a Webot control target. */
+export interface AvailableControlApp {
+  readonly id: string
+  readonly name: string
+  readonly bundleId?: string | undefined
+  readonly path?: string | undefined
+  readonly executablePath?: string | undefined
+  readonly running: boolean
+  readonly pid?: number | undefined
+  readonly iconDataUrl?: string | undefined
+}
 
 /** One durable Workspace projected for browser consumers. */
 export interface WorkspaceView {
@@ -21,6 +33,8 @@ export interface WorkspaceView {
   readonly path: string
   /** User-visible title. */
   readonly title: string
+  /** Bound target application for app-control workspaces. */
+  readonly targetApp?: WorkspaceTargetApp | undefined
   /** Sessions accounted to this Workspace in manual order. */
   readonly sessionIds: readonly SessionId[]
   /** ISO-8601 creation instant. */
@@ -64,6 +78,19 @@ declare module '@webot/typert-protocol' {
 /** Existing directory requested for Workspace adoption. */
 export interface WorkspaceCreateRequest {
   readonly path: string
+  readonly title?: string | undefined
+  readonly targetApp?: WorkspaceTargetApp | undefined
+}
+
+/** Request to create a managed project workspace bound to a target application. */
+export interface WorkspaceCreateForAppRequest {
+  readonly app: WorkspaceTargetApp
+  readonly title?: string | undefined
+}
+
+/** Enumerated desktop applications available for control projects. */
+export interface WorkspaceAvailableAppsValue {
+  readonly apps: readonly AvailableControlApp[]
 }
 
 /** Created or previously registered Workspace. */

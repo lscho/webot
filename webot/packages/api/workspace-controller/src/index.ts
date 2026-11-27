@@ -12,7 +12,9 @@ import { defaultWorkspaceDirectory, validateDocumentsDirectory } from './default
 import type {
   WorkspaceArchiveSessionRequest,
   WorkspaceArchiveValue,
+  WorkspaceAvailableAppsValue,
   WorkspaceBaseline,
+  WorkspaceCreateForAppRequest,
   WorkspaceCreateRequest,
   WorkspaceCreateValue,
   WorkspaceDeleteRequest,
@@ -37,6 +39,8 @@ export { DirectoryPickerController } from './directory-picker.ts'
 export interface Config {
   /** Override the system Documents directory with a fully qualified path. */
   documentsDirectory?: string
+  /** Root directory where managed app-control project folders are created. */
+  projectsDirectory?: string
   /** Maximum duration of the operating system's Documents lookup. */
   documentsLookupTimeoutMs?: number
 }
@@ -57,6 +61,7 @@ export class WorkspaceController extends TypertRemoteService {
 
   static Config: z<Config, ResolvedConfig> = z.object({
     documentsDirectory: z.string(),
+    projectsDirectory: z.string(),
     documentsLookupTimeoutMs: z.natural().min(1).default(10_000),
   })
 
@@ -90,6 +95,27 @@ export class WorkspaceController extends TypertRemoteService {
   @Remote('create')
   create(request: WorkspaceCreateRequest): Promise<WorkspaceCreateValue> {
     return this.commands.create(request)
+  }
+
+  /**
+   * Enumerate running and installed desktop applications available as control targets.
+   * @param signal - caller lifetime; cancels discovery process.
+   */
+  @Remote('listAvailableApps')
+  listAvailableApps(signal: AbortSignal): Promise<WorkspaceAvailableAppsValue> {
+    return this.commands.listAvailableApps(signal)
+  }
+
+  /**
+   * Create a managed project Workspace bound to a desktop application.
+   * @param request - target app descriptor and optional title.
+   */
+  @Remote('createForApp')
+  createForApp(request: WorkspaceCreateForAppRequest): Promise<WorkspaceCreateValue> {
+    return this.commands.createForApp(request, {
+      projectsDirectory: this.config.projectsDirectory,
+      documentsDirectory: this.config.documentsDirectory,
+    })
   }
 
   /**

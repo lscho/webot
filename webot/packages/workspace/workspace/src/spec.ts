@@ -16,6 +16,15 @@ const workspaceId = z.string().transform(value => value as WorkspaceId)
 
 const sessionId = z.string().transform(value => brandString<SessionId>(value))
 
+/** Durable metadata describing the desktop application bound to a workspace. */
+export const workspaceTargetApp = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  bundleId: z.string().min(1).optional(),
+  path: z.string().min(1).optional(),
+  executablePath: z.string().min(1).optional(),
+})
+
 /**
  * Durable shape of one workspace record. `path` is the `fs.realpath` canon
  * stamped at create; `sessionIds` is the ordered ownership account (array
@@ -24,6 +33,7 @@ const sessionId = z.string().transform(value => brandString<SessionId>(value))
 export const workspaceRecord = z.object({
   path: z.string(),
   title: z.string(),
+  targetApp: workspaceTargetApp.optional(),
   sessionIds: z.array(sessionId),
   createdAt: z.string(),
   updatedAt: z.string(),

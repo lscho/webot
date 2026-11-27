@@ -34,7 +34,8 @@ import type { HostObservable, SnapshotSelectorHook } from '@webot/client-ui-slot
 import type { SessionId } from '@webot/session/types'
 // Type-only: pulls the Controller service merges.
 import type {} from '@webot/api-session-controller/client'
-import type {} from '@webot/api-workspace-controller/client'
+import type { AvailableControlApp } from '@webot/api-workspace-controller/client'
+import { mergeLoadedAppIcons } from './app-icon.ts'
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).
 import type {} from '@webot/client-locale/client'
 // Type-only: pulls the SlotRegistry service merge (ctx.slots).
@@ -167,6 +168,17 @@ export function apply(ctx: Context, config: SyncedConfig<WorkspaceNavigationConf
   const uiWorkspace = new UiWorkspaceService(
     ctx, ctx.remote.directoryPicker, workspaces, sessions, viewInstance.actions, notify, config.recentViewLimit,
   )
+  const appIcons = createSnapshotStore<Readonly<Record<string, string>>>({})
+  const onAppsLoaded = (apps: readonly AvailableControlApp[]): void => {
+    const merged = mergeLoadedAppIcons(appIcons.getSnapshot(), apps)
+    if (merged !== appIcons.getSnapshot()) appIcons.set(merged)
+  }
+  const listAvailableApps = async (signal?: AbortSignal): Promise<readonly AvailableControlApp[]> => {
+    const apps = await workspaces.listAvailableApps(signal)
+    onAppsLoaded(apps)
+    return apps
+  }
+  const createAppWorkspace: WorkspacePickerInjected['createAppWorkspace'] = input => workspaces.createForApp(input)
   ctx.slots.provideRoot({
     hooks: { workspaces: workspaces.list },
     keyedHooks: {
@@ -272,7 +284,7 @@ export function apply(ctx: Context, config: SyncedConfig<WorkspaceNavigationConf
     unarchiveSession,
   })
   installWorkspaceShortcuts(ctx, uiWorkspace, shortcutControls, archiveInjected().archiveSession,
-    (reason) => { notify({ kind: 'shortcutForkFailed', reason }) }, markSession)
+    (reason) => { notify({ kind: 'shortcutForkFailed', reason }) }, markSession, true)
   const archiveConfirmInjected = (): SessionArchiveConfirmInjected => ({
     hooks: { archiveRequest },
     settleSessionArchive: () => { archiveRequest.set(null) },
@@ -364,6 +376,10 @@ export function apply(ctx: Context, config: SyncedConfig<WorkspaceNavigationConf
     },
     unarchiveSession: async (sessionId) => { await uiWorkspace.unarchiveSession(sessionId) },
     createWorkspace: input => workspaces.create(input),
+    listAvailableApps,
+    createAppWorkspace,
+    appIcons,
+    onAppsLoaded,
     requestSearch: shortcutControls.search,
     requestAddWorkspace: shortcutControls.add,
     closeAddWorkspace: shortcutControls.closeAdd,
@@ -373,6 +389,10 @@ export function apply(ctx: Context, config: SyncedConfig<WorkspaceNavigationConf
   })
   const pickerInjected = (directoryFlow: HostObservable<boolean>) => (): WorkspacePickerInjected => ({
     createWorkspace: input => workspaces.create(input),
+    listAvailableApps,
+    createAppWorkspace,
+    appIcons,
+    onAppsLoaded,
     hooks: { directoryFlow },
   })
   // Each registration declares its owned children in the same call; slot

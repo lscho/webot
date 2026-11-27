@@ -1,59 +1,64 @@
-# Webot 架构说明
+# Webot 架构与安全护栏
 
-本文介绍 Webot 仓库的整体分层、核心运行时组件、微信插件护栏，以及与底层 DeepSeek Harness（`webot/`）的边界划分。如需要修改 `webot/packages/` 内部包代码，请同时阅读 [webot/docs/architecture.zh.md](../webot/docs/architecture.zh.md)。
+## 1. 整体结构：Harness + 应用控制层
 
-## 1. 仓库双层边界
+Webot 已完全脱离上游独立演进，仓库由外层原生工具/文档工程与内层 `@webot/*` pnpm workspace 共同构成：
 
-Webot 采用「锁定上游基线 + 外层定制插件与原生组件」的双层结构：
+- **通用工作区与界面层（`webot/packages/`）**：
+  - `@webot/workspace`：扩展 `WorkspaceRecord` 与 `Workspace` 实体支持可选 `targetApp?: WorkspaceTargetApp`（`{ id, name, bundleId?, path?, executablePath? }`）。
+  - `@webot/api-workspace-controller`：在主机侧提供 macOS 运行中与已安装桌面应用扫描（`listAvailableApps` / `listAvailableControlApps`）以及受管应用项目目录创建（`createForApp` / `prepareAppProjectDirectory`）。
+  - `@webot/client-ui-workspace`：默认打开应用选择器（`AppPickerModal`），并在侧栏分组行、下拉选择器及悬停卡片展示绑定应用图标与信息，同时保留「选择本地文件夹…」高级入口。
+- **Web 运行时装配与控制插件（`webot/scratch-webot/` + `run.sh`）**：
+  - 负责挂载 macOS CUA 后端与项目级隔离护栏插件 `webot-app-control`。
+- **本地视觉辅助（`native/ocr/` + `helper/`）**：
+  - `native/ocr/`：基于 Apple Vision 框架输出每行文字与像素坐标的本地 CLI。
+  - `helper/Webot Computer Use Dev.app`：本地预签名 macOS CUA Helper，承载辅助功能与屏幕录制 TCC 授权。
 
-```text
-/Users/lscho/www/webot/
-├── README.md                  # 项目中文说明与快速上手
-├── AGENTS.md                  # AI Coding Agent 文档索引与工程红线
-├── UPSTREAM.md                # 上游基线版本与定制边界记录
-├── docs/                      # Webot 项目定制文档与打包运维文档（本目录）
-├── .github/workflows/         # GitHub Actions macOS 自动化打包流水线
-├── run.sh                     # Webot 独立启动入口（隔离 ~/.webot）
-├── native/ocr/                # Apple Vision 本地 OCR Swift CLI 源码
-├── bin/                       # 本地编译产物目录（gitignored，含 webot-ocr）
-├── helper/                    # 本地重签后的 Dev CUA Helper（gitignored）
-└── webot/                     # 锁定的 @webot/* Cordis Harness Monorepo
-    ├── scratch-webot/         # Webot 微信控制插件与 profile overlay patch
-    ├── apps/                  # cli、desktop（Electron）、web 等应用入口
-    ├── packages/              # @webot/* 核心与能力包
-    └── docs/                  # 底层 Harness 架构、子系统、开发与测试文档
-```
+---
 
-### 定制优先原则
+## 2. 项目即目标应用（Workspace = Target App）
 
-1. **优先放在 `webot/scratch-webot/` 与外层工具**：微信工具集、任务存储以及对上游界面的裁剪尽量通过 `--patch` overlay 完成（见 `UPSTREAM.md`）。
-2. **锁定基线不随意合并**：不合并上游 `deepseek-harness` 分支；仅在季度审查时按需 cherry-pick 关键依赖或 Electron/Node 安全修复并记录在 [UPSTREAM.md](../UPSTREAM.md)。
+为什么不直接把 `.app` 包路径注册成 `Workspace.path`？
 
-## 2. 启动流程与状态隔离
+1. `WorkingDirectoryService`、`AGENTS.md` 及文件侧栏都要求项目根目录是一个可读写文件夹；
+2. `WorkspaceRegistry` 以 `realpath(path)` 做全局 1:1 唯一索引，若直接指向 `/Applications/Foo.app` 将无法为同一应用建立多个工作流项目（如「日常回复」「群发整理」）。
 
-执行 `./run.sh` 启动本地 Webot Web 控制台：
+因此 Webot 为每个应用控制项目在 `$WEBOT_HOME/projects/<slug>`（默认 `~/.webot/projects/<slug>`）分配独立目录并写入：
 
-1. **目录与数据完全隔离**：导出 `WEBOT_HOME="$HOME/.webot"`、`WEBOT_AGENTS_HOME="$HOME/.webot/agents"` 与 `WEBOT_TASKS="$HOME/.webot/tasks.json"`，确保会话记录、Agent 技能、插件配置与任务数据不与 `~/.dsh` 或 `~/.agents` 交叉污染。
-2. **加载两层 Overlay Patch**：在 `--profile web` 基础上依次叠加 `scratch-webot/cordis.patch.yml` 与 `scratch-webot/cua.patch.yml`。
-3. **Cordis 裁剪与注入**：
-   - `cordis.patch.yml` 禁用 `action-cards`、`client-ui-action-cards`、`creation-recommendations`、`client-ui-creation-recommendations`、`plugin-recommendations`、`client-ui-plugin-recommendations`、`session-log-deepseek`、`ui-settings-session-log`，并注入插件 `webot-demo`（对应 `webot/scratch-webot/src/plugin.ts`）。
-   - `cua.patch.yml` 挂载 `cua-provider-registry`（`@webot/computer-use`）与 `cua-macos`（`@webot/cua-macos`），并将 `helperPath` 指向本地已签名的 `helper/Webot Computer Use Dev.app/Contents/MacOS/webot-cua-native`（截图目标分辨率上限 `longEdge: 2560`、大小上限 `8 MiB`）。
+- `.webot/app.json`：记录绑定目标应用元信息（`targetApp`）与创建时间；
+- `AGENTS.md`：包含目标应用名称、Bundle ID、AX 优先原则、人工确认与任务保存说明；
+- `.webot/tasks.json`：存放该应用项目下的自然语言自动化任务（由 `tasks.ts` 按需读写）。
 
-## 3. 微信控制插件与安全护栏
+---
 
-[webot/scratch-webot/src/plugin.ts](../webot/scratch-webot/src/plugin.ts) 注册了插件 `webot-wechat`（注入 `tools` 与 `agents`），面向微信 Bundle ID `com.tencent.xinWeChat` 提供受控操作：
+## 3. 运行时启动链与 Patch 叠加
 
-1. **视觉与 OCR 组合读取**：通过 CUA 截屏，并调用本地二进制 [native/ocr/main.swift](../native/ocr/main.swift) 编译的 `webot-ocr`（或环境变量 `WEBOT_OCR` 覆盖路径）执行 Apple Vision 文字识别，返回包含整页图像宽高与行级像素坐标（左上角原点）的结构化 JSON。
-2. **Raw CUA 拦截护栏（`internalCua`）**：插件通过 `AsyncLocalStorage` 标记自身内部发起的 `callCua` 调用。对于模型直接调用的 `cua` 工具，只允许 `CUA_OBSERVATION_METHODS` 中的只读/窗口展示方法（如 `listApps`、`listWindows`、`screenshot`、`show` 等），任何模型直连的输入动作或 `cua_run_code` 均抛出 `WEBOT_RAW_CUA_DENIED`。
-3. **发送强制确认机制（`wechat_send`）**：
-   - 调用方不得使用 `wechat_click_text` 点击发送区域，只能调用 `wechat_send`。
-   - `wechat_send` 执行前会截屏并调用 `askSendApproval` 向用户展示目标窗口标题与完整待发送文本。
-   - 用户批准后，重新截取最新画面定位输入框、粘贴草稿并核对输入框 OCR 前缀，确认无误后再发送 `Return` 键，并在约 700ms 后再次截屏做 OCR 验证。
-4. **自然语言任务持久化**：[webot/scratch-webot/src/tasks.ts](../webot/scratch-webot/src/tasks.ts) 提供 `webot_task_save`、`webot_task_list`、`webot_task_get`、`webot_task_delete` 四个工具，将 `version: 1` 格式的任务清单以临时文件 + `rename` 原子方式写入 `$WEBOT_TASKS`（目录权限 `0700`，文件权限 `0600`）。
+执行 [../run.sh](../run.sh) 时完成以下环境隔离与配置加载：
 
-## 4. 桌面端架构
+1. **环境变量隔离**：
+   - `WEBOT_HOME="$HOME/.webot"`
+   - `WEBOT_AGENTS_HOME="$HOME/.webot/agents"`
+   - `WEBOT_TASKS="$HOME/.webot/tasks.json"`
+   确保会话、密钥配置、应用项目与默认任务目录不会污染其他本地 Agent 目录。
+2. **Overlay 补丁加载**：
+   - `cordis.patch.yml`：关闭云端推荐（`action-cards`、`creation-recommendations`、`plugin-recommendations`）与云端会话日志上报，注入 `webot-app-control`（`webot/scratch-webot/src/plugin.ts`）。
+   - `cua.patch.yml`：注入 `cua-provider-registry`（`@webot/computer-use`）与 `cua-macos`（`@webot/cua-macos`），启用 **`agentPreset: ptc`** 让 Agent 具备持久化 `cua_run_code` 编程接口，并指向本地 Dev Helper。
 
-`webot/apps/desktop/` 是基于 Electron 的桌面应用封装：
+桌面端应用（`@webot/desktop`）通过 `@webot/cua-bundle` 挂载 CUA 能力，并共享同一套 `@webot/api-workspace-controller` 与 `@webot/client-ui-workspace` 项目模型。
 
-- 在签名应用资源中随附匹配的 `@webot/cli` 运行时与隔离 profile（`$WEBOT_HOME/profiles/desktop`），同时打包 `@webot/cua-macos` 与经过同样 Developer ID 签名公证的 `Webot Computer Use.app`。
-- 在官方发布场景之外，本项目支持通过配置 `WEBOT_DESKTOP_AUTO_UPDATE_ENV=disabled` 与 `WEBOT_DESKTOP_MANDATORY_UPDATE_DISABLED=1` 产出不依赖自建更新服务器与强制更新策略服务的独立签名公证 `.dmg` / `.zip`，详细流程见 [macos-packaging.md](macos-packaging.md)。
+---
+
+## 4. `webot-app-control` 隔离守卫与人工确认
+
+[webot/scratch-webot/src/plugin.ts](../webot/scratch-webot/src/plugin.ts) 注册插件 `webot-app-control`，在每个会话创建（`agent/created`）时按当前工作目录解析绑定关系（优先读取 `workspaceRegistry.resolveByPath(cwd)`，回退读取 `<cwd>/.webot/app.json`）：
+
+1. **按项目作用域注入提示词与同步守卫**：
+   - 为绑定了 `targetApp` 的 Agent 注册独立的 `systemPrompt` 段，指明目标应用的推荐 selector（`bundleId ?? path ?? id`）、AX 优先规则、截图 + OCR 兜底及人工确认流程；
+   - 在 `agent.ctx.tools.guard` 中安装同步拦截器：当 `cua_run_code` 或 `cua` 内部调用 `getApp` 时校验 `selector` 是否匹配本项目 `targetApp`（匹配 `id`、`bundleId`、`name` 或 `path`），越界请求会立即返回 `WEBOT_PROJECT_APP_MISMATCH`。
+2. **人工审批机制（`webot_confirm_action`）**：
+   - 通过 `ctx.get('userQuestions').ask` 发起结构化 `intent: { kind: 'approval' }` 审批卡片；
+   - 向用户完整展示拟执行动作、目标对象及详细内容，只有人工明确批准才返回 `{ approved: true }`。
+3. **高分辨率视觉与本地 OCR（`webot_ocr_file`）**：
+   - 调用 `WEBOT_OCR`（默认 `/Users/lscho/www/webot/bin/webot-ocr`）提取截图文本行与像素坐标，作为 AX Tree 无法覆盖场景的补充定位手段。
+4. **项目级自动化任务（`.webot/tasks.json`）**：
+   - `webot_task_save` / `webot_task_list` / `webot_task_get` / `webot_task_delete` 优先读写当前绑定项目下的 `<cwd>/.webot/tasks.json`，未绑定项目时回退至 `$WEBOT_TASKS`（`~/.webot/tasks.json`）。

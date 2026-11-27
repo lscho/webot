@@ -45,13 +45,14 @@ describe('repository build CLI', () => {
   it('selects the complete build by default and one step set by scope', () => {
     expect(parseBuildArguments([])).toEqual({ scope: 'complete', profile: undefined, serial: false })
     expect(parseBuildArguments(['--scope', 'artifacts', '--profile', 'official'])).toEqual({ scope: 'artifacts', profile: 'official', serial: false })
+    expect(parseBuildArguments(['--scope', 'host-artifacts'])).toEqual({ scope: 'host-artifacts', profile: undefined, serial: false })
     expect(parseBuildArguments(['--scope', 'check'])).toEqual({ scope: 'check', profile: undefined, serial: false })
     expect(parseBuildArguments(['--scope', 'typecheck'])).toEqual({ scope: 'typecheck', profile: undefined, serial: false })
   })
 
   it.each([
-    [['--scope', 'complete'], '--scope must be artifacts, check, or typecheck'],
-    [['--scope', 'lib'], '--scope must be artifacts, check, or typecheck'],
+    [['--scope', 'complete'], '--scope must be artifacts, host-artifacts, check, or typecheck'],
+    [['--scope', 'lib'], '--scope must be artifacts, host-artifacts, check, or typecheck'],
     [['--scope', 'check', '--profile', 'official'], '--profile selects artifact values and does not apply to --scope check'],
     [['--scope', 'typecheck', '--profile', 'official'], '--profile selects artifact values and does not apply to --scope typecheck'],
   ])('rejects %j', (args, message) => {
@@ -64,7 +65,7 @@ describe('repository build steps', () => {
     expect(parseBuildArguments(['--profile', 'official', '--serial'])).toEqual({ scope: 'complete', profile: 'official', serial: true })
   })
 
-  it.each(['complete', 'artifacts', 'check', 'typecheck'] as const)('chains every %s step when serial execution is selected', (scope) => {
+  it.each(['complete', 'artifacts', 'host-artifacts', 'check', 'typecheck'] as const)('chains every %s step when serial execution is selected', (scope) => {
     const original = buildGates(root, scope)
     const serial = buildGates(root, scope, {}, true)
     expect(serial.map(gate => gate.id)).toEqual(original.map(gate => gate.id))
@@ -75,7 +76,7 @@ describe('repository build steps', () => {
     }
   })
 
-  it.each(['complete', 'check', 'typecheck'] as const)('gives Host compilers and both aggregate checks an 8 GiB heap in %s scope', (scope) => {
+  it.each(['complete', 'artifacts', 'host-artifacts', 'check', 'typecheck'] as const)('gives Host compilers and both aggregate checks an 8 GiB heap in %s scope', (scope) => {
     const gates = buildGates(root, scope)
     for (const gate of gates.filter(gate => gate.id === 'host-src' || gate.id === 'host-check' || gate.id === 'client-check')) {
       expect(gate.args[0]).toBe('--max-old-space-size=8192')
@@ -87,6 +88,17 @@ describe('repository build steps', () => {
 
   it('finishes Host and Desktop readers before Client compilation rewrites shared outputs', () => {
     expect(graph(buildGates(root, 'artifacts'))).toEqual(artifactGraph)
+  })
+
+  it('omits the Client bundles and Web distribution the dev watchers rebuild', () => {
+    expect(graph(buildGates(root, 'host-artifacts'))).toEqual({
+      'native': [],
+      'host-typert': [],
+      'host-src': ['native', 'host-typert'],
+      'host-bundle': ['host-src'],
+      'desktop-bundle': ['host-bundle'],
+      'client-src': ['desktop-bundle'],
+    })
   })
 
   it('checks both aggregate programs without artifact predecessors', () => {

@@ -1,88 +1,60 @@
-# macOS 桌面端打包与发布指南
+# macOS 桌面应用打包与 GitHub Actions 发布
 
-Webot 桌面应用位于 `webot/apps/desktop/`，使用 Electron 与 `electron-builder` 构建，只针对 **macOS Apple Silicon（`arm64`）** 提供自动化打包与 GitHub Release 流水线。
+Webot 桌面端（Electron）支持 **GitHub Actions 云端发布流水线**与**本地独立打包**两种方式。完整脚本位于 `webot/apps/desktop/scripts/`，环境变量模板位于 [webot/apps/desktop/.env.macos.example](../webot/apps/desktop/.env.macos.example)。
 
-## 1. GitHub Actions 自动流水线
+---
 
-工作流文件位于 [.github/workflows/build-desktop.yml](../.github/workflows/build-desktop.yml)，运行环境为 GitHub 托管的 `macos-15`。
+## 1. GitHub Actions 流水线
 
-### 触发方式
+工作流文件：[.github/workflows/build-desktop.yml](../.github/workflows/build-desktop.yml)
 
-* **仅在推送 `v*` 标签时触发（`push.tags: ["v*"]`）**：
-  * 自动以签名 + Apple 公证模式执行完整打包，并在打包完成后自动通过 `release` 任务创建或更新对应 GitHub Release，附件包含 `.dmg`、`.zip` 与 `.zip.blockmap`。
+### 触发条件
 
-### 关键执行步骤
+- 推送 `desktop-v*` Tag 时自动触发（`workflow_dispatch` 也支持传入 `version` / `skip_signing` 参数手动触发）。
+- Tag 或输入的 `version` 会同步写入 Electron 目标版本与安装包命名（详见工作流解析逻辑与 `apps/desktop/scripts/package-target.ts`）。
 
-1. 从标签名 `GITHUB_REF_NAME` 去掉前缀 `v` 解析 `build_version`，并通过 `$GITHUB_ENV` 设置 `ELECTRON_BUILDER_CACHE`。
-2. 设置 `pnpm@11.28.5` 与 Node `24`，在 `webot/` 目录执行 `pnpm install --frozen-lockfile`。
-3. 从 GitHub Secrets / Variables 解码 `.p12` 证书和 `.p8` API Key 到 `$RUNNER_TEMP`，动态生成 gitignored 临时配置文件 `webot/apps/desktop/.env.macos`（并在末尾 `if: always()` 步骤强制清理所有临时凭据文件）。
-4. 运行预检命令：`pnpm run package:desktop:mac:arm64 -- --check --build-version "$BUILD_VERSION"`。
-5. 当 `@webot/cli` 依赖 `@webot/cua-bundle` 时，先执行 `scripts/cua-helper/package.ts` 与 `stage.ts`，生成并公证内嵌的 `Webot Computer Use.app`。
-6. 执行 `pnpm run package:desktop:mac:arm64 -- --build-version "$BUILD_VERSION"` 产出安装包，并将 `.dmg`、`.zip`、`.zip.blockmap` 上传为 Workflow Artifact（`webot-macos-arm64`）。
+### Runner 与构建步骤概要
 
-## 2. GitHub Secrets 与 Variables 配置
+- 运行环境：`macos-latest`（Apple Silicon `arm64`）、Node `24`、pnpm `11.28.5`。
+- 依赖与产物：在 `webot/` 下安装依赖、编译产物，并可选打包生成 macOS `.dmg` 与 `.zip`。
+- 未设置更新服务器时走独立安装包模式（不开启自动更新 feed，不要求远程发布服务端点）。
 
-本工作流采用与 `/Users/lscho/www/huanhua/client` 一致的 GitHub Secrets / Variables 命名规范。使用正式签名与公证前，请在仓库 **Settings > Secrets and variables > Actions** 配置以下项：
+---
 
-### Secrets
+## 2. Apple 签名与公证凭据映射
 
-| 名称 | 说明 |
+在启用签名和公证打包时，通过 GitHub Secrets / Repository Variables 或本地 `.env.macos` 注入：
+
+| 变量名 | 用途说明 |
 |---|---|
-| `APPLE_CERTIFICATE` | Base64 编码的 Developer ID Application `.p12` 证书内容 |
-| `APPLE_CERTIFICATE_PASSWORD` | 导出 `.p12` 证书时设置的密码 |
-| `APPLE_API_KEY_P8` | App Store Connect API Key（支持 Base64 编码或原始 `.p8` PEM 文本） |
+| `APPLE_CERTIFICATE` / `APPLE_CERTIFICATE_PASSWORD` | `.p12` Developer ID 证书（Base64）与密码 |
+| `APPLE_SIGNING_IDENTITY` | macOS 代码签名证书名称 |
+| `APPLE_ID` / `APPLE_APP_SPECIFIC_PASSWORD` / `APPLE_TEAM_ID` | Apple ID 公证凭据（或使用 App Store Connect API Key：`APPLE_API_KEY`、`APPLE_API_KEY_ID`、`APPLE_API_ISSUER`） |
+| `CSC_LINK` / `CSC_KEY_PASSWORD` | electron-builder 兼容证书变量映射（由打包脚本自动规范化） |
 
-### Variables
+> [!CAUTION]
+> 切勿将 `.env.macos`、`*.p12`、`*.p8` 或任何真实凭据/Token 提交到 Git 仓库。
 
-| 名称 | 说明 |
-|---|---|
-| `APPLE_SIGNING_IDENTITY` | 签名证书名称（如 `Developer ID Application: Alice (TEAMID1234)`；工作流会自动剥离 `Developer ID Application: ` 前缀并提取末尾括号中的 10 位 Team ID） |
-| `APPLE_API_KEY` | App Store Connect API Key ID（自动写入 `.env.macos` 的 `APPLE_API_KEY_ID`） |
-| `APPLE_API_ISSUER` | App Store Connect Issuer ID（UUID） |
-| `APPLE_TEAM_ID` | 可选；当签名名称末尾未包含 `(TEAMID1234)` 时用于显式指定 10 位大写字母数字 Team ID |
-| `WEBOT_DESKTOP_APP_ID` | 可选；应用 Bundle ID，默认 `com.lscho.webot` |
+---
 
-> 未配置 Apple 凭据前，可在本地通过 `package-target.ts mac-arm64 --check --unsigned` 或 `--unsigned` 做无签名调试构建；正式 Tag 发布流水线始终要求完成签名与 Apple 公证。
+## 3. 本地预检与测试命令
 
-## 3. 独立无更新服务器模式（GitHub Release 分发）
-
-上游桌面打包脚本默认强依赖内部下载域名与强制更新策略服务。为适配 GitHub Release 独立分发，项目在打包脚本中新增了显式关闭开关：
-
-- `WEBOT_DESKTOP_AUTO_UPDATE_ENV=disabled`：跳过自动更新 feed/bucket 配置校验、跳过 `app-update.yml` 写入与更新元数据产物校验，生成 `publish: null` 的配置并跳过 `writeReleaseRecord`。
-- `WEBOT_DESKTOP_MANDATORY_UPDATE_DISABLED=1`：跳过强制更新策略服务 origin 校验，使应用以无强制更新策略的独立桌面端运行（与 `webot/apps/desktop/src/main.ts` 既有的缺省分支兼容）。
-
-该配置在工作流中自动写入 `.env.macos`；若在本机进行签名打包，可参照 [webot/apps/desktop/.env.macos.example](../webot/apps/desktop/.env.macos.example) 复制为 `.env.macos` 后使用。
-
-## 4. 版本号规范
-
-`webot/apps/desktop/scripts/desktop-build-version.mjs` 对 `--build-version`（以及 `v*` Tag 去掉前缀 `v` 后的版本）有严格校验：
-
-- 必须等于 `webot/package.json` 的当前 `version`（例如当前为 `0.2.3-alpha.2`，对应 Tag `v0.2.3-alpha.2`）；
-- 或者在其基础上追加扩展后缀：
-  - 预发布基线可追加后缀，如 `0.2.3-alpha.2.1` 或 `0.2.3-alpha.2.20261126.1`；
-  - 稳定版基线须使用 `-test.<suffix>` 形式。
-- 若需要发布全新版本号（例如 `0.3.0`），需先通过 `webot/` 下的版本发布工具同步更新各包清单版本并提交后再打 `v0.3.0` Tag。
-
-## 5. 本地验证命令
-
-在 `webot/` 目录可随时执行不依赖网络的单元测试与工具链预检：
+在改动桌面端打包脚本或原生 Helper 配置后，在 `webot/` 目录下运行无签名预检和单测：
 
 ```sh
 cd /Users/lscho/www/webot/webot
 
-# 工具链与未签名打包预检
+# 检查 mac-arm64 打包产物列表与配置（不签名）
 ./node_modules/.bin/tsx apps/desktop/scripts/package-target.ts mac-arm64 --check --unsigned
 
-# 桌面端打包环境、签名配置与 CUA Helper 单测
+# 运行打包环境解析与签名脚本单测
 ./node_modules/.bin/vitest run \
   apps/desktop/tests/desktop-package-environment.spec.ts \
-  apps/desktop/tests/desktop-policy-environment.spec.ts \
   apps/desktop/tests/macos-signature.spec.ts \
-  apps/desktop/tests/package-macos.spec.ts \
-  apps/desktop/tests/package-target.spec.ts \
-  apps/desktop/tests/package-target-stages.spec.ts \
-  apps/desktop/tests/desktop-build-version.spec.ts \
-  apps/desktop/tests/desktop-build-commit.spec.ts \
-  scripts/cua-helper/package.spec.ts \
-  scripts/cua-helper/payload.spec.ts
+  apps/desktop/tests/package-macos.spec.ts
 ```
+
+进一步了解 `@webot/desktop` 的多目标与签名脚本内部结构，可参阅：
+
+- [webot/apps/desktop/README.zh.md](../webot/apps/desktop/README.zh.md)
+- [webot/apps/desktop/packaging/README.zh.md](../webot/apps/desktop/packaging/README.zh.md)

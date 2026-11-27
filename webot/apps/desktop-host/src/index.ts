@@ -8,12 +8,10 @@ import { loadLayeredEnv, loadProfileDirectory, reportSkippedBundles } from '@web
 import { runProfile } from '@webot/cli/profile-boot'
 import type {} from '@webot/client-connection'
 import type {} from '@webot/host-webserver'
-import type {} from '@webot/deepseek-account'
 import { localDragResource } from './file-drag.ts'
 
 import { installDesktopUpdateTaskControl } from './update-tasks.ts'
 import { installDesktopQuitInspection } from './quit-inspection.ts'
-import { installPlatformSessionPublisher } from './platform-session.ts'
 import { installOperationDiagnostics } from './operation-diagnostics.ts'
 import { DesktopAuthenticationEnd, receiveDesktopSecret } from './authentication.ts'
 import * as DesktopAuthentication from '@webot/host-authentication-desktop'
@@ -42,7 +40,7 @@ async function main(): Promise<void> {
   const projectDir = process.argv[3] as string
   // Set before the launch-environment snapshot and profile evaluation; empty means the payload sits beside the runtime directory.
   process.env.WEBOT_PRIMARY_RUNTIME = process.argv[4] || join(runtimeDir, '..', 'runtime', 'primary-runtime')
-  const installAnchor = join(runtimeDir, 'node_modules', '@webot', 'webot', 'package.json')
+  const installAnchor = join(runtimeDir, 'node_modules', '@webot', 'cli', 'package.json')
   const profile = loadProfileDirectory('webot', projectDir, installAnchor)
   reportSkippedBundles('webot', profile)
   const application = runProfile({
@@ -153,9 +151,6 @@ async function main(): Promise<void> {
   installOperationDiagnostics(ctx, record => send({ type: 'plugin-operation', record }), 32, runId)
   control.updateTasks = installDesktopUpdateTaskControl(ctx)
   control.quitInspection = installDesktopQuitInspection(ctx)
-  installPlatformSessionPublisher(ctx, (session) => {
-    if (process.connected) process.send?.({ type: 'platform-session', session })
-  })
   await ctx.plugin(DesktopAuthentication, { readSecret: () => secret }).await()
   if (!canPublish()) return
   const admission = ctx.connection.authentication.authenticate({

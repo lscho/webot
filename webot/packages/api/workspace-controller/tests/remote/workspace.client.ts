@@ -10,6 +10,8 @@ import type { RemoteFailure, RemoteResult } from '@webot/typert-protocol'
 import type {
   WorkspaceArchiveSessionRequest,
   WorkspaceArchiveValue,
+  WorkspaceAvailableAppsValue,
+  WorkspaceCreateForAppRequest,
   WorkspaceCreateRequest,
   WorkspaceCreateValue,
   WorkspaceDeleteRequest,
@@ -93,7 +95,21 @@ export const workspaceWorld: RemoteTable = {
   unary: {
     'workspace/initializeDefault': (): RemoteResult<WorkspaceValue> => ok({ workspace: workspace('default') }),
     'workspace/create': (request: WorkspaceCreateRequest): RemoteResult<WorkspaceCreateValue> => ok({
-      workspace: workspace('created', { path: request.path }), created: true,
+      workspace: workspace('created', {
+        path: request.path,
+        ...(request.title ? { title: request.title } : {}),
+        ...(request.targetApp ? { targetApp: request.targetApp } : {}),
+      }),
+      created: true,
+    }),
+    'workspace/listAvailableApps': (): RemoteResult<WorkspaceAvailableAppsValue> => ok({ apps: [] }),
+    'workspace/createForApp': (request: WorkspaceCreateForAppRequest): RemoteResult<WorkspaceCreateValue> => ok({
+      workspace: workspace(`app-${request.app.id}`, {
+        path: `/apps/${request.app.id}`,
+        title: request.title ?? request.app.name,
+        targetApp: request.app,
+      }),
+      created: true,
     }),
     'workspace/rename': (request: WorkspaceRenameRequest): RemoteResult<WorkspaceValue> => ok({
       workspace: workspace(String(request.workspaceId), { title: request.title }),

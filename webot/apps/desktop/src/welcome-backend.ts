@@ -14,6 +14,13 @@ export interface WelcomeState {
   readonly themePreference: 'light' | 'dark' | 'system'
 }
 
+/** Startup UI preferences read before displaying the Desktop workspace. */
+export interface StartupPreferences {
+  readonly localePreference: string | null
+  /** Effective Host theme preference; absent or invalid optional theme settings use system appearance. */
+  readonly themePreference: 'light' | 'dark' | 'system'
+}
+
 /** Narrow operations available to the native welcome flow. */
 export interface DesktopWelcomeBackend {
   /** @returns the current Host policy; every read observes live configuration. */
@@ -23,6 +30,8 @@ export interface DesktopWelcomeBackend {
   report(event: ProductEvent): Promise<void>
   /** @returns Configured-key presence and the shared language and theme preferences, without credential values. */
   read(): Promise<WelcomeState>
+  /** @returns The saved UI language and theme preferences without account or provider requests. */
+  readPreferences(): Promise<StartupPreferences>
   /** @returns The saved UI language without account or provider requests. */
   readLocalePreference(): Promise<string | null>
   /**
@@ -34,6 +43,10 @@ export interface DesktopWelcomeBackend {
 
 function record(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function unknownArray(value: unknown): value is unknown[] {
+  return Array.isArray(value)
 }
 
 /**
@@ -69,15 +82,19 @@ export function connectDesktopWelcome(
     return envelope.result.value
   }
   const account = desktopAccountBackend(origin, invoke, cookie)
-  const settingsAndReference = async () => {
+  const readSettingsNamespaces = async (): Promise<unknown[]> => {
     const settings = await invoke({ namespace: 'settings', method: 'describe', args: {} })
-    if (!record(settings) || !Array.isArray(settings.namespaces)) throw new Error('desktop welcome: missing settings namespaces')
-    const official: unknown = settings.namespaces.find((item: unknown) => record(item) && item.ns === 'llm-deepseek')
-    if (official === undefined) return { settings: { namespaces: settings.namespaces }, ref: undefined }
+    if (!record(settings) || !unknownArray(settings.namespaces)) throw new Error('desktop welcome: missing settings namespaces')
+    return settings.namespaces
+  }
+  const settingsAndReference = async () => {
+    const namespaces = await readSettingsNamespaces()
+    const official: unknown = namespaces.find((item: unknown) => record(item) && item.ns === 'llm-deepseek')
+    if (official === undefined) return { settings: { namespaces }, ref: undefined }
     if (!record(official) || !record(official.value) || typeof official.value.apiKeyEnv !== 'string') {
       throw new Error('desktop welcome: missing official DeepSeek credential reference')
     }
-    return { settings: { namespaces: settings.namespaces }, ref: official.value.apiKeyEnv }
+    return { settings: { namespaces }, ref: official.value.apiKeyEnv }
   }
   const localePreference = (namespaces: unknown[]): string | null => {
     const locale: unknown = namespaces.find((item: unknown) => record(item) && item.ns === 'locale')
@@ -122,7 +139,7 @@ export function connectDesktopWelcome(
     }
     if (ref !== undefined && !record(states[ref])) throw new Error('desktop welcome: missing credential metadata')
     return {
-      loggedIn: (await account.state()).status === 'credential-stored',
+      loggedIn: false,
       hasApiKey: Object.values(states).some(value => record(value) && value.configured === true),
       writable: ref !== undefined && record(states[ref]) && states[ref].writable === true,
       localePreference: localePreference(namespaces),
@@ -138,10 +155,15 @@ export function connectDesktopWelcome(
       return enabled
     },
     async report(event) { await invoke({ namespace: 'productAnalytics', method: 'report', args: { event } }, AbortSignal.timeout(1000)) },
+    async readPreferences() {
+      const namespaces = await readSettingsNamespaces()
+      return {
+        localePreference: localePreference(namespaces),
+        themePreference: themePreference(namespaces),
+      }
+    },
     async readLocalePreference() {
-      const settings = await invoke({ namespace: 'settings', method: 'describe', args: {} })
-      if (!record(settings) || !Array.isArray(settings.namespaces)) throw new Error('desktop welcome: missing settings namespaces')
-      return localePreference(settings.namespaces)
+      return localePreference(await readSettingsNamespaces())
     },
     async save(apiKey) {
       if (!/^[\x21-\x7e]+$/.test(apiKey)) return { ok: false }

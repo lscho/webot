@@ -12,10 +12,14 @@ import {
   WorkspaceUnknownSessionError,
 } from '@webot/workspace'
 import { RemoteError, remoteErrorOf } from '@webot/typert-protocol'
+import { listAvailableControlApps, type AppDiscoveryInternals } from './app-discovery.ts'
+import { prepareAppProjectDirectory, type AppProjectOptions } from './app-project.ts'
 import { workspaceView } from './feed.ts'
 import type {
   WorkspaceArchiveSessionRequest,
   WorkspaceArchiveValue,
+  WorkspaceAvailableAppsValue,
+  WorkspaceCreateForAppRequest,
   WorkspaceCreateRequest,
   WorkspaceCreateValue,
   WorkspaceDeleteRequest,
@@ -50,7 +54,11 @@ export class WorkspaceCommands {
         if (existing !== undefined) {
           return { workspace: workspaceView(existing), created: false }
         }
-        const workspace = await this.ctx.workspaceRegistry.create(request.path)
+        const workspace = await this.ctx.workspaceRegistry.create(
+          request.path,
+          request.title,
+          request.targetApp !== undefined ? { targetApp: request.targetApp } : undefined,
+        )
         return { workspace: workspaceView(workspace), created: true }
       } catch (error) {
         if (remoteErrorOf(error) !== undefined) throw error
@@ -58,6 +66,63 @@ export class WorkspaceCommands {
           'workspace/invalid-path',
           `cannot create a Workspace at "${request.path}": ${errorMessage(error)}`,
           { path: request.path },
+          { cause: error },
+        )
+      }
+    })
+  }
+
+  /**
+   * Enumerate running and installed desktop applications available as control targets.
+   * @param signal - caller lifetime.
+   * @param internals - optional discovery overrides for tests.
+   */
+  async listAvailableApps(
+    signal?: AbortSignal,
+    internals?: AppDiscoveryInternals,
+  ): Promise<WorkspaceAvailableAppsValue> {
+    const apps = await listAvailableControlApps(signal, internals)
+    return { apps }
+  }
+
+  /**
+   * Provision a managed project directory bound to one target application and register its Workspace.
+   * @param request - target app metadata and optional project title.
+   * @param options - managed project root overrides.
+   */
+  createForApp(
+    request: WorkspaceCreateForAppRequest,
+    options: AppProjectOptions = {},
+  ): Promise<WorkspaceCreateValue> {
+    return this.enqueue(async () => {
+      const appId = request.app.id.trim()
+      const appName = request.app.name.trim()
+      if (!appId || !appName) {
+        throw new RemoteError(
+          'workspace/invalid-path',
+          'target application must include non-empty id and name',
+          { path: request.app.path ?? appId },
+        )
+      }
+      try {
+        const prepared = await prepareAppProjectDirectory(
+          this.ctx.workspaceRegistry,
+          request.app,
+          request.title,
+          options,
+        )
+        const workspace = await this.ctx.workspaceRegistry.create(
+          prepared.path,
+          prepared.title,
+          { targetApp: prepared.targetApp },
+        )
+        return { workspace: workspaceView(workspace), created: true }
+      } catch (error) {
+        if (remoteErrorOf(error) !== undefined) throw error
+        throw new RemoteError(
+          'workspace/invalid-path',
+          `cannot create an app Workspace for "${appName}": ${errorMessage(error)}`,
+          { path: request.app.path ?? appId },
           { cause: error },
         )
       }

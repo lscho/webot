@@ -1601,4 +1601,25 @@ describe('archive follow-up lifecycle', () => {
       expect(warning).toHaveBeenCalled()
     } finally { await result.ctx.fiber.dispose() }
   })
+
+  it('persists and restores targetApp metadata across registry reloads', async () => {
+    const pool = new MemoryMediaPool()
+    const appDir = await makeDir('safari-app-project')
+    const targetApp = {
+      id: 'com.apple.Safari',
+      name: 'Safari',
+      bundleId: 'com.apple.Safari',
+      path: '/Applications/Safari.app',
+    }
+    const first = await harness({ pool })
+    const created = await first.registry.create(appDir, 'Safari', { targetApp })
+    expect(created.targetApp).toEqual(targetApp)
+    await first.ctx.fiber.dispose()
+
+    const reloaded = await harness({ pool })
+    const restored = reloaded.registry.get(created.id)
+    expect(restored?.targetApp).toEqual(targetApp)
+    expect(restored?.title).toBe('Safari')
+    await reloaded.ctx.fiber.dispose()
+  })
 })

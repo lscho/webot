@@ -1,85 +1,75 @@
-# macOS 本地环境搭建与权限指南
+# macOS 本地开发与权限配置
 
-本文介绍如何在 macOS 本机搭建 Webot 开发与运行环境，包括 Node 工具链、Vision OCR CLI 编译、`Webot Computer Use Dev.app` 构建重签以及一次性 TCC 系统权限授权。
+## 1. 运行环境要求
 
-## 1. 环境前置要求
+- **操作系统**：macOS（Apple Silicon `arm64` 为主要验证目标）
+- **Node.js**：`24.22.3`（例如 Homebrew 安装位于 `/opt/homebrew/opt/node@24/bin`）
+- **pnpm**：`11.28.5`
+- **Xcode Command Line Tools**：提供 `swiftc` 以编译本地 OCR CLI 与 macOS Helper，同时系统自带 `osascript`（JXA）用于桌面应用发现。
 
-- **操作系统**：macOS（微信控制与 Vision OCR 依赖 macOS 原生能力）
-- **Node.js**：要求 `^24.22.3 || >=26.13.1`（`run.sh` 默认将 `/opt/homebrew/opt/node@24/bin` 加入 `PATH`）
-- **包管理器**：`pnpm@11.28.5`（对应 `webot/package.json` 的 `packageManager` 声明）
-- **Apple 工具链**：Xcode Command Line Tools（用于编译 Swift OCR 与 CUA Helper）
-
-在 `webot/` 目录下安装锁定依赖：
+验证基础工具链：
 
 ```sh
-cd /Users/lscho/www/webot/webot
-pnpm install --frozen-lockfile
+node -v
+pnpm -v
+swiftc --version
 ```
 
-> 若本地无法访问 `cdn.sheetjs.com` 导致 `xlsx@0.20.3` 拉取失败，请参照 [UPSTREAM.md](../UPSTREAM.md) 的依赖说明准备离线 store 缓存或使用可访问 CDN 的网络。
+---
 
-## 2. 编译本地 Vision OCR CLI
-
-`native/ocr/main.swift` 使用 Apple `Vision` 框架（`VNRecognizeTextRequest`，`.accurate` 模式，识别语言 `zh-Hans` 与 `en-US`）将微信窗口截图解析为带像素坐标的 JSON。
-
-编译命令：
+## 2. 编译本地 Apple Vision OCR (`webot-ocr`)
 
 ```sh
-cd /Users/lscho/www/webot/native/ocr
-./build.sh
+cd /Users/lscho/www/webot/native/ocr && ./build.sh
 ```
 
-脚本会编译出 `/Users/lscho/www/webot/bin/webot-ocr` 并执行 ad-hoc 签名。`webot-ocr` 仅读取图片文件并输出 JSON，不需要申请任何 TCC 隐私权限；若需要将二进制放在其他路径，可在启动时设置 `WEBOT_OCR=/path/to/webot-ocr`。
+[native/ocr/build.sh](../native/ocr/build.sh) 使用 `swiftc -O` 编译 [native/ocr/main.swift](../native/ocr/main.swift)，产出 `/Users/lscho/www/webot/bin/webot-ocr` 并执行轻量版本自检。也可通过环境变量 `WEBOT_OCR` 覆盖默认二进制路径。
 
-## 3. 构建并重签名 CUA Helper
+---
 
-本地开发运行使用的 Helper 路径配置在 `webot/scratch-webot/cua.patch.yml`：
+## 3. macOS 权限（TCC）与签名注意事项
 
-```text
-/Users/lscho/www/webot/helper/Webot Computer Use Dev.app/Contents/MacOS/webot-cua-native
-```
+### Dev Helper（Web 开发模式）
 
-构建开发版应用包并复制到 `helper/`：
+[webot/scratch-webot/cua.patch.yml](../webot/scratch-webot/cua.patch.yml) 将 `cua-macos` 的 `helperPath` 指向：
+
+- `/Users/lscho/www/webot/helper/Webot Computer Use Dev.app/Contents/MacOS/webot-cua-native`
+
+该 `.app` 已使用本地 `Apple Development` 证书签名，便于系统稳定性识别同一身份。若需要查看或重编原生 Helper 源码，见 [webot/packages/experimental/cua-macos/native/README.zh.md](../webot/packages/experimental/cua-macos/native/README.zh.md)。
+
+> [!IMPORTANT]
+> 修改或重编译 `Webot Computer Use Dev.app` 时务必保留同一个 `Apple Development` 签名身份。若更换了 Bundle Identifier、签名证书或退回 `ad-hoc` 签名，macOS TCC 可能要求重新开启权限授权。
+
+### 必备系统权限
+
+操控桌面应用前，需要在「系统设置 → 隐私与安全性」中确保相关宿主/Helper 拥有：
+
+1. **辅助功能（Accessibility）**：读取并点击 AX Tree 控件、发送窗口与键盘事件；
+2. **屏幕录制（Screen Recording）**：捕获目标应用窗口截图（供多模态观察与 `webot_ocr_file` 识别使用）；
+3. **应用级 CUA 授权（Runtime Consent）**：首次在会话中访问某个具体桌面应用（`cua.getApp`）时，界面会提示确认是否允许本次会话操控该应用，批准状态由 `@webot/cua` 的 `ApplicationAccess` 管理。
+
+在 Webot 对话中也可调用工具检查或打开权限面板：
+
+- `webot_permissions`（`action=status | request | open`）
+- `webot_status`
+
+### 应用发现无需额外 TCC
+
+Webot 在「选择要控制的应用」模态框中通过 `/usr/bin/osascript -l JavaScript` 调用 `AppKit` `NSWorkspace.sharedWorkspace.runningApplications` 与 `/Applications`、`/System/Applications`、`~/Applications` 列举应用及其 32×32 PNG 图标，不触发辅助功能或屏幕录制系统弹窗。
+
+---
+
+## 4. 本地运行与状态目录
 
 ```sh
-cd /Users/lscho/www/webot/webot/packages/experimental/cua-macos/native
-xcrun python3 build_app.py --variant dev
+cd /Users/lscho/www/webot && ./run.sh
 ```
 
-完成后使用本机固定的 **Apple Development** 证书对 `/Users/lscho/www/webot/helper/Webot Computer Use Dev.app` 执行深度重签名（详见 [UPSTREAM.md](../UPSTREAM.md)）。**不要只做 ad-hoc 签名**，否则每次重新构建都会改变应用 `cdhash`，导致系统隐私授权失效并需要重新授权。
+运行时数据默认落在 `$HOME/.webot`：
 
-## 4. 授予一次性 macOS TCC 权限
+- `~/.webot/agents/`：Agent 注册与会话存储（`WEBOT_AGENTS_HOME`）
+- `~/.webot/projects/<slug>/`：每个受管应用项目的隔离目录（含 `.webot/app.json`、`.webot/tasks.json`、`AGENTS.md`）
+- `~/.webot/tasks.json`：未绑定项目时的回退任务存储（`WEBOT_TASKS`）
+- `~/.webot/logs/` 等桌面端/服务端日志
 
-`Webot Computer Use Dev.app` 需要两项系统权限：
-
-1. **辅助功能（Accessibility）**（在部分 macOS 新版本设置界面中可能显示为 **设备控制和数据访问**）
-2. **屏幕录制（Screen Recording）**
-
-授权注意事项：
-
-- 必须授权给 `Webot Computer Use Dev.app` 本身，而不是终端应用（Terminal / iTerm / IDE）或 `node` 进程。
-- 在 Webot 会话内，可让智能体直接执行 `webot_permissions`（如 `action=request`、`permission=accessibility` 或 `screenRecording`）触发系统授权引导，或通过 `action=open` 打开系统设置对应面板。
-- 完成勾选后，如果系统依然提示缺少权限，请退出并重新打开微信以及 Helper 进程。
-
-## 5. 运行与隔离目录说明
-
-启动服务：
-
-```sh
-cd /Users/lscho/www/webot
-./run.sh --no-open
-```
-
-`run.sh` 会自动管理以下本地路径（与个人通用配置完全隔离）：
-
-- `~/.webot/`：`WEBOT_HOME`，保存会话、profile、设置与存储。
-- `~/.webot/agents/`：`WEBOT_AGENTS_HOME`，保存 Webot 自身 Agent 技能与指令。
-- `~/.webot/tasks.json`：`WEBOT_TASKS`，保存通过 `webot_task_save` 创建的自然语言任务定义（`0600` 权限）。
-- `~/.webot/.env`：存放 `MAGPIE_GATEWAY_KEY` 等模型接入环境变量。
-- `~/.webot/profiles/web/cordis.patch.yml`：配置网关地址与默认模型。
-
-启动后访问终端输出的地址 `http://127.0.0.1:47321/?token=...`，如需修改端口可运行：
-
-```sh
-WEBOT_PORT=48000 ./run.sh --no-open
-```
+> 若在本机同时安装了其他 Agent CLI，请保持通过 `./run.sh` 或显式设置的 `WEBOT_HOME` 运行 Webot，以保持状态完全隔离。

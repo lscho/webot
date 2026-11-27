@@ -2,16 +2,24 @@
  * Build repository artifacts, type-check the aggregate test and script programs, or both.
  *
  * `--scope artifacts` emits every artifact and binds the client outputs to their public environment;
+ * `--scope host-artifacts` emits only the artifacts the Web dev watchers do not rebuild, omitting
+ * Client bundling and the Web distribution that those watchers produce in their initial pass;
  * `--scope check` type-checks only the Host and Client aggregate programs against the package
  * declarations already on disk; the default runs both step sets as one dependency graph, so the
  * aggregate checks overlap the remaining artifact steps. `--scope typecheck` (`pnpm run typecheck`)
  * generates Typert declarations before package compilation, then type-checks every package project
  * and both aggregate programs without bundling.
+ *
+ * Every successful artifact scope writes `.webot-build/artifact-stamp.json` with the input
+ * fingerprint and public client values it built, which `dev:web` uses to reuse the tree without
+ * rebuilding. The stamp is removed when a build starts, so a failed build cannot leave its
+ * predecessor certifying changed sources.
  */
 
 import { rmSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { parseArgs } from 'node:util'
+import { removeArtifactStamp, writeArtifactStamp } from './artifact-freshness.ts'
 import {
   CLIENT_BUILD_RECORD_PATH,
   CLIENT_BUILD_PROFILE_SELECTOR,
@@ -28,10 +36,11 @@ import { runAggregate } from './run-gates.ts'
 import type { Gate } from './run-gates.ts'
 
 /**
- * Steps one build invocation runs: every artifact and check, only artifacts, only aggregate checks,
- * or every type check with the generated Typert declarations it needs.
+ * Steps one build invocation runs: every artifact and check, only artifacts, only the artifacts
+ * the Web dev watchers do not rebuild, only aggregate checks, or every type check with the
+ * generated Typert declarations it needs.
  */
-export type BuildScope = 'complete' | 'artifacts' | 'check' | 'typecheck'
+export type BuildScope = 'complete' | 'artifacts' | 'host-artifacts' | 'check' | 'typecheck'
 
 /** Parsed command-line selection of one build invocation. */
 export interface BuildArguments {
@@ -46,8 +55,8 @@ export interface BuildArguments {
  * Parse the build command line.
  * @param args - Arguments after the script path.
  * @returns The selected scope and requested client build profile.
- * @throws If an option is unknown, the scope is not `artifacts`, `check`, or `typecheck`,
- *   or `--profile` accompanies `--scope check` or `--scope typecheck`.
+ * @throws If an option is unknown, the scope is not `artifacts`, `host-artifacts`, `check`, or
+ *   `typecheck`, or `--profile` accompanies `--scope check` or `--scope typecheck`.
  */
 export function parseBuildArguments(args: readonly string[]): BuildArguments {
   const { values } = parseArgs({
@@ -59,8 +68,8 @@ export function parseBuildArguments(args: readonly string[]): BuildArguments {
     },
     allowPositionals: false,
   })
-  if (values.scope !== undefined && values.scope !== 'artifacts' && values.scope !== 'check' && values.scope !== 'typecheck') {
-    throw new Error(`build: --scope must be artifacts, check, or typecheck, got ${JSON.stringify(values.scope)}; omit it for the complete build`)
+  if (values.scope !== undefined && values.scope !== 'artifacts' && values.scope !== 'host-artifacts' && values.scope !== 'check' && values.scope !== 'typecheck') {
+    throw new Error(`build: --scope must be artifacts, host-artifacts, check, or typecheck, got ${JSON.stringify(values.scope)}; omit it for the complete build`)
   }
   const scope: BuildScope = values.scope ?? 'complete'
   if ((scope === 'check' || scope === 'typecheck') && values.profile !== undefined) {
@@ -73,6 +82,9 @@ export function parseBuildArguments(args: readonly string[]): BuildArguments {
  * Construct the build steps of one scope as a gate dependency graph.
  * Artifact steps generate Typert from source before Host compilation, then bundle Host,
  * Desktop, and Client artifacts before Web. Native output also precedes Host compilation.
+ * The host-artifacts scope stops after Client compilation: the Web dev watchers rebuild Client
+ * bundles and the Web distribution from that point, so repeating them here would duplicate the
+ * watchers' initial pass over the same output trees.
  * The typecheck scope generates Typert before compiling Host and Client packages; it writes no
  * bundle. In complete and typecheck scopes each aggregate check waits only for its own face's
  * package compilation; alone, the
@@ -94,17 +106,20 @@ export function buildGates(
 ): Gate[] {
   const env = { ...environment }
   const gates: Gate[] = []
-  if (scope === 'complete' || scope === 'artifacts') {
+  if (scope === 'complete' || scope === 'artifacts' || scope === 'host-artifacts') {
     gates.push(pnpmGate('native', 'native addon', ['run', 'build:native-system'], [], env))
     for (const step of libraryBuildSteps(root, 'all')) {
+      if (scope === 'host-artifacts' && step.id === 'client-bundle') continue
       gates.push(libraryGate(step, step.id === 'host-src' ? ['native', ...step.needs] : step.needs, env))
     }
-    gates.push(pnpmGate('web', 'Web build', ['run', 'build:web'], ['client-bundle'], env))
+    if (scope !== 'host-artifacts') {
+      gates.push(pnpmGate('web', 'Web build', ['run', 'build:web'], ['client-bundle'], env))
+    }
   }
   if (scope === 'typecheck') {
     for (const step of contractSteps(root, 'all')) gates.push(libraryGate(step, step.needs, env))
   }
-  if (scope !== 'artifacts') {
+  if (scope === 'complete' || scope === 'check' || scope === 'typecheck') {
     for (const face of ['host', 'client'] as const) {
       gates.push({
         id: `${face}-check`,
@@ -180,14 +195,20 @@ async function main(): Promise<number> {
   const repositoryEnvironment = repositoryClientBuildEnvironment(root, process.env)
   const clientEnvironment = resolveClientBuildEnvironment(repositoryEnvironment, profile ?? process.env[CLIENT_BUILD_PROFILE_SELECTOR])
   const environment = environmentOverlay(process.env, clientBuildProcessEnvironment(process.env, clientEnvironment))
-  rmSync(resolve(root, CLIENT_BUILD_RECORD_PATH), { force: true })
+  removeArtifactStamp(root)
+  // A host-artifacts build leaves the Client artifacts untouched, so their record stays valid.
+  if (scope !== 'host-artifacts') rmSync(resolve(root, CLIENT_BUILD_RECORD_PATH), { force: true })
   const gates = buildGates(root, scope, environment, serial)
   const exitCode = await runAggregate(name, gates, workers(gates))
   if (exitCode !== 0) return exitCode
-  const record = writeClientBuildRecord(root, clientEnvironment)
-  console.log(
-    `build: recorded ${String(record.artifacts.fileCount)} client artifact(s) with ${String(Object.keys(record.environment).length)} public value(s)`,
-  )
+  if (scope !== 'host-artifacts') {
+    const record = writeClientBuildRecord(root, clientEnvironment)
+    console.log(
+      `build: recorded ${String(record.artifacts.fileCount)} client artifact(s) with ${String(Object.keys(record.environment).length)} public value(s)`,
+    )
+  }
+  const stamp = writeArtifactStamp(root, scope === 'host-artifacts' ? 'host-artifacts' : 'artifacts', clientEnvironment)
+  console.log(`build: recorded artifact stamp (${stamp.scope}) for ${String(stamp.inputs.fileCount)} input file(s)`)
   return 0
 }
 

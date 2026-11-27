@@ -1,9 +1,11 @@
 // @vitest-environment jsdom
 /** Notification integration shares the account plugin's single state stream. */
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { afterEach, beforeEach, expect, onTestFinished, vi } from 'vitest'
 import { ok } from '@webot/remote-mock'
 import { RemoteError } from '@webot/typert-protocol'
-import { createClientTest, type TestClient, webApp } from '@webot/client-test-runtime/src/assembly/index.ts'
+import { ClientRoster, createClientTest, type TestClient, webApp } from '@webot/client-test-runtime/src/assembly/index.ts'
 import type { AccountNotificationBatch, AccountNotificationId, AccountDetails, AccountView, SignInAttemptId } from '@webot/deepseek-account/types'
 import type { AccountSectionInjected } from '@webot/client-ui-settings-account/client'
 import type { AccountNotificationsInjected } from '../src/client/AccountNotifications.tsx'
@@ -13,9 +15,21 @@ import { apply as notificationsApply, inject as notificationsInject } from '../s
 import type { AccountNotificationsConfig } from '../src/types.ts'
 import { notification } from './notification-fixture.ts'
 
-const it = createClientTest({ roster: webApp })
+function clientRow(packageDir: string) {
+  const manifest = JSON.parse(readFileSync(resolve(packageDir, 'package.json'), 'utf8')) as {
+    name: string
+    webot: { client: { inject: string[] } }
+  }
+  return { name: manifest.name, inject: manifest.webot.client.inject, immediately: false }
+}
+const notificationsRoster = ClientRoster.of([
+  ...webApp.rows,
+  clientRow(resolve(import.meta.dirname, '../../ui-settings-account')),
+  clientRow(resolve(import.meta.dirname, '..')),
+])
+const it = createClientTest({ roster: notificationsRoster })
 /** The same composition with a one-second initial polling delay synced from the Host. */
-const itWithInterval = createClientTest({ roster: webApp, provide: {
+const itWithInterval = createClientTest({ roster: notificationsRoster, provide: {
   '@webot/client-ui-account-notifications': { inject: notificationsInject, apply: (ctx: Context) => {
     notificationsApply(ctx, syncedConfig<AccountNotificationsConfig>({ notificationPollIntervalMs: 1_000 }))
   } },

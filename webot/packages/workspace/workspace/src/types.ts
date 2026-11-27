@@ -59,6 +59,26 @@ export interface SessionActivity {
   readonly items?: readonly SessionActivityItem[]
 }
 
+/** Application metadata bound to an app-control workspace project. */
+export interface WorkspaceTargetApp {
+  /** Stable selector passed to CUA (`bundleId` when present, otherwise `.app` path). */
+  readonly id: string
+  /** Display name of the target application. */
+  readonly name: string
+  /** Platform bundle identifier when available. */
+  readonly bundleId?: string | undefined
+  /** Canonical application bundle path on disk. */
+  readonly path?: string | undefined
+  /** Executable path inside the bundle, used for icon lookup. */
+  readonly executablePath?: string | undefined
+}
+
+/** Optional metadata supplied when registering a new workspace. */
+export interface WorkspaceCreateOptions {
+  /** Target application bound to this workspace project. */
+  readonly targetApp?: WorkspaceTargetApp | undefined
+}
+
 /**
  * One workspace: a stable id over an existing directory, a display title, and
  * an ordered candidate account of sessions. Membership validates header cwd
@@ -79,6 +99,9 @@ export interface Workspace {
 
   /** Display title. Defaults to the final path segment, or a filesystem root's own spelling; duplicates are allowed. */
   readonly title: string
+
+  /** Target desktop application bound to this project, when created as an app-control workspace. */
+  readonly targetApp?: WorkspaceTargetApp | undefined
 
   /** ISO-8601 creation instant, stamped at create and never rewritten. */
   readonly createdAt: string

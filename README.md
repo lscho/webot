@@ -1,85 +1,78 @@
 # Webot
 
-Webot 是一个面向 macOS 的微信智能体，基于锁定并完成品牌重构的 DeepSeek Harness 构建。它通过窗口截图与本地 Apple Vision OCR 读取微信界面，借助 macOS Computer Use Helper 控制窗口交互，并将自然语言描述的操作流程保存为可复用任务定义。Webot 不读取也不解密微信本地数据库。
+Webot 是一款运行于 macOS 的**通用桌面应用自动化 Agent**，面向「每个控制项目绑定一个目标桌面应用」的工作流设计：
 
-`webot/` 子目录下的 Harness 使用 `@webot/*` 包作用域与 `webot` CLI；上游来源与锁定基线记录在 [UPSTREAM.md](UPSTREAM.md)。
+- **选应用即建项目**：在侧栏点击 `+`（或使用 `Mod+O` / 空状态引导）时，默认弹出桌面应用选择器，扫描本机运行中与已安装的 macOS `.app`（含应用图标与 Bundle ID），在 `~/.webot/projects/<slug>/` 下自动创建独立项目目录、`.webot/app.json`、`.webot/tasks.json` 与 `AGENTS.md`。同时保留「选择本地文件夹…」作为高级回退入口。
+- **AX Tree 优先 + 视觉兜底**：通过 `@webot/cua` + `@webot/cua-macos`（`cua_run_code`）优先读取并操作 macOS Accessibility (AX) 控件树，结合高分屏截图与本地 Apple Vision OCR（`webot_ocr_file`）应对自绘或视觉控件。
+- **项目级隔离与人工审批**：在绑定目标应用的会话中，运行时通过 `agent/created` 注入系统提示词并在 `tools.guard` 中校验 `cua.getApp(...)`（`WEBOT_PROJECT_APP_MISMATCH`），防止跨应用误操作；发送消息、提交表单、删除数据等不可逆外部动作前通过 `webot_confirm_action` 触发人工确认卡片。
+- **自然语言自动化流程**：支持使用 `webot_task_*` 工具将用户口述的多步骤操作保存为项目内 `.webot/tasks.json` 可复用任务定义。
 
-## 文档导航
-
-- [docs/README.md](docs/README.md)：项目文档目录总览
-- [docs/architecture.md](docs/architecture.md)：Webot 整体架构、Cordis 分层叠加与插件护栏
-- [docs/macos-setup-and-permissions.md](docs/macos-setup-and-permissions.md)：本地环境准备、OCR 编译与 macOS TCC 权限说明
-- [docs/macos-packaging.md](docs/macos-packaging.md)：macOS 桌面端自动打包、Apple 签名公证与 GitHub Actions 发布指南
-- [UPSTREAM.md](UPSTREAM.md)：上游基线版本、本地补丁与依赖说明
-- [AGENTS.md](AGENTS.md)：面向 AI Coding Agent 的项目约定与全仓文档索引
+---
 
 ## 目录结构
 
-- `webot/`：锁定的 Harness 代码库（基于 DeepSeek Harness `dsh-v0.2.3-alpha.2`），详见 [UPSTREAM.md](UPSTREAM.md)。
-- [webot/scratch-webot/src/plugin.ts](webot/scratch-webot/src/plugin.ts)：Webot 微信插件，提供微信工具、发送确认弹窗以及原始 `cua` 调用拦截。
-- [webot/scratch-webot/src/tasks.ts](webot/scratch-webot/src/tasks.ts)：将自然语言任务定义持久化保存到 `~/.webot/tasks.json`（权限 `0600`）。
-- `~/.webot/skills/wechat-task/SKILL.md`：由 Webot 技能文件系统加载的操作规范技能。
-- [native/ocr/](native/ocr/) 与 `bin/webot-ocr`：基于 Apple Vision 的本地 OCR CLI（无需 TCC 权限）。
-- `helper/Webot Computer Use Dev.app`：从锁定源码构建并使用本地 `Apple Development` 证书重签名的 macOS Helper。
-- `~/.webot/`：Webot 专用数据与配置根目录，同时作为 `WEBOT_HOME`（会话、设置、存储、profile）与 `WEBOT_AGENTS_HOME`（`agents/`）的隔离目录，并存放用户技能目录（`skills/`）与任务文件（`tasks.json`）。所有状态均不与 `~/.dsh` 或 `~/.agents` 混用。其中 `~/.webot/.env` 提供 `MAGPIE_GATEWAY_KEY`，`~/.webot/profiles/web/cordis.patch.yml` 将模型提供方指向本地 Magpie 网关并指定默认模型。
-- [.github/workflows/build-desktop.yml](.github/workflows/build-desktop.yml)：macOS（Apple Silicon `arm64`）桌面端自动打包、Apple 签名公证与 GitHub Release 工作流。
+| 路径 | 职责 |
+|---|---|
+| [run.sh](run.sh) | Web 模式启动入口：隔离运行状态于 `~/.webot`，挂载 Webot 定制补丁与 CUA 后端 |
+| [AGENTS.md](AGENTS.md) | 仓库边界、独立演进约定、文档索引与常用验证命令 |
+| [UPSTREAM.md](UPSTREAM.md) | 历史起点与已脱离上游声明、本地工具链与辅助组件说明 |
+| [docs/](docs/README.md) | Webot 架构设计、macOS 权限配置与桌面端打包文档 |
+| [native/ocr/](native/ocr/main.swift) | Apple Vision 本地 OCR 原生 CLI 源码与构建脚本 |
+| [helper/](docs/macos-setup-and-permissions.md) | 已签名的 macOS CUA Helper (`Webot Computer Use Dev.app`) |
+| [webot/scratch-webot/](webot/scratch-webot/src/plugin.ts) | 运行时控制插件 (`webot-app-control`)、任务存储 (`tasks.ts`) 与 `cordis`/`cua` 补丁 |
+| [webot/packages/](webot/packages/README.zh.md) | 核心 Harness、Workspace 控制器、UI 组件、CUA 与多端运行时包 |
+| [webot/apps/](webot/AGENTS.md) | `cli`、`web`、`desktop`、`desktop-host` 应用入口与打包工程 |
 
-## 快速启动
+---
 
-在仓库根目录执行：
+## 快速启动（macOS）
 
-```sh
-./run.sh --no-open
-```
-
-[run.sh](run.sh) 会导出以下环境变量隔离状态目录：
-
-```sh
-export WEBOT_HOME="$HOME/.webot"
-export WEBOT_AGENTS_HOME="$HOME/.webot/agents"
-export WEBOT_TASKS="$HOME/.webot/tasks.json"
-```
-
-随后进入 `webot/` 并执行等价命令：
+### 1. 编译本地 Vision OCR
 
 ```sh
-cd webot
-export PATH=/opt/homebrew/opt/node@24/bin:$PATH
-pnpm webot --patch scratch-webot/cordis.patch.yml --patch scratch-webot/cua.patch.yml \
-  --profile web --no-open --port 47321
+cd /Users/lscho/www/webot/native/ocr && ./build.sh
 ```
 
-启动后在浏览器打开终端打印的 `http://127.0.0.1:47321/?token=...` 地址。默认端口为 `47321`，可通过 `WEBOT_PORT=... ./run.sh` 或显式 `--port` 覆盖。
+会在 `/Users/lscho/www/webot/bin/webot-ocr` 生成本地二进制。
 
-## 已移除的上游产品界面
+### 2. 启动 Webot Web 控制台
 
-[webot/scratch-webot/cordis.patch.yml](webot/scratch-webot/cordis.patch.yml) 在 `web` profile 中禁用了两项上游功能：
+```sh
+cd /Users/lscho/www/webot && ./run.sh
+```
 
-- 个性化推荐：答复下方的推荐卡片、两种推荐来源插件以及对应的通用设置开关。
-- 伴随官方 DeepSeek API 请求的会话日志上传及其设置开关。所有会话内容仅保留在本地。
+`run.sh` 会自动设置：
 
-## 一次性 macOS 权限配置
+- `WEBOT_HOME="$HOME/.webot"`（项目根目录默认位于 `~/.webot/projects/`）
+- `WEBOT_AGENTS_HOME="$HOME/.webot/agents"`
+- `WEBOT_TASKS="$HOME/.webot/tasks.json"`（全局默认任务文件；应用项目优先使用 `<项目目录>/.webot/tasks.json`）
 
-CUA Helper 需要 **辅助功能（Accessibility）** 与 **屏幕录制（Screen Recording）** 权限。请将权限授予 `Webot Computer Use Dev.app`，而不是终端或 Node 进程本身。在 Webot 会话中可让智能体调用 `webot_permissions`（`action=request` 并指定对应 `permission`），或手动前往 **系统设置 > 隐私与安全性** 授权；在较新的 macOS 系统界面中，辅助功能可能显示为 **设备控制和数据访问**。授权完成后，如系统仍提示权限问题，请退出并重新打开微信或 Helper。
+并叠加以下补丁运行 `pnpm webot --profile web`（默认端口 `47321`）：
 
-本地调试版 Helper 使用本机 `Apple Development` 证书签名。重新编译后必须使用同一身份重签，因为 ad-hoc 签名会改变 `cdhash` 并导致已有 TCC 授权失效。详细步骤见 [docs/macos-setup-and-permissions.md](docs/macos-setup-and-permissions.md)。
+- `--patch scratch-webot/cordis.patch.yml`：关闭云端推荐与会话上报模块，挂载 `webot-app-control` 插件。
+- `--patch scratch-webot/cua.patch.yml`：挂载 `@webot/computer-use` 与 `@webot/cua-macos`（`agentPreset: ptc`，接入 `helper/Webot Computer Use Dev.app`）。
 
-## 微信工具集
+### 3. 桌面端 (`@webot/desktop`)
 
-- **读取与诊断**：`wechat_windows`、`wechat_read`、`webot_ocr_file`、`wechat_status`、`webot_permissions`。
-- **界面操作**：`wechat_click_text`、`wechat_type`（仅填入输入框草稿，不自动发送）、`wechat_scroll`。
-- **发送消息**：`wechat_send` 会先弹出确认卡片由用户核对目标聊天标题与完整正文，确认后再填入并按 `Return` 发送，随后通过 OCR 校验发送结果。
-- **任务定义**：`webot_task_save`、`webot_task_list`、`webot_task_get`、`webot_task_delete`。
+桌面应用同样内置 Workspace 应用选择器、`@webot/cua-bundle` 与 `@webot/cua-macos` 驱动；本地预检与签名打包参见 [docs/macos-packaging.md](docs/macos-packaging.md)。
 
-模型直接发起的原始 `cua` 输入动作以及 `cua_run_code` 调用会被插件拦截拒绝（`WEBOT_RAW_CUA_DENIED`）。Webot 自有工具通过内部异步作用域调度 `cua`，观察与确认发送均经由同一 Helper 执行；同时消息发送按钮不能通过 `wechat_click_text` 绕过，所有发送必须走 `wechat_send`。
+---
 
-## 桌面端打包与发布（macOS）
+## Webot 工具能力一览
 
-仓库已配置针对 macOS Apple Silicon（`arm64`）的 GitHub Actions 自动打包流水线，支持签名、Apple 公证、Workflow Artifact 归档以及基于 `v*` Tag 的自动 GitHub Release，且适配了无需自建更新后端的独立分发模式。Secrets / Variables 配置、版本规则与本地预检命令详见 [docs/macos-packaging.md](docs/macos-packaging.md)。
+除了通用 Harness 自带的文件读写、终端、`todo_write` 等基础能力外，Webot 在通用桌面控制场景下主要使用以下工具：
 
-## 已知限制
+- **桌面控制程序运行时**：`cua_run_code`（`ptc` 模式下的持久化 `cua` 对象，支持 `getApp` / `listWindows` / `getAccessibilityTree` / `click` / `setValue` / `typeText` / `getScreenshot` 等）。
+- **人工确认与安全诊断**：
+  - `webot_confirm_action`：向用户弹出审批卡片确认不可逆外部动作。
+  - `webot_ocr_file`：对截图执行本地 Apple Vision OCR 并返回带像素坐标的行文本。
+  - `webot_permissions`：检查、请求或跳转打开 macOS 辅助功能 / 屏幕录制系统设置。
+  - `webot_status`：查看当前工作区绑定、目标应用、`tasks.json` 路径、权限状态与可用工具。
+- **自然语言任务管理**：`webot_task_save`、`webot_task_list`、`webot_task_get`、`webot_task_delete`。
 
-- Web UI 中的权限申请页面与首次应用授权卡片需要人工点击确认；无头（headless）运行仅能调用只读能力，无法批准应用权限或发送消息。
-- 带暂停/紧急停止开关的菜单栏状态指示器尚未实现。
-- 当前 profile 暂未启用第三方 `@deeptrial/dsh-bash-rtk` 插件，因为其声明的包版本与锁定基线不匹配；权限预设和 bash 工具等待 `ctx.shell`。
-- 由于部分网络环境无法直接访问 `cdn.sheetjs.com`，本地 pnpm store 为 `xlsx@0.20.3` tarball 写入了已校验锁文件 SHA-512 的缓存索引条目；换机重装时需保持网络可达或复用同版本缓存（参见 [UPSTREAM.md](UPSTREAM.md)）。
+---
+
+## 已知边界与前提
+
+- **macOS 权限**：需要为实际承载的宿主/Helper 授予 **辅助功能（Accessibility）** 与 **屏幕录制（Screen Recording）** 权限，并在首次操控某应用时批准 CUA 应用级授权。
+- **跨平台应用发现**：当前应用枚举（`listAvailableControlApps`）针对 macOS (`NSWorkspace` + `/Applications` / `/System/Applications` / `~/Applications`) 实现；在非 macOS 环境会自动回退为空列表，仍可通过本地文件夹工作区使用。

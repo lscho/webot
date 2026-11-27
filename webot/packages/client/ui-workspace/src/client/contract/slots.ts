@@ -49,7 +49,7 @@ import type { EmptyWorkspaceOwnerProps } from '@webot/client-ui-conversation/cli
 import type {} from '@webot/client-ui-layout/client'
 import type { SessionSearchResultItem } from '@webot/api-session-controller/client'
 import type { RemoteHostFacts } from '@webot/api-remotes/client'
-import type { SessionActivity, WorkspaceId, WorkspaceView } from '@webot/api-workspace-controller/client'
+import type { SessionActivity, WorkspaceId, WorkspaceView, AvailableControlApp, WorkspaceCreateForAppRequest } from '@webot/api-workspace-controller/client'
 import type { SessionId } from '@webot/session/types'
 import type { ShortcutCatalogEntry } from '@webot/client-shortcuts/client'
 import type { WorkspaceShortcutState } from '../shortcuts.ts'
@@ -335,6 +335,14 @@ export type WorkspaceBrowserInjected = {
   unarchiveSession: (sessionId: SessionId) => Promise<void>
   /** Adopt a picked host directory as a real Workspace before targeting a Session. */
   createWorkspace: (input: { path: string }) => Promise<WorkspaceView>
+  /** Enumerate running and installed desktop applications available as control targets. */
+  listAvailableApps?: ((signal?: AbortSignal) => Promise<readonly AvailableControlApp[]>) | undefined
+  /** Provision a managed project workspace bound to a target application. */
+  createAppWorkspace?: ((input: WorkspaceCreateForAppRequest) => Promise<WorkspaceView>) | undefined
+  /** Shared cached map of target-app keys to icon data URLs. */
+  appIcons?: HostObservable<Readonly<Record<string, string>>> | undefined
+  /** Record newly discovered application icons into the shared cache. */
+  onAppsLoaded?: ((apps: readonly AvailableControlApp[]) => void) | undefined
 }
 
 /** The browser's declared viewing store handle, shared with the row actions that write view state. */
@@ -552,6 +560,14 @@ export type WorkspaceBrowserProps =
 export type WorkspacePickerInjected = DirectoryPickingInjected & {
   /** Adopt a picked host directory as a real Workspace before targeting a Session. */
   createWorkspace: (input: { path: string }) => Promise<WorkspaceView>
+  /** Enumerate running and installed desktop applications available as control targets. */
+  listAvailableApps?: ((signal?: AbortSignal) => Promise<readonly AvailableControlApp[]>) | undefined
+  /** Provision a managed project workspace bound to a target application. */
+  createAppWorkspace?: ((input: WorkspaceCreateForAppRequest) => Promise<WorkspaceView>) | undefined
+  /** Shared cached map of target-app keys to icon data URLs. */
+  appIcons?: HostObservable<Readonly<Record<string, string>>> | undefined
+  /** Record newly discovered application icons into the shared cache. */
+  onAppsLoaded?: ((apps: readonly AvailableControlApp[]) => void) | undefined
 }
 
 /**

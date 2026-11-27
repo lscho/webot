@@ -1,7 +1,7 @@
 /** Test-owned workspaces face: the renderer standard-kit observable plus recorded actions. */
 import { createSnapshotStore } from '@webot/client-store'
 import type {
-  IWorkspaces, WorkspaceId, WorkspaceSnapshot, WorkspaceView,
+  AvailableControlApp, IWorkspaces, WorkspaceCreateForAppRequest, WorkspaceId, WorkspaceSnapshot, WorkspaceView,
 } from '@webot/api-workspace-controller/client'
 import type { SessionId } from '@webot/session/types'
 import type { SnapshotStore } from '@webot/client-store'
@@ -78,6 +78,32 @@ export class TestWorkspaces implements IWorkspaces {
       path: input.path,
       sessionIds: [],
     } as unknown as WorkspaceView
+  }
+
+  async listAvailableApps(signal?: AbortSignal): Promise<readonly AvailableControlApp[]> {
+    this.calls.push({ method: 'listAvailableApps', args: [signal] })
+    const stub = this.stubs.get('listAvailableApps')
+    if (stub !== undefined) {
+      return await (stub(signal) as Promise<readonly AvailableControlApp[]>)
+    }
+    return []
+  }
+
+  async createForApp(
+    input: WorkspaceCreateForAppRequest,
+  ): Promise<WorkspaceView> {
+    this.calls.push({ method: 'createForApp', args: [input] })
+    const stub = this.stubs.get('createForApp')
+    if (stub !== undefined) return await (stub(input) as Promise<WorkspaceView>)
+    return {
+      workspaceId: `ws-${input.app.id}` as WorkspaceId,
+      title: input.title ?? input.app.name,
+      path: `/apps/${input.app.id}`,
+      targetApp: input.app,
+      sessionIds: [],
+      createdAt: '2026-01-01T00:00:00.000Z',
+      updatedAt: '2026-01-01T00:00:00.000Z',
+    }
   }
 
   /**

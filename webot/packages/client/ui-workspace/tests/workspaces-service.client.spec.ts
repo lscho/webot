@@ -197,6 +197,8 @@ class FakeWorkspaces implements IWorkspaces {
   }
 
   declare readonly create: IWorkspaces['create']
+  declare readonly listAvailableApps: IWorkspaces['listAvailableApps']
+  declare readonly createForApp: IWorkspaces['createForApp']
   declare readonly rename: IWorkspaces['rename']
   declare readonly delete: IWorkspaces['delete']
   declare readonly insertBefore: IWorkspaces['insertBefore']

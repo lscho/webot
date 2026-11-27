@@ -5,6 +5,8 @@ import {
 import type {
   WorkspaceArchiveSessionRequest,
   WorkspaceArchiveValue,
+  WorkspaceAvailableAppsValue,
+  WorkspaceCreateForAppRequest,
   WorkspaceCreateRequest,
   WorkspaceCreateValue,
   WorkspaceDeleteRequest,
@@ -73,6 +75,17 @@ class FakeWorkspaceRemote implements WorkspaceRemote {
   readonly calls: Array<{ readonly method: string; readonly request: unknown }> = []
   onCreate: (request: WorkspaceCreateRequest) => Promise<RemoteResult<WorkspaceCreateValue>> = request =>
     Promise.resolve(remoteOk({ workspace: workspace(request.path.split('/').pop() ?? 'workspace'), created: true }))
+  onListAvailableApps: () => Promise<RemoteResult<WorkspaceAvailableAppsValue>> = () =>
+    Promise.resolve(remoteOk({ apps: [] }))
+  onCreateForApp: (request: WorkspaceCreateForAppRequest) => Promise<RemoteResult<WorkspaceCreateValue>> = request =>
+    Promise.resolve(remoteOk({
+      workspace: {
+        ...workspace(`app-${request.app.id}`),
+        title: request.title ?? request.app.name,
+        targetApp: request.app,
+      },
+      created: true,
+    }))
   onRename: (request: WorkspaceRenameRequest) => Promise<RemoteResult<WorkspaceValue>> = request =>
     Promise.resolve(remoteOk({ workspace: { ...workspace(String(request.workspaceId)), title: request.title } }))
   onDelete: (_request: WorkspaceDeleteRequest) => Promise<RemoteResult<WorkspaceDeleteValue>> = () =>
@@ -106,6 +119,16 @@ class FakeWorkspaceRemote implements WorkspaceRemote {
   create(request: WorkspaceCreateRequest): Promise<RemoteResult<WorkspaceCreateValue>> {
     this.record('create', request)
     return this.onCreate(request)
+  }
+
+  listAvailableApps(_signal?: AbortSignal): Promise<RemoteResult<WorkspaceAvailableAppsValue>> {
+    this.record('listAvailableApps', undefined)
+    return this.onListAvailableApps()
+  }
+
+  createForApp(request: WorkspaceCreateForAppRequest): Promise<RemoteResult<WorkspaceCreateValue>> {
+    this.record('createForApp', request)
+    return this.onCreateForApp(request)
   }
 
   rename(request: WorkspaceRenameRequest): Promise<RemoteResult<WorkspaceValue>> {

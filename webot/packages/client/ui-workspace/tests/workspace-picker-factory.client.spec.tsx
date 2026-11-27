@@ -123,23 +123,41 @@ describe('workspace.picker Factory', () => {
     }
   })
 
-  it('creates the Workspace from the directory flow occupant before reporting it through onPick', async () => {
+  it('creates an app-bound Workspace from the default AppPickerModal and supports folder fallback', async () => {
     const runtime = await bench()
     try {
       await runtime.mount(probeFlowPlugin)
+      runtime.workspaces.stub('listAvailableApps', async () => [
+        { id: 'com.apple.Safari', name: 'Safari', bundleId: 'com.apple.Safari', running: true },
+      ])
+      runtime.workspaces.stub('createForApp', async () => ({
+        workspaceId: 'w-safari' as WorkspaceId,
+        title: 'Safari',
+        path: '/Users/u/.webot/projects/Safari',
+        targetApp: { id: 'com.apple.Safari', name: 'Safari', bundleId: 'com.apple.Safari' },
+        sessionIds: [],
+        createdAt: '0',
+        updatedAt: '0',
+      }))
+      openMenu()
+      fireEvent.click(screen.getByRole('menuitem', { name: ADD }))
+      expect(screen.queryByRole('menu')).toBeNull()
+      await screen.findByRole('option', { name: /Safari/ })
+      fireEvent.click(screen.getByRole('button', { name: '创建控制项目' }))
+      await act(async () => {})
+      expect(screen.getByRole('status').textContent).toBe('w-safari')
+
       let resolve!: (workspace: WorkspaceView) => void
       runtime.workspaces.stub('create', () => new Promise<WorkspaceView>((settle) => { resolve = settle }))
       openMenu()
       fireEvent.click(screen.getByRole('menuitem', { name: ADD }))
-      // Raising the flow closes the menu; the occupant's pick starts the adoption.
-      expect(screen.queryByRole('menu')).toBeNull()
+      fireEvent.click(screen.getByRole('button', { name: '选择本地文件夹…' }))
       fireEvent.click(screen.getByRole('button', { name: 'probe pick' }))
       expect(runtime.workspaces.calls.filter(call => call.method === 'create')).toEqual([
         { method: 'create', args: [{ path: '/tmp/project' }] },
       ])
       // The occupant sees the adoption in flight, and the caller hears nothing yet.
       expect(screen.getByRole<HTMLButtonElement>('button', { name: 'probe pick' }).disabled).toBe(true)
-      expect(screen.getByRole('status').textContent).toBe('none')
       await act(async () => {
         resolve({
           workspaceId: 'w-project' as WorkspaceId, title: 'project', path: '/tmp/project',
@@ -153,16 +171,20 @@ describe('workspace.picker Factory', () => {
     }
   })
 
-  it('offers Add workspace only while a directory flow occupies the Factory hole', async () => {
+  it('offers Add workspace with App Picker always available and toggles folder fallback with directory flow occupancy', async () => {
     const runtime = await bench()
     try {
+      runtime.workspaces.stub('listAvailableApps', async () => [])
       openMenu()
-      expect(screen.getAllByRole('menuitem').map(item => item.textContent)).toEqual(['Alpha'])
-      // A picker package activating later fills the hole; the open menu follows.
-      const flow = await runtime.mount(probeFlowPlugin)
       expect(screen.getAllByRole('menuitem').map(item => item.textContent)).toEqual(['Alpha', ADD])
+      fireEvent.click(screen.getByRole('menuitem', { name: ADD }))
+      await screen.findByRole('dialog', { name: '选择要控制的应用' })
+      expect(screen.queryByRole('button', { name: '选择本地文件夹…' })).toBeNull()
+      // A picker package activating later fills the hole; the open modal gains the folder fallback.
+      const flow = await runtime.mount(probeFlowPlugin)
+      expect(screen.getByRole('button', { name: '选择本地文件夹…' })).toBeTruthy()
       await flow.dispose()
-      expect(screen.getAllByRole('menuitem').map(item => item.textContent)).toEqual(['Alpha'])
+      expect(screen.queryByRole('button', { name: '选择本地文件夹…' })).toBeNull()
     } finally {
       await runtime.dispose()
     }

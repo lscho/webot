@@ -3,12 +3,14 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { TsdownBundle } from 'tsdown'
+import { writeArtifactStamp } from './artifact-freshness.ts'
 import { writeClientBuildRecord } from './client-build-environment.ts'
 import {
   devWebBuildEnvironment,
   discoverLibraryDirs,
   discoverPluginDirs,
   parseDevWebArguments,
+  planDevWebBuild,
   StageSupervisor,
   watchClientPlugins,
 } from './dev-web.ts'
@@ -76,7 +78,7 @@ describe('StageSupervisor', () => {
 
 describe('parseDevWebArguments', () => {
   it('builds, serves, and watches natively by default', () => {
-    expect(parseDevWebArguments([])).toEqual({ skipBuild: false, serve: true, pollInterval: undefined, appArgs: [] })
+    expect(parseDevWebArguments([])).toEqual({ skipBuild: false, forceBuild: false, serve: true, pollInterval: undefined, appArgs: [] })
   })
 
   it('reads the polling interval with its 500ms default', () => {
@@ -90,8 +92,15 @@ describe('parseDevWebArguments', () => {
 
   it('separates its own flags from the arguments forwarded to webot web', () => {
     expect(parseDevWebArguments(['--skip-build', '--poll', '--no-open', '--port', '8080'])).toEqual({
-      skipBuild: true, serve: true, pollInterval: 500, appArgs: ['--no-open', '--port', '8080'],
+      skipBuild: true, forceBuild: false, serve: true, pollInterval: 500, appArgs: ['--no-open', '--port', '8080'],
     })
+    expect(parseDevWebArguments(['--force-build', '--poll'])).toEqual({
+      skipBuild: false, forceBuild: true, serve: true, pollInterval: 500, appArgs: [],
+    })
+  })
+
+  it('rejects requesting both build behaviors', () => {
+    expect(() => parseDevWebArguments(['--skip-build', '--force-build'])).toThrow('--skip-build and --force-build are mutually exclusive')
   })
 
   it('runs only the rebuild watchers with --no-serve', () => {
@@ -105,6 +114,80 @@ describe('parseDevWebArguments', () => {
 
   it('rejects webot web arguments when no server is started', () => {
     expect(() => parseDevWebArguments(['--no-serve', '--no-open'])).toThrow('--no-serve leaves no webot web process for --no-open')
+  })
+})
+
+describe('planDevWebBuild', () => {
+  /** Public values the fixture builds and plans with. */
+  const environment = { WEBOT_CLIENT_VERSION: '1.2.3' }
+
+  async function fixture(): Promise<string> {
+    const root = await mkdtemp(join(tmpdir(), 'webot-dev-web-plan-'))
+    await mkdir(join(root, 'packages/client/example/src'), { recursive: true })
+    await mkdir(join(root, 'apps/web/dist'), { recursive: true })
+    await writeFile(join(root, 'package.json'), '{"version":"1.2.3"}\n')
+    await writeFile(join(root, 'packages/client/example/src/index.ts'), 'export {}\n')
+    await writeFile(join(root, 'apps/web/dist/index.html'), '<main></main>\n')
+    return root
+  }
+
+  it('honors the explicit build flags', async () => {
+    const root = await fixture()
+    try {
+      expect(planDevWebBuild(root, { skipBuild: false, forceBuild: true }, environment)).toEqual({
+        action: 'build', scope: 'artifacts', reason: '--force-build requested',
+      })
+      expect(planDevWebBuild(root, { skipBuild: true, forceBuild: false }, environment)).toEqual({
+        action: 'skip', reason: '--skip-build requested',
+      })
+    } finally {
+      await rm(root, { recursive: true, force: true })
+    }
+  })
+
+  it('reuses a current stamp and narrows a stale one to Host artifacts', async () => {
+    const root = await fixture()
+    try {
+      writeArtifactStamp(root, 'artifacts', environment)
+      expect(planDevWebBuild(root, { skipBuild: false, forceBuild: false }, environment)).toMatchObject({ action: 'skip' })
+
+      await writeFile(join(root, 'packages/client/example/src/index.ts'), 'export const value = 1\n')
+      const narrowed = planDevWebBuild(root, { skipBuild: false, forceBuild: false }, environment)
+      expect(narrowed).toMatchObject({ action: 'build', scope: 'host-artifacts' })
+      expect(narrowed.reason).toContain('artifact inputs changed')
+    } finally {
+      await rm(root, { recursive: true, force: true })
+    }
+  })
+
+  it('builds the full artifact set without a stamp or a Web distribution', async () => {
+    const root = await fixture()
+    try {
+      expect(planDevWebBuild(root, { skipBuild: false, forceBuild: false }, environment)).toMatchObject({
+        action: 'build', scope: 'artifacts',
+      })
+
+      writeArtifactStamp(root, 'host-artifacts', environment)
+      await rm(join(root, 'apps/web/dist'), { recursive: true, force: true })
+      expect(planDevWebBuild(root, { skipBuild: false, forceBuild: false }, environment)).toMatchObject({
+        action: 'build', scope: 'artifacts',
+      })
+    } finally {
+      await rm(root, { recursive: true, force: true })
+    }
+  })
+
+  it('rebuilds when the public client values changed since the build', async () => {
+    const root = await fixture()
+    try {
+      writeArtifactStamp(root, 'artifacts', { WEBOT_CLIENT_VERSION: '1.2.2' })
+
+      const mismatched = planDevWebBuild(root, { skipBuild: false, forceBuild: false }, environment)
+      expect(mismatched).toMatchObject({ action: 'build', scope: 'host-artifacts' })
+      expect(mismatched.reason).toContain('public client values changed')
+    } finally {
+      await rm(root, { recursive: true, force: true })
+    }
   })
 })
 

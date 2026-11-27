@@ -11,17 +11,18 @@
  */
 import { useEffect, useRef } from 'react'
 import clsx from 'clsx'
-import type { PropsRenderSlots } from '@webot/client-ui-slots'
+import type { PropsRenderSlots, HostObservable } from '@webot/client-ui-slots'
 import {
   HoverCard, IconArchiveOutlineRegular, MarqueeText,
-  IconFolderCloseRegular, IconFolderOpenRegular,
+  IconFolderCloseRegular, IconFolderOpenRegular, IconLayersOutlineRegular,
   IconNewChatOutlineRegular, IconPinFillRegular,
   IconTriangleRightFillRegular, IconUnarchiveOutlineRegular, relativeTime, StateDot, Tooltip, useHoverMarquee, useRowDragPreview,
 } from '@webot/client-ui-primitives'
 import type { ShortcutCatalogEntry } from '@webot/client-shortcuts/client'
 import type { StateDotState } from '@webot/client-ui-primitives'
 import { abbreviateHomePath } from '@webot/util-workspace-path'
-import type { WorkspaceId } from '@webot/api-workspace-controller/client'
+import type { WorkspaceId, WorkspaceTargetApp } from '@webot/api-workspace-controller/client'
+import { useAppIcon } from '../app-icon.ts'
 import type { SessionDragType, WorkspaceBrowserProps } from '../contract/slots.ts'
 import type { GroupNode, SearchResultNode, SessionNode } from '../tree.ts'
 import css from './Rows.module.css'
@@ -82,16 +83,24 @@ function createdLabel(createdAt: number, t: RowTranslate): string {
   return t('hover.created', { time: `${date} ${pad2(d.getHours())}:${pad2(d.getMinutes())}` })
 }
 
-/** Hover-card body: workspace title, display directory path, absolute creation time. */
-function WorkspaceHoverContent({ label, cwd, createdAt, t }: {
+/** Hover-card body: workspace title, optional bound app, display directory path, creation time. */
+function WorkspaceHoverContent({ label, cwd, targetApp, createdAt, t }: {
   label: string
   cwd: string | undefined
+  targetApp?: WorkspaceTargetApp | undefined
   createdAt: number
   t: RowTranslate
 }) {
   return (
     <div className={css.hoverContent}>
       <div className={css.hoverTitle}>{label}</div>
+      {targetApp !== undefined && (
+        <div className={css.hoverTargetApp}>
+          {t('hover.targetApp', {
+            name: targetApp.bundleId ? `${targetApp.name} (${targetApp.bundleId})` : targetApp.name,
+          })}
+        </div>
+      )}
       <div className={css.hoverPath}>{cwd}</div>
       <div className={css.hoverTime}>{createdLabel(createdAt, t)}</div>
     </div>
@@ -135,6 +144,7 @@ function rowHalf(e: { clientY: number; currentTarget: HTMLElement }): 'before' |
 type ProjectRowItemProps = {
   group: GroupNode
   newShortcut?: ShortcutCatalogEntry | undefined
+  appIcons?: HostObservable<Readonly<Record<string, string>>> | undefined
   containsCurrentDescendant?: boolean
   onToggle: () => void
   onCreate: (workspaceId: WorkspaceId) => void
@@ -192,13 +202,14 @@ function WorkspaceProjectRow({ workspaceId, ...props }: ProjectRowItemProps & { 
 }
 
 function ProjectRow({
-  group, containsCurrentDescendant = false, onToggle, drag: offeredDrag, home, newShortcut, t, actions,
+  group, containsCurrentDescendant = false, onToggle, drag: offeredDrag, home, newShortcut, appIcons, t, actions,
   renderFactorySlot, useContextMenuTarget, useContextMenu,
 }: Omit<ProjectRowItemProps, 'onCreate'> & { actions: ProjectRowActions }) {
   const { getTriggerProps } = useContextMenu()
   const drag = actions.reorder ? offeredDrag : undefined
   const create = actions.create
   const row = group
+  const appIconUrl = useAppIcon(appIcons, row.targetApp)
   // The ungrouped bucket has no workspace title: its label is dictionary copy.
   const label = row.workspaceId === undefined ? t('group.ungrouped') : row.label
   const active = containsCurrentDescendant || (group.expanded && group.containsCurrent)
@@ -226,7 +237,11 @@ function ProjectRow({
       onDragEnd={() => { if (dragPreview.clear()) drag?.end() }}
     >
       <span className={clsx(css.slot, css.folder, active && css.folderActive)}>
-        {row.expanded ? <IconFolderOpenRegular /> : <IconFolderCloseRegular />}
+        {row.targetApp !== undefined
+          ? (appIconUrl
+            ? <img className={css.appIcon} src={appIconUrl} alt="" />
+            : <IconLayersOutlineRegular size={16} />)
+          : (row.expanded ? <IconFolderOpenRegular /> : <IconFolderCloseRegular />)}
       </span>
       <span className={clsx(css.slot, css.chevron)}>
         <IconTriangleRightFillRegular className={clsx(css.arrow, row.expanded && css.arrowOpen)} />
@@ -266,6 +281,7 @@ function ProjectRow({
       content={<WorkspaceHoverContent
         label={row.label}
         cwd={row.cwd === undefined ? undefined : abbreviateHomePath(row.cwd, home)}
+        targetApp={row.targetApp}
         createdAt={row.createdAt}
         t={t}
       />}

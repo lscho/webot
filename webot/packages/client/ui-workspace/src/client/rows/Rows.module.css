@@ -152,6 +152,14 @@
   color: var(--dsw-alias-state-business-primary);
 }
 
+.appIcon {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  object-fit: contain;
+  display: block;
+}
+
 
 /* Project leading slot: folder by default, expand arrow on row hover. */
 .projectRow .chevron { display: none; }

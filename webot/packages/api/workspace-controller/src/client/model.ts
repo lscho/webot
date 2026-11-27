@@ -7,7 +7,9 @@ import type { RemoteFailure, RemoteResult, TypertClientRemote } from '@webot/typ
 import type {
   WorkspaceArchiveSessionRequest,
   WorkspaceArchiveValue,
+  WorkspaceAvailableAppsValue,
   WorkspaceBaseline,
+  WorkspaceCreateForAppRequest,
   WorkspaceCreateRequest,
   WorkspaceCreateValue,
   WorkspaceDeleteValue,
@@ -97,6 +99,16 @@ export class ClientWorkspaceModel implements WorkspaceFollowSink {
    */
   async create(input: WorkspaceCreateRequest): Promise<RemoteResult<WorkspaceCreateValue>> {
     const result = await this.remote.create(input)
+    if (result.ok) this.upsert(result.value.workspace)
+    return result
+  }
+
+  listAvailableApps(signal?: AbortSignal): Promise<RemoteResult<WorkspaceAvailableAppsValue>> {
+    return this.remote.listAvailableApps(signal)
+  }
+
+  async createForApp(input: WorkspaceCreateForAppRequest): Promise<RemoteResult<WorkspaceCreateValue>> {
+    const result = await this.remote.createForApp(input)
     if (result.ok) this.upsert(result.value.workspace)
     return result
   }

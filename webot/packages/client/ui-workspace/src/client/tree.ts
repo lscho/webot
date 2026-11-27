@@ -7,7 +7,7 @@ import {
   type SessionListState, type SessionSearchResultItem, type SessionSummary,
 } from '@webot/api-session-controller/client'
 import { selectSessionDirectory } from '@webot/api-session-controller/client/directories'
-import type { WorkspaceId, WorkspaceView } from '@webot/api-workspace-controller/client'
+import type { WorkspaceId, WorkspaceTargetApp, WorkspaceView } from '@webot/api-workspace-controller/client'
 import type {
   SessionStatusSnapshot,
 } from '@webot/client-ui-session-status/client'
@@ -79,6 +79,8 @@ export interface GroupNode {
   cwd: string | undefined
   /** Workspace creation time (epoch ms); absent only for the ungrouped bucket. */
   createdAt: number | undefined
+  /** Bound target application for app-control Workspaces. */
+  targetApp?: WorkspaceTargetApp | undefined
   label: string
   /** Total visible sessions in the group. */
   sessionCount: number
@@ -126,6 +128,7 @@ interface Group {
   workspaceId: WorkspaceId | undefined
   cwd: string | undefined
   createdAt: number | undefined
+  targetApp: WorkspaceTargetApp | undefined
   label: string
   sessions: SessionSummary[]
 }
@@ -299,10 +302,11 @@ function buildGroup(
   workspaceId: WorkspaceId | undefined,
   cwd: string | undefined,
   createdAt: number | undefined,
+  targetApp: WorkspaceTargetApp | undefined,
   label: string,
   members: readonly SessionSummary[],
 ): Group {
-  return { key, workspaceId, cwd, createdAt, label, sessions: [...members] }
+  return { key, workspaceId, cwd, createdAt, targetApp, label, sessions: [...members] }
 }
 
 /** Apply a stored Ungrouped order and append newly loose Sessions by recency. */
@@ -352,7 +356,7 @@ function groupByWorkspace(
     if (archivedFilter === 'only' && members.length === 0) continue
     groups.push(buildGroup(
       workspace.workspaceId, workspace.workspaceId, workspace.path,
-      Date.parse(workspace.createdAt), workspace.title, members,
+      Date.parse(workspace.createdAt), workspace.targetApp, workspace.title, members,
     ))
   }
   const stray = list.ids
@@ -362,6 +366,7 @@ function groupByWorkspace(
   if (stray.length > 0) {
     groups.push(buildGroup(
       UNGROUPED_KEY,
+      undefined,
       undefined,
       undefined,
       undefined,
@@ -456,6 +461,7 @@ export function deriveGroups(
       workspaceId: g.workspaceId,
       cwd: g.cwd,
       createdAt: g.createdAt,
+      ...(g.targetApp !== undefined ? { targetApp: g.targetApp } : {}),
       label: g.label,
       sessionCount: g.sessions.length,
       expanded,

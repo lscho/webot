@@ -12,14 +12,16 @@
 import type { ReactElement, ReactNode, RefObject } from 'react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
-  Button, IconFolderCloseRegular, IconPlusOutlineRegular, Menu, Modal, type MenuEntry,
+  Button, IconFolderCloseRegular, IconLayersOutlineRegular, IconPlusOutlineRegular, Menu, Modal, type MenuEntry,
 } from '@webot/client-ui-primitives'
 import type {
-  WorkspaceId, WorkspaceSnapshot, WorkspaceView,
+  AvailableControlApp, WorkspaceCreateForAppRequest, WorkspaceId, WorkspaceSnapshot, WorkspaceView,
 } from '@webot/api-workspace-controller/client'
 import { workspaceDisplayTitle } from '@webot/api-workspace-controller/default-workspace'
-import type { SnapshotSelectorHook } from '@webot/client-ui-slots'
+import type { HostObservable, SnapshotSelectorHook } from '@webot/client-ui-slots'
 import { TextSearchIndex } from '@webot/util-text-search'
+import { AppPickerModal } from './AppPickerModal.tsx'
+import { resolveTargetAppIcon, useAppIconMap } from './app-icon.ts'
 import type { DirectoryFlowOwnerProps, WorkspacePickerFactoryProps, WorkspacePickerProps } from './contract/slots.ts'
 import { distinguishingPathSuffixes } from './path-suffix.ts'
 import css from './WorkspacePicker.module.css'
@@ -39,6 +41,14 @@ export interface WorkspacePickFlowProps {
   useWorkspaces: <S>(selector: (state: WorkspaceSnapshot) => S) => S
   /** Adopt a picked host directory as a real Workspace. */
   createWorkspace: (input: { path: string }) => Promise<WorkspaceView>
+  /** Enumerate running and installed desktop applications available as control targets. */
+  listAvailableApps?: ((signal?: AbortSignal) => Promise<readonly AvailableControlApp[]>) | undefined
+  /** Provision a managed project workspace bound to a target application. */
+  createAppWorkspace?: ((input: WorkspaceCreateForAppRequest) => Promise<WorkspaceView>) | undefined
+  /** Shared cached map of target-app keys to icon data URLs. */
+  appIcons?: HostObservable<Readonly<Record<string, string>>> | undefined
+  /** Record newly discovered application icons into the shared cache. */
+  onAppsLoaded?: ((apps: readonly AvailableControlApp[]) => void) | undefined
   /** Bound occupancy selector hook for this surface's directory-flow hole (empty leaves the surface with no add action). */
   useDirectoryFlow: SnapshotSelectorHook<boolean>
   /** Render this surface's directory-flow hole with the owner conversation (the entry's narrowed renderSlot). */
@@ -68,6 +78,10 @@ export function WorkspacePickFlow({
   anchorRef,
   useWorkspaces,
   createWorkspace,
+  listAvailableApps,
+  createAppWorkspace,
+  appIcons,
+  onAppsLoaded,
   useDirectoryFlow,
   renderDirectoryFlow,
   onPick,
@@ -81,6 +95,7 @@ export function WorkspacePickFlow({
   const absentAnchor = useRef<HTMLElement>(null)
   const workspaceSnapshot = useWorkspaces(state => state)
   const workspaces = workspaceSnapshot.items
+  const iconMap = useAppIconMap(appIcons)
   const showSearch = !addOnly && workspaces.length > 1
   const [query, setQuery] = useState('')
   if ((!open || !showSearch) && query !== '') setQuery('')
@@ -88,27 +103,22 @@ export function WorkspacePickFlow({
   const [modalError, setModalError] = useState<string | null>(null)
   const [flowOpen, setFlowOpen] = useState(false)
   const [pickingFolder, setPickingFolder] = useState(false)
-  // One picking interaction at a time: while the flow is open (native chooser
-  // pending, browse dialog up) or its pick is being adopted, every other
-  // menu action stays disabled — a late outcome must not race a concurrent
-  // selection or adoption.
-  const flowBusy = flowOpen || pickingFolder
+  const [appPickerOpen, setAppPickerOpen] = useState(false)
+  const [creatingApp, setCreatingApp] = useState(false)
+  const appPickerAvailable = listAvailableApps !== undefined && createAppWorkspace !== undefined
+  // One picking interaction at a time: while the flow or app picker is open
+  // or its pick is being adopted, every other menu action stays disabled.
+  const flowBusy = flowOpen || appPickerOpen || pickingFolder || creatingApp
   useEffect(() => { onBusyChange?.(flowBusy) }, [flowBusy, onBusyChange])
 
-  // The occupied hole gates the picking affordance: with no composed flow the
-  // entry simply is not there (the seam's documented no-flow default). The
-  // framework-bound hook keeps occupancy live: flow plugins activate (and
-  // HMR-reload) independently of this menu's renders.
+  // The occupied hole gates the folder-picking affordance; with app-picker
+  // callbacks injected, adding stays available even without a directory flow.
   const flowAvailable = useDirectoryFlow(occupied => occupied)
-  // An occupant that unloads mid-interaction leaves nobody to cancel: an
-  // open flow over an empty hole withdraws so the menu actions come back.
-  // flowOpen is a dependency because the flow can also OPEN over an already
-  // empty hole (Choose again after the occupant unloaded with the error
-  // dialog up) — that transition must snap back too, not just occupancy loss.
+  const addAvailable = appPickerAvailable || flowAvailable
   useEffect(() => {
     if (flowOpen && !flowAvailable) setFlowOpen(false)
   }, [flowOpen, flowAvailable])
-  const addEntries: MenuEntry[] = flowAvailable
+  const addEntries: MenuEntry[] = addAvailable
     ? [{ id: ADD_WORKSPACE, label: t('menu.addWorkspace'), icon: <IconPlusOutlineRegular size={16} />, disabled: flowBusy }]
     : []
   // With workspaces listed, the add action pins below the scroll region
@@ -123,31 +133,42 @@ export function WorkspacePickFlow({
       id: workspace.workspaceId,
       title: workspaceDisplayTitle(workspace.title, defaultWorkspaceName),
       path: workspace.path,
+      targetApp: workspace.targetApp,
     }))
     const suffixes = distinguishingPathSuffixes(rows)
     return rows.map(row => ({ ...row, suffix: suffixes.get(row.id) }))
   }, [pinAdd, workspaces, defaultWorkspaceName])
   const searchIndex = useMemo(() => open && showSearch
-    ? new TextSearchIndex(listed, ({ title, path }) => ({ fuzzy: [title], substring: [path] }))
+    ? new TextSearchIndex(listed, ({ title, path, targetApp }) => ({
+      fuzzy: [title, ...(targetApp ? [targetApp.name] : [])],
+      substring: [path, ...(targetApp?.bundleId ? [targetApp.bundleId] : [])],
+    }))
     : undefined, [open, showSearch, listed])
   const matching = searchIndex?.search(query) ?? listed
   const items: MenuEntry[] = pinAdd
-    ? matching.map(({ id, title, path, suffix }) => ({
-      id,
-      // The title gives way first, so the suffix that tells the rows apart
-      // stays visible; the native tooltip carries the full path.
-      label: suffix === undefined
-        ? title
-        : (
-          <span className={css.disambiguated} title={path}>
-            <span className={css.title}>{title}</span>
-            {' '}
-            <span className={css.pathSuffix}>{suffix}</span>
-          </span>
-        ),
-      icon: <IconFolderCloseRegular size={16} />,
-      disabled: flowBusy,
-    }))
+    ? matching.map(({ id, title, path, suffix, targetApp }) => {
+      const iconUrl = resolveTargetAppIcon(iconMap, targetApp)
+      return {
+        id,
+        // The title gives way first, so the suffix that tells the rows apart
+        // stays visible; the native tooltip carries the full path.
+        label: suffix === undefined
+          ? title
+          : (
+            <span className={css.disambiguated} title={path}>
+              <span className={css.title}>{title}</span>
+              {' '}
+              <span className={css.pathSuffix}>{suffix}</span>
+            </span>
+          ),
+        icon: targetApp !== undefined
+          ? (iconUrl
+            ? <img className={css.menuAppIcon} src={iconUrl} alt="" />
+            : <IconLayersOutlineRegular size={16} />)
+          : <IconFolderCloseRegular size={16} />,
+        disabled: flowBusy,
+      }
+    })
     : addEntries
   // Nothing listed and nothing to add with (a composition that mounts this
   // package without any directory-picker): an empty popover would claim a
@@ -172,10 +193,38 @@ export function WorkspacePickFlow({
 
   const openDirectoryFlow = useCallback((): void => {
     onClose()
+    setAppPickerOpen(false)
     setErrorOpen(false)
     setModalError(null)
     setFlowOpen(true)
   }, [onClose])
+
+  const openAppPicker = useCallback((): void => {
+    onClose()
+    setErrorOpen(false)
+    setModalError(null)
+    setAppPickerOpen(true)
+  }, [onClose])
+
+  const openAddFlow = useCallback((): void => {
+    if (appPickerAvailable) {
+      openAppPicker()
+    } else {
+      openDirectoryFlow()
+    }
+  }, [appPickerAvailable, openAppPicker, openDirectoryFlow])
+
+  const adoptApp = useCallback(async (input: { app: AvailableControlApp; title?: string }): Promise<void> => {
+    if (!createAppWorkspace) return
+    setCreatingApp(true)
+    try {
+      const workspace = await createAppWorkspace(input)
+      setAppPickerOpen(false)
+      onPick(workspace.workspaceId)
+    } finally {
+      setCreatingApp(false)
+    }
+  }, [createAppWorkspace, onPick])
 
   // A menu exists to disambiguate between targets. With no workspaces listed
   // and the add action the only entry left, the anchor gesture IS that action:
@@ -190,8 +239,8 @@ export function WorkspacePickFlow({
   // `flowBusy` gates this exactly as it disables the equivalent menu entry: a
   // pick still being adopted owns the surface until it settles.
   useEffect(() => {
-    if (open && addIsTheOnlyEntry && !flowBusy) openDirectoryFlow()
-  }, [open, addIsTheOnlyEntry, flowBusy, openDirectoryFlow])
+    if (open && addIsTheOnlyEntry && !flowBusy) openAddFlow()
+  }, [open, addIsTheOnlyEntry, flowBusy, openAddFlow])
 
   /** Owner side of the flow conversation: adopt keeps the flow open (busy) until the Host answers. */
   const flowOwner: DirectoryFlowOwnerProps = {
@@ -211,7 +260,7 @@ export function WorkspacePickFlow({
 
   const handleSelect = (id: string): void => {
     if (id === ADD_WORKSPACE) {
-      openDirectoryFlow()
+      openAddFlow()
       return
     }
     onPick(id as WorkspaceId)
@@ -241,6 +290,19 @@ export function WorkspacePickFlow({
       />
       {open && !addIsTheOnlyEntry && !menuIsEmpty && workspaceSnapshot.phase === 'pending' && <div className={css.menuStatus} role="status">{t('picker.loading')}</div>}
       {renderDirectoryFlow(flowOwner)}
+      {appPickerAvailable && (
+        <AppPickerModal
+          t={t}
+          open={appPickerOpen}
+          busy={creatingApp}
+          folderFallbackAvailable={flowAvailable}
+          listAvailableApps={listAvailableApps}
+          onAppsLoaded={onAppsLoaded}
+          onCreateAppWorkspace={adoptApp}
+          onChooseFolder={flowAvailable ? openDirectoryFlow : undefined}
+          onClose={() => { setAppPickerOpen(false) }}
+        />
+      )}
       <Modal
         open={errorOpen}
         onClose={closeModal}
@@ -267,11 +329,17 @@ export function WorkspacePickFlow({
  */
 type PickerSurfaceProps = Pick<
   WorkspacePickFlowProps,
-  't' | 'open' | 'anchorRef' | 'useWorkspaces' | 'createWorkspace' | 'useDirectoryFlow' | 'selectedId' | 'onPick' | 'onClose'
+  | 't' | 'open' | 'anchorRef' | 'useWorkspaces' | 'createWorkspace'
+  | 'listAvailableApps' | 'createAppWorkspace' | 'appIcons' | 'onAppsLoaded'
+  | 'useDirectoryFlow' | 'selectedId' | 'onPick' | 'onClose'
 >
 
 function surfaceFlow(
-  { t, open, anchorRef, useWorkspaces, createWorkspace, useDirectoryFlow, selectedId, onPick, onClose }: PickerSurfaceProps,
+  {
+    t, open, anchorRef, useWorkspaces, createWorkspace,
+    listAvailableApps, createAppWorkspace, appIcons, onAppsLoaded,
+    useDirectoryFlow, selectedId, onPick, onClose,
+  }: PickerSurfaceProps,
   renderDirectoryFlow: WorkspacePickFlowProps['renderDirectoryFlow'],
 ): ReactElement {
   return (
@@ -281,6 +349,10 @@ function surfaceFlow(
       anchorRef={anchorRef}
       useWorkspaces={useWorkspaces}
       createWorkspace={createWorkspace}
+      listAvailableApps={listAvailableApps}
+      createAppWorkspace={createAppWorkspace}
+      appIcons={appIcons}
+      onAppsLoaded={onAppsLoaded}
       useDirectoryFlow={useDirectoryFlow}
       renderDirectoryFlow={renderDirectoryFlow}
       selectedId={selectedId}

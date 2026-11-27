@@ -76,13 +76,26 @@ describe('desktop welcome Web operations', () => {
     expect(host.send.mock.calls.every(([, init]) => !(init?.body as string | undefined)?.includes('credentials/set'))).toBe(true)
   })
 
-  it('reads language without querying account or model providers', async () => {
+  it('reads language and theme preferences without querying account, providers, or credentials', async () => {
     const host = transport('zh')
+    host.namespaces.push({ ns: 'ui-theme', value: { preference: 'dark' } })
     const backend = connectDesktopWelcome(url, cookie, host.send)
+    host.send.mockClear()
+    expect(await backend.readPreferences()).toEqual({ localePreference: 'zh', themePreference: 'dark' })
+    expect(host.send).toHaveBeenCalledOnce()
+    expect(host.send.mock.calls[0]![0]).toContain('/api/settings/describe')
     host.send.mockClear()
     expect(await backend.readLocalePreference()).toBe('zh')
     expect(host.send).toHaveBeenCalledOnce()
     expect(host.send.mock.calls[0]![0]).toContain('/api/settings/describe')
+  })
+
+  it('does not query account state when reading provider API-key status', async () => {
+    const host = transport()
+    const backend = connectDesktopWelcome(url, cookie, host.send)
+    host.send.mockClear()
+    expect(await backend.read()).toEqual({ loggedIn: false, hasApiKey: false, writable: true, localePreference: null, themePreference: 'system' })
+    expect(host.send.mock.calls.every(([input]) => !input.endsWith('/api/account/getState'))).toBe(true)
   })
 
   it('allows profiles without the official provider and retains custom key detection', async () => {

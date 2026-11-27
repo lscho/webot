@@ -1,9 +1,11 @@
 // @vitest-environment jsdom
 /** Account operations in the shipped client composition, in Desktop and in a plain browser. */
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { afterEach, beforeEach, expect, onTestFinished, vi } from 'vitest'
 import { ok } from '@webot/remote-mock'
 import { RemoteError } from '@webot/typert-protocol'
-import { createClientTest, type TestClient, webApp } from '@webot/client-test-runtime/src/assembly/index.ts'
+import { ClientRoster, createClientTest, type TestClient, webApp } from '@webot/client-test-runtime/src/assembly/index.ts'
 import type {
   AccountDetails, AccountUserId, AccountView, SignInAttemptId,
 } from '@webot/deepseek-account/types'
@@ -22,8 +24,20 @@ import type { AccountPlatformHostInjected } from '../src/client/AccountPlatformH
 import { AccountQuotaNotice } from '../src/client/AccountQuotaNotice.tsx'
 import type { AccountQuotaNoticeInjected } from '../src/client/AccountQuotaNotice.tsx'
 
-const it = createClientTest({ roster: webApp })
-const withoutAccountAccess = createClientTest({ roster: webApp }, { access: action => action !== 'account/watch' })
+function clientRow(packageDir: string) {
+  const manifest = JSON.parse(readFileSync(resolve(packageDir, 'package.json'), 'utf8')) as {
+    name: string
+    webot: { client: { inject: string[] } }
+  }
+  return { name: manifest.name, inject: manifest.webot.client.inject, immediately: false }
+}
+const accountRoster = ClientRoster.of([
+  ...webApp.rows,
+  clientRow(resolve(import.meta.dirname, '..')),
+  clientRow(resolve(import.meta.dirname, '../../ui-account-notifications')),
+])
+const it = createClientTest({ roster: accountRoster })
+const withoutAccountAccess = createClientTest({ roster: accountRoster }, { access: action => action !== 'account/watch' })
 const SELF = '@webot/client-ui-settings-account'
 const view: AccountView = {
   status: 'signed-out', attempt: null,

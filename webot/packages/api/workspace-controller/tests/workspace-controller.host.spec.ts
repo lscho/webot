@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -11,6 +11,7 @@ import WorkspaceRegistry from '@webot/workspace'
 import type { WorkspaceId } from '@webot/workspace/types'
 import RemoteAccessService, { type RemoteAccessCondition, type RemoteAccessRole } from '@webot/api-remote-access'
 import WorkspaceController from '../src/index.ts'
+import { listAvailableControlApps } from '../src/app-discovery.ts'
 import { DEFAULT_WORKSPACE_DIRECTORY } from '../src/default-workspace.ts'
 import { WorkspaceFeed } from '../src/feed.ts'
 import type { WorkspaceFollowFrame } from '../src/types.ts'
@@ -610,5 +611,62 @@ describe('first-use Remote', () => {
     vi.spyOn(ctx.workspaceRegistry, 'initializeDefault').mockRejectedValueOnce(new Error('permission denied'))
     await expect(controller.initializeDefault(new AbortController().signal))
       .rejects.toThrow('permission denied')
+  })
+})
+
+describe('app-control project Remote', () => {
+  it('provisions unique managed project directories bound to target applications', async () => {
+    const { controller, root } = await harness()
+    const targetApp = {
+      id: 'com.apple.Safari',
+      name: 'Safari',
+      bundleId: 'com.apple.Safari',
+      path: '/Applications/Safari.app',
+    }
+    const first = await controller.createForApp({ app: targetApp })
+    expect(first.created).toBe(true)
+    expect(first.workspace.title).toBe('Safari')
+    expect(first.workspace.targetApp).toEqual(targetApp)
+    expect(first.workspace.path).toBe(join(realpathSync(root), 'projects', 'Safari'))
+    expect(existsSync(join(first.workspace.path, 'AGENTS.md'))).toBe(true)
+    const metadata: unknown = JSON.parse(readFileSync(join(first.workspace.path, '.webot', 'app.json'), 'utf8'))
+    expect(metadata).toMatchObject({ targetApp })
+
+    const second = await controller.createForApp({ app: targetApp })
+    expect(second.created).toBe(true)
+    expect(second.workspace.title).toBe('Safari (2)')
+    expect(second.workspace.path).toBe(join(realpathSync(root), 'projects', 'Safari-2'))
+
+    const custom = await controller.createForApp({ app: targetApp, title: 'Research Browser' })
+    expect(custom.workspace.title).toBe('Research Browser')
+    expect(custom.workspace.path).toBe(join(realpathSync(root), 'projects', 'Research-Browser'))
+  })
+
+  it('normalizes and sorts discovered desktop applications running-first', async () => {
+    const apps = await listAvailableControlApps(undefined, {
+      platform: 'darwin',
+      runJxa: async () => JSON.stringify([
+        { id: 'com.apple.TextEdit', name: 'TextEdit', bundleId: 'com.apple.TextEdit', running: false },
+        { id: 'com.apple.Safari', name: 'Safari', bundleId: 'com.apple.Safari', running: true, pid: 123, iconDataUrl: 'data:image/png;base64,AAA' },
+        { id: 'com.apple.TextEdit', name: 'TextEdit', bundleId: 'com.apple.TextEdit', running: false },
+        { name: '' },
+      ]),
+    })
+    expect(apps).toEqual([
+      {
+        id: 'com.apple.Safari',
+        name: 'Safari',
+        bundleId: 'com.apple.Safari',
+        running: true,
+        pid: 123,
+        iconDataUrl: 'data:image/png;base64,AAA',
+      },
+      {
+        id: 'com.apple.TextEdit',
+        name: 'TextEdit',
+        bundleId: 'com.apple.TextEdit',
+        running: false,
+      },
+    ])
   })
 })
