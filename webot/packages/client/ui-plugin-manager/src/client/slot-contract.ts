@@ -18,9 +18,26 @@
  * all. The page draws the title, icon, and crumb itself.
  */
 
-import type {} from '@webot/client-ui-slots'
+import type { HostObservable, PropsStore } from '@webot/client-ui-slots'
 import type { BundleInfo } from '@webot/api-remotes/client'
 import type { ConfigForm, ConfigFormSnapshot } from '@webot/client-ui-settings/client'
+import type { PluginHeaderLayoutFace } from './header-scroll.ts'
+import type { PluginManagerFace } from './manager-store.ts'
+import type { createNavigationStore } from './navigation-store.ts'
+import type { ClientSyncFace } from './PluginManagerPage.tsx'
+
+/** Caller props forwarded to the shared Plugin Manager surface (`main` panel or inline Settings). */
+export interface PluginsPageFactoryProps extends PropsStore<ReturnType<typeof createNavigationStore>> {
+  /** Surface hosting this instance; `'settings'` lays out inline without closing Settings. */
+  readonly surface?: 'main' | 'settings' | undefined
+}
+
+/** Inject face supplied by the root `'plugins.page'` Factory registration. */
+export type PluginsPageFactoryInjected =
+  PluginManagerFace
+  & PluginHeaderLayoutFace
+  & ClientSyncFace
+  & { readonly settingsPluginsActive: HostObservable<boolean> }
 
 /** The view the page asks a configuration entry for. */
 export interface PluginConfigViewProps {
@@ -130,6 +147,30 @@ export interface PluginAddActionsProps {
 }
 
 declare module '@webot/client-ui-slots' {
+  interface SlotFactoryMap {
+    /**
+     * Shared Plugin Manager page rendered inside both the global `plugins` main panel
+     * and the `plugins` section inside the Settings modal.
+     */
+    'plugins.page': {
+      scope: 'root'
+      props: PluginsPageFactoryProps
+      locale: 'pluginManager'
+      inject: PluginsPageFactoryInjected
+      children: {
+        'plugins.add.actions': { kind: 'list'; scope: 'root' }
+        'plugins.tab': { kind: 'list'; scope: 'root' }
+        'plugins.item': { kind: 'list'; scope: 'root' }
+        'plugins.bundle.activation': { kind: 'keyed'; scope: 'root' }
+        'plugins.bundle.config': { kind: 'keyed'; scope: 'root' }
+        'plugins.row.config': { kind: 'keyed'; scope: 'root' }
+        'plugins.detail.actions': { kind: 'list'; scope: 'root' }
+        'plugins.detail.badge': { kind: 'list'; scope: 'root' }
+        'plugins.detail.section': { kind: 'list'; scope: 'root' }
+      }
+    }
+  }
+
   interface SlotMap {
     /** Additional MenuItemButton rows after installation: 72px high, with a title and a description capped at two lines. */
     'plugins.add.actions': { kind: 'list'; scope: 'root'; owner: PluginAddActionsProps }

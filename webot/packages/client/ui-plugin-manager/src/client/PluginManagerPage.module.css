@@ -2323,3 +2323,28 @@ button.versionSummary:focus-visible {
   align-self: safe start;
   justify-self: safe start;
 }
+
+/* Inline inside the Settings modal: `.options` owns vertical scrolling and outer inset. */
+.pageInSettings {
+  --plugin-page-inset: 0px;
+  --plugin-page-top-inset: 0px;
+  --webot-frame-top-clearance: 0px;
+
+  height: auto;
+}
+
+.pageInSettings > .pageBody {
+  flex: none;
+  min-height: auto;
+  overflow: visible;
+  padding-bottom: 8px;
+  gap: 24px;
+}
+
+.pageInSettings > :not(.pageBody) + .pageBody {
+  padding-top: 20px;
+}
+
+.pageInSettings .pageBar::before {
+  background: var(--dsw-alias-bg-layer-2);
+}

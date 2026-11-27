@@ -8,7 +8,7 @@
  * the page declares.
  */
 
-import { Fragment, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import type { PluginInstallFailureKind, Registry } from '@webot/api-remotes/client'
 import {
@@ -22,7 +22,7 @@ import {
 } from '@webot/client-ui-primitives'
 import type { ClientEntryState } from '@webot/client-modules/client'
 import type { ObservableSnapshot } from '@webot/client-store'
-import type { InjectFace, PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime, PropsStore } from '@webot/client-ui-slots'
+import type { HostObservable, InjectFace, PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsStore, ScopeStandardProps } from '@webot/client-ui-slots'
 import { EXTENSION_BUNDLES, HIDDEN_BUNDLES, MORE_BUNDLES } from '@webot/official-bundles'
 import { localizedValues, TextSearchIndex } from '@webot/util-text-search'
 import type { createNavigationStore } from './navigation-store.ts'
@@ -42,9 +42,9 @@ import { BundleDetailSection } from './BundleDetailSection.tsx'
 import { ClientSyncNotice } from './ClientSyncNotice.tsx'
 import css from './PluginManagerPage.module.css'
 
-/** Full component props assembled by the main slot renderer. */
+/** Full component props assembled by the main or inline Settings Plugin Manager slot renderer. */
 export type PluginManagerPageProps =
-  PropsRuntime<'main'>
+  ScopeStandardProps<'root'>
   & PropsLocale<'pluginManager'>
   & PropsRenderSlots<
     | 'plugins.item' | 'plugins.bundle.config' | 'plugins.row.config' | 'plugins.bundle.activation'
@@ -55,6 +55,14 @@ export type PluginManagerPageProps =
   & InjectFace<PluginManagerFace & PluginHeaderLayoutFace>
   & InjectFace<ClientSyncFace>
   & PropsStore<ReturnType<typeof createNavigationStore>>
+  & {
+    /** Presentation host: standalone `main` panel (default) or inline inside `settings`. */
+    readonly surface?: 'main' | 'settings' | undefined
+    /** Indicates the inline Settings plugin page is open so the background main panel omits duplicate overlays. */
+    readonly settingsPluginsActive?: HostObservable<boolean> | undefined
+  }
+
+const NOOP_SUBSCRIBE = (): (() => void) => () => {}
 
 /** This page's client plugin synchronization, read from the page's module system. */
 export interface ClientSyncFace {
@@ -1592,6 +1600,12 @@ function ConfirmDialog({ name, t, onConfirm, onCancel }: {
 /** Render the plugin manager: the official plugins and installed bundles, their pages, the install dialog, and the confirmation. */
 export function PluginManagerPage(props: PluginManagerPageProps): ReactNode {
   const { t, ensure, renderSlot, resolveText } = props
+  const surface = props.surface ?? 'main'
+  const settingsActive = useSyncExternalStore(
+    listener => (props.settingsPluginsActive ? props.settingsPluginsActive.subscribe(listener) : NOOP_SUBSCRIBE()),
+    () => (props.settingsPluginsActive ? props.settingsPluginsActive.getSnapshot() : false),
+  )
+  const showOverlays = surface === 'settings' || !settingsActive
   const configurations = props.useConfigurations(snapshot => snapshot.view?.namespaces)
   const formFor = (id: string): ConfigPageForm | undefined => {
     if (!configurations?.some(view => view.ns === id)) return undefined
@@ -1717,9 +1731,14 @@ export function PluginManagerPage(props: PluginManagerPageProps): ReactNode {
   }
 
   return (
-    <section className={css.page} data-plugin-panel aria-busy={state.status === 'loading' || refreshing}>
+    <section
+      className={`${css.page}${surface === 'settings' ? ` ${css.pageInSettings}` : ''}`}
+      data-plugin-panel
+      data-plugin-surface={surface}
+      aria-busy={state.status === 'loading' || refreshing}
+    >
       {showsMoreList ? (
-        <header className={css.moreHead} data-window-drag>
+        <header className={css.moreHead} {...(surface === 'settings' ? {} : { 'data-window-drag': '' })}>
           <Button size="sm" className={css.moreBack} aria-label={t('backToList')} onClick={() => { setView({ kind: 'list' }) }}>
             <IconChevronLeftOutlineMedium size={20} aria-hidden="true" />
           </Button>
@@ -1732,9 +1751,9 @@ export function PluginManagerPage(props: PluginManagerPageProps): ReactNode {
             <div
               className={`${css.pageBar}${tabs.length > 0 ? ` ${css.pageBarWithTabs}` : ''}`}
               data-plugin-bar
-              ref={headerRef}
+              ref={surface === 'settings' ? undefined : headerRef}
             >
-              <header className={css.pageHead} data-window-drag>
+              <header className={css.pageHead} {...(surface === 'settings' ? {} : { 'data-window-drag': '' })}>
                 <div className={css.pageHeading}>
                   <h1 className={css.pageTitle} data-plugin-header-part="title">{t('title')}</h1>
                   <div className={css.pageIntro} data-plugin-header-part="intro">
@@ -1809,9 +1828,8 @@ export function PluginManagerPage(props: PluginManagerPageProps): ReactNode {
             ) : null}
           </div>
         ) : null}
-        {state.notice === null || noticeLine === null
-          ? null
-          : (
+        {showOverlays && state.notice !== null && noticeLine !== null
+          ? (
             <Toast
               key={state.notice.seq}
               text={noticeLine}
@@ -1819,7 +1837,8 @@ export function PluginManagerPage(props: PluginManagerPageProps): ReactNode {
               holdMs={toastHoldMs(noticeLine)}
               onDone={props.dismissNotice}
             />
-          )}
+          )
+          : null}
         {!showsCards && state.status === 'error' && !refreshing
           ? (
             <div className={css.failure}>
@@ -1923,7 +1942,7 @@ export function PluginManagerPage(props: PluginManagerPageProps): ReactNode {
             },
           }, { entryKey: activated.name }) : null}
       </div>
-      {state.update === null ? null : (
+      {showOverlays && state.update !== null ? (
         <UpdateDialog
           update={state.update}
           title={updatePkg === undefined ? state.update.packageName : packageText(updatePkg, resolveText).title}
@@ -1932,26 +1951,27 @@ export function PluginManagerPage(props: PluginManagerPageProps): ReactNode {
           onClose={props.closeUpdate}
           onToggleOutput={props.toggleUpdateOutput}
         />
-      )}
-      <InstallDialog
-        install={state.install}
-        t={t}
-        onClose={props.closeInstall}
-        onEditSpec={props.editInstallSpec}
-        onRun={props.runInstall}
-        onCancel={props.cancelInstall}
-        onReconcile={props.reconcileInstall}
-        onToggleDetails={props.toggleInstallDetails}
-        onEnableNow={() => { setActivation(state.install.installed); props.enableInstalled() }}
-        onApproveBuilds={props.approveBuildsAndRetry}
-        onToggleRegistry={props.toggleRegistryOptions}
-        onChooseRegistry={props.chooseRegistry}
-        onChangeRegistry={props.changeRegistry}
-        onUseGithubMirror={props.useGithubMirror}
-      />
-      {state.confirm === null
-        ? null
-        : (
+      ) : null}
+      {showOverlays ? (
+        <InstallDialog
+          install={state.install}
+          t={t}
+          onClose={props.closeInstall}
+          onEditSpec={props.editInstallSpec}
+          onRun={props.runInstall}
+          onCancel={props.cancelInstall}
+          onReconcile={props.reconcileInstall}
+          onToggleDetails={props.toggleInstallDetails}
+          onEnableNow={() => { setActivation(state.install.installed); props.enableInstalled() }}
+          onApproveBuilds={props.approveBuildsAndRetry}
+          onToggleRegistry={props.toggleRegistryOptions}
+          onChooseRegistry={props.chooseRegistry}
+          onChangeRegistry={props.changeRegistry}
+          onUseGithubMirror={props.useGithubMirror}
+        />
+      ) : null}
+      {showOverlays && state.confirm !== null
+        ? (
           <ConfirmDialog
             name={packageText(
               state.packages.find(pkg => pkg.name === state.confirm?.packageName) ?? { name: state.confirm.packageName },
@@ -1961,7 +1981,8 @@ export function PluginManagerPage(props: PluginManagerPageProps): ReactNode {
             onConfirm={props.confirm}
             onCancel={props.cancelConfirm}
           />
-        )}
+        )
+        : null}
     </section>
   )
 }

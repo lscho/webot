@@ -14,6 +14,7 @@ import type { Context as ClientContext } from '@webot/cordis'
 // Type-only: the root `main` keyed slot the page registers into, declared by
 // ui-layout with the panel id brand, and the `sidebar.panellist` list the
 // entry registers into, declared by ui-sidebar.
+import { createSnapshotStore } from '@webot/client-store'
 import type { HostObservable } from '@webot/client-ui-slots'
 import type { MainPanelId } from '@webot/client-ui-layout/client'
 import type {} from '@webot/client-ui-sidebar/client'
@@ -29,7 +30,11 @@ import { PluginManagerPage } from './PluginManagerPage.tsx'
 import { createPluginHeaderRef } from './header-scroll.ts'
 import { PluginRefreshToast, type PluginRefreshToastFace } from './PluginRefreshToast.tsx'
 import { PluginsPanelIcon } from './PluginsPanelIcon.tsx'
-import { PluginsSettingsLink, type PluginsSettingsLinkInjected } from './PluginsSettingsLink.tsx'
+import {
+  PluginsMainPanel,
+  PluginsSettingsSection,
+  type PluginsSettingsSectionInjected,
+} from './PluginsSettingsSection.tsx'
 import { configLedgerSource } from './config-ledger.ts'
 import { tabLedgerSource } from './tab-ledger.ts'
 import { PluginManagerController } from './manager-store.ts'
@@ -129,32 +134,49 @@ export function apply(ctx: ClientContext): void {
         dismissNotice: face.dismissNotice,
       }),
     }, PluginRefreshToast))
+    const settingsPluginsActive = createSnapshotStore(false)
+    const retryClient = (): void => {
+      void ctx.modules.entries.retry().catch((error: unknown) => { ctx.logger.error(error) })
+    }
+    const pageInjected = () => ({
+      ...face,
+      createHeaderRef: createPluginHeaderRef,
+      hooks: { ...face.hooks, clientSync: ctx.modules.entries.state },
+      retryClient,
+    })
+    const handle = createNavigationStore(), instance = handle.create()
+    const store: typeof handle = { ...handle, create: () => instance }
+    const children = {
+      'plugins.add.actions': { kind: 'list', scope: 'root' },
+      'plugins.tab': { kind: 'list', scope: 'root' },
+      'plugins.item': { kind: 'list', scope: 'root' },
+      'plugins.bundle.activation': { kind: 'keyed', scope: 'root' },
+      'plugins.bundle.config': { kind: 'keyed', scope: 'root' },
+      'plugins.row.config': { kind: 'keyed', scope: 'root' },
+      'plugins.detail.actions': { kind: 'list', scope: 'root' },
+      'plugins.detail.badge': { kind: 'list', scope: 'root' },
+      'plugins.detail.section': { kind: 'list', scope: 'root' },
+    } as const
+
+    yield ctx.slots.registerFactory({
+      name: 'plugins.page',
+      scope: 'root',
+      locale: NS,
+      inject: () => ({
+        ...pageInjected(),
+        settingsPluginsActive,
+      }),
+      children,
+    }, PluginManagerPage)
+
     yield ctx.slots.inject('main', function* () {
-      const handle = createNavigationStore(), instance = handle.create()
-      const store: typeof handle = { ...handle, create: () => instance }
       yield ctx.slots.register({
         name: 'main',
         key: PANEL_ID,
         locale: NS,
         store,
-        inject: () => ({
-          ...face,
-          createHeaderRef: createPluginHeaderRef,
-          hooks: { ...face.hooks, clientSync: ctx.modules.entries.state },
-          retryClient: () => { void ctx.modules.entries.retry().catch((error: unknown) => { ctx.logger.error(error) }) },
-        }),
-        children: {
-          'plugins.add.actions': { kind: 'list', scope: 'root' },
-          'plugins.tab': { kind: 'list', scope: 'root' },
-          'plugins.item': { kind: 'list', scope: 'root' },
-          'plugins.bundle.activation': { kind: 'keyed', scope: 'root' },
-          'plugins.bundle.config': { kind: 'keyed', scope: 'root' },
-          'plugins.row.config': { kind: 'keyed', scope: 'root' },
-          'plugins.detail.actions': { kind: 'list', scope: 'root' },
-          'plugins.detail.badge': { kind: 'list', scope: 'root' },
-          'plugins.detail.section': { kind: 'list', scope: 'root' },
-        },
-      }, PluginManagerPage)
+        inject: pageInjected,
+      }, PluginsMainPanel)
       yield ctx.layout.panelInfo.subscribe(() => {
         if (ctx.layout.panelInfo.getSnapshot().activePanelId !== PANEL_ID) instance.actions.setView({ kind: 'list' })
       })
@@ -172,14 +194,14 @@ export function apply(ctx: ClientContext): void {
         },
       })
       yield () => { void disposeNavigation() }
-      // Settings lists one entry that leads here.
+      // Settings renders the shared Plugin Manager inline inside the Settings dialog.
       yield ctx.slots.inject('settings.section', () => ctx.slots.register({
         name: 'settings.section',
         id: PANEL_ID,
         order: 15,
         label: () => t('settingsEntry'),
-        inject: (): PluginsSettingsLinkInjected => ({ openPlugins: openList }),
-      }, PluginsSettingsLink))
+        inject: (): PluginsSettingsSectionInjected => ({ settingsPluginsActive }),
+      }, PluginsSettingsSection))
     })
     yield ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
       name: 'sidebar.panellist',

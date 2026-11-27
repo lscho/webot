@@ -12,12 +12,11 @@ import { resolveSlotLabel } from '@webot/client-ui-slots'
 import { allowAllAccess, StaticRemoteAccess, TestRemote, usePinnedBrowserLanguages } from '@webot/client-test-runtime'
 import * as settings from '@webot/client-ui-settings/client'
 import { apply, inject, NS, PANEL_ID } from '../src/client/index.ts'
-import { PluginManagerPage } from '../src/client/PluginManagerPage.tsx'
 import { PluginRefreshToast, type PluginRefreshToastFace } from '../src/client/PluginRefreshToast.tsx'
 import { PluginsPanelIcon } from '../src/client/PluginsPanelIcon.tsx'
+import { PluginsMainPanel, PluginsSettingsSection, type PluginsSettingsSectionInjected } from '../src/client/PluginsSettingsSection.tsx'
 import type { PluginManagerFace } from '../src/client/manager-store.ts'
 import type { createNavigationStore } from '../src/client/navigation-store.ts'
-import type { PluginsSettingsLinkInjected } from '../src/client/PluginsSettingsLink.tsx'
 import type { ClientSyncFace } from '../src/client/PluginManagerPage.tsx'
 
 usePinnedBrowserLanguages('zh-CN')
@@ -165,7 +164,7 @@ describe('ui-plugin-manager browser plugin', () => {
     expect(b.list).not.toHaveBeenCalled()
   })
 
-  it('keeps a Settings entry that opens the Plugins list while the page is registered', async () => {
+  it('keeps an inline Settings entry for Plugins while the page is registered', async () => {
     const b = await bench()
     const removeRoot = b.slots.register({
       name: 'root',
@@ -178,14 +177,12 @@ describe('ui-plugin-manager browser plugin', () => {
     } as never, () => null)
     await b.ctx.plugin({ inject: [...inject], apply }).await()
     const link = b.slots.entries('settings.section')[0]!
+    expect(link.component).toBe(PluginsSettingsSection)
     expect(link.options).toMatchObject({ id: PANEL_ID, order: 15 })
     expect(resolveSlotLabel(link.options.label)).toBe('插件管理')
-    const navigation = (b.slots.entries('main')[0]!.store as ReturnType<typeof createNavigationStore>).create()
-    navigation.actions.setView({ kind: 'more' })
-    const linkInjected: object = link.inject!()
-    ;(linkInjected as PluginsSettingsLinkInjected).openPlugins()
-    expect(b.panelInfo.getSnapshot().activePanelId).toBe(PANEL_ID)
-    expect(navigation.getSnapshot()).toEqual({ tab: 'installed', view: { kind: 'list' } })
+    const linkInjectedObj: object = link.inject!()
+    const linkInjected = linkInjectedObj as PluginsSettingsSectionInjected
+    expect(linkInjected.settingsPluginsActive.getSnapshot()).toBe(false)
     // The page reads this page's client synchronization from the module system and retries through it.
     const pageInjected: object = b.slots.entries('main')[0]!.inject!()
     const sync = pageInjected as ClientSyncFace
@@ -286,7 +283,14 @@ describe('ui-plugin-manager browser plugin', () => {
     const entry = b.slots.entries('main')[0]!
     assert(entry.store && 'create' in entry.store)
     expect(entry.store.create().getSnapshot()).toEqual({ tab: 'installed', view: { kind: 'package', name: 'webot-navigation-test' } })
-    expect(entry.component).toBe(PluginManagerPage)
+    expect(entry.component).toBe(PluginsMainPanel)
+    expect(b.slots.snapshot('factory:plugins.page')).toEqual([
+      expect.objectContaining({
+        type: 'factory',
+        name: 'plugins.page',
+        scope: 'root',
+      }),
+    ])
     expect(entry.options).toMatchObject({ key: PANEL_ID })
     expect(entry.locale).toBe(NS)
     // The sidebar entry addresses the page by the same id and speaks the dictionary.
